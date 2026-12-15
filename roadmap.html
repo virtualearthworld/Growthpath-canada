@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GrowthPath Canada: Your Roadmap</title>
+<style>
+  body { font-family: Arial, sans-serif; max-width: 680px; margin: 0 auto; padding: 16px; color: #fff; background: linear-gradient(180deg, #14123a, #1f3a5f); min-height: 100vh; }
+  h1 { font-size: 1.6rem; margin-bottom: 4px; }
+  .sub { color: #c9d4ff; margin-top: 0; }
+  .card { background: rgba(255,255,255,0.08); border-radius: 14px; padding: 16px; margin-bottom: 16px; }
+  .big { font-size: 2.2rem; font-weight: bold; color: #ffd54a; }
+  .row { display: flex; align-items: center; gap: 12px; }
+  .row input[type=range] { flex: 1; height: 28px; }
+  .row input[type=number] { width: 130px; padding: 8px; font-size: 1rem; border-radius: 8px; border: none; }
+  .path { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+  .dot { width: 26px; height: 26px; border-radius: 50%; background: #3a4a70; font-size: 0.65rem; display: flex; align-items: center; justify-content: center; color: #8fa0c8; }
+  .dot.done { background: #2ecc71; color: #fff; }
+  .dot.now { background: #ffd54a; color: #222; box-shadow: 0 0 10px #ffd54a; font-weight: bold; }
+  .chest { background: rgba(255,213,74,0.15); border: 1px solid #ffd54a; border-radius: 12px; padding: 12px; margin-top: 10px; }
+  .chest h3 { margin: 0 0 6px 0; color: #ffd54a; }
+  .unlock { margin: 8px 0; }
+  a { color: #8fd3ff; }
+  .small { font-size: 0.78rem; color: #c9d4ff; }
+  .next { color: #7dffb0; }
+  #pop { position: fixed; left: 50%; top: 18%; transform: translateX(-50%) scale(0); background: #ffd54a; color: #222; padding: 14px 22px; border-radius: 14px; font-weight: bold; font-size: 1.1rem; z-index: 20; transition: transform 0.25s; text-align: center; }
+  #pop.show { transform: translateX(-50%) scale(1); }
+  canvas { position: fixed; left: 0; top: 0; width: 100%; height: 100%; pointer-events: none; z-index: 10; }
+</style>
+</head>
+<body>
+<canvas id="fx"></canvas>
+<div id="pop"></div>
+
+<h1>GrowthPath Canada</h1>
+<p class="sub">Drag your yearly revenue up and unlock what is out there.</p>
+
+<div class="card">
+  <div>Yearly revenue</div>
+  <div class="big" id="revText">$10,000</div>
+  <div class="row">
+    <input type="range" id="rev_s" min="10000" max="500000" step="10000" value="10000">
+    <input type="number" id="rev" min="10000" max="500000" step="10000" value="10000">
+  </div>
+  <div id="level" style="margin-top:10px"></div>
+  <div class="path" id="path"></div>
+</div>
+
+<div class="card" id="chest"></div>
+
+<div class="card small">
+  General information only, not financial advice. Nothing here is a promise or an offer of credit. Approval depends on your credit, cash flow, time in business and the lender. Every program below links to its official page, so check the current rules yourself. Ranges for credit lines use a common rule of thumb of 10 to 20 percent of yearly revenue, and real offers vary by lender. Last checked December 15, 2026.
+</div>
+
+<script>
+// Programs that unlock at a revenue level. Each has a source link.
+var programs = [
+  { at: 10000, name: 'Starter business credit card', note: 'Entry level business cards often start with limits around $5,000 (for example, Scotiabank lists a $5,000 minimum credit limit). Approval depends heavily on your personal credit.', url: 'https://www.scotiabank.com/ca/en/business-banking/banking-solutions/credit-cards.html' },
+  { at: 10000, name: 'Build your business credit file', note: 'Register with Dun and Bradstreet Canada and open a business bank account so your payments get reported.', url: 'https://www.dnb.com/en-ca.html' },
+  { at: 20000, name: 'Futurpreneur (ages 18 to 39)', note: 'Start-up loans up to $75,000 together with BDC, plus a mentor. For owners aged 18 to 39, pre-launch or within 24 months of full time operation.', url: 'https://futurpreneur.ca/en/offering/core-startup/' },
+  { at: 30000, name: 'Canada Small Business Financing Program', note: 'Government-backed loans through regular banks for businesses under $10 million in revenue. Capped at the lender prime rate plus 3% on floating term loans.', url: 'https://ised-isde.canada.ca/site/canada-small-business-financing-program/en/find-loan-your-small-business/helping-small-businesses-get-loans' },
+  { at: 50000, name: 'Online lender credit lines', note: 'Some alternative lenders work with businesses from about $50,000 a year. Typical offers are small, and rates are often higher than banks.', url: 'https://creditresources.ca/loans/business-line-credit-canada-requirements-rates-bad/' },
+  { at: 100000, name: 'BDC Small Business Loan', note: 'Up to $350,000. BDC asks for at least $100,000 in yearly revenue, a personal credit score of 600 or higher, profits, and 24 months in business.', url: 'https://www.bdc.ca/en/financing/small-business-loan' },
+  { at: 100000, name: 'Bank business lines of credit', note: 'Traditional banks often want roughly $100,000 to $250,000 in yearly revenue for unsecured lines.', url: 'https://creditresources.ca/loans/business-line-credit-canada-requirements-rates-bad/' },
+  { at: 300000, name: 'Bigger term loans and equipment financing', note: 'At this size many owners talk to a bank about larger term loans, equipment financing or a second location. The Small Business Financing Program allows up to $1.15 million per borrower.', url: 'https://ised-isde.canada.ca/site/canada-small-business-financing-program/en/find-loan-your-small-business/helping-small-businesses-get-loans' }
+];
+
+// What to focus on at each stage.
+function focus(rev) {
+  if (rev < 50000) return 'Focus: keep clean books, open a business bank account, pay everything on time, and build your credit file.';
+  if (rev < 100000) return 'Focus: show steady monthly deposits and keep your personal credit score at 600 or higher. Lenders look for stable revenue.';
+  if (rev < 300000) return 'Focus: show profit and 24 months of history. Prepare tax filings and financial statements before you apply.';
+  return 'Focus: plan what the money is for. Compare the loan payment against what the new venture can earn, using the calculator.';
+}
+
+var lastLevel = 1;
+var fx = document.getElementById('fx');
+var ctx = fx.getContext('2d');
+var bits = [];
+
+function resize() { fx.width = window.innerWidth; fx.height = window.innerHeight; }
+window.addEventListener('resize', resize);
+resize();
+
+function burst() {
+  var colors = ['#ffd54a', '#ff6b6b', '#7dffb0', '#8fd3ff', '#ff9ff3'];
+  for (var i = 0; i < 120; i++) {
+    bits.push({
+      x: window.innerWidth / 2, y: window.innerHeight * 0.3,
+      vx: (Math.random() - 0.5) * 14, vy: Math.random() * -12 - 2,
+      size: Math.random() * 6 + 3, color: colors[Math.floor(Math.random() * colors.length)], life: 90
+    });
+  }
+  animate();
+}
+
+var running = false;
+function animate() {
+  if (running) return;
+  running = true;
+  (function loop() {
+    ctx.clearRect(0, 0, fx.width, fx.height);
+    for (var i = bits.length - 1; i >= 0; i--) {
+      var b = bits[i];
+      b.x += b.vx; b.y += b.vy; b.vy += 0.35; b.life--;
+      ctx.fillStyle = b.color;
+      ctx.fillRect(b.x, b.y, b.size, b.size);
+      if (b.life <= 0) bits.splice(i, 1);
+    }
+    if (bits.length > 0) { requestAnimationFrame(loop); }
+    else { running = false; ctx.clearRect(0, 0, fx.width, fx.height); }
+  })();
+}
+
+function showPop(text) {
+  var p = document.getElementById('pop');
+  p.innerHTML = text;
+  p.className = 'show';
+  setTimeout(function () { p.className = ''; }, 2200);
+}
+
+function money(n) { return '$' + Math.round(n).toLocaleString('en-CA'); }
+
+function render(rev, celebrate) {
+  var level = Math.round(rev / 10000);
+  document.getElementById('revText').textContent = money(rev);
+  document.getElementById('level').innerHTML = '<b>Level ' + level + ' of 50</b>';
+
+  // path dots
+  var html = '';
+  for (var i = 1; i <= 50; i++) {
+    var cls = i < level ? 'dot done' : (i === level ? 'dot now' : 'dot');
+    html += '<div class="' + cls + '">' + i + '</div>';
+  }
+  document.getElementById('path').innerHTML = html;
+
+  // unlocked and next
+  var out = '<div class="chest"><h3>Treasure chest: programs you may be able to look at</h3>';
+  var unlockedCount = 0;
+  var nextAt = null;
+  for (var j = 0; j < programs.length; j++) {
+    var p = programs[j];
+    if (rev >= p.at) {
+      unlockedCount++;
+      out += '<div class="unlock"><b>' + p.name + '</b><br>' + p.note + '<br><a href="' + p.url + '" target="_blank" rel="noopener">Check the official page</a></div>';
+    } else if (nextAt === null) {
+      nextAt = p;
+    }
+  }
+  out += '</div>';
+
+  // credit line rule of thumb
+  out += '<div class="unlock" style="margin-top:12px"><b>Rule of thumb for a credit line</b><br>Lenders often size a line at about 10 to 20 percent of yearly revenue, which at your level is roughly ' + money(rev * 0.1) + ' to ' + money(rev * 0.2) + '. Real offers vary by lender, credit and cash flow.</div>';
+
+  out += '<div class="unlock">' + focus(rev) + '</div>';
+
+  if (nextAt) {
+    out += '<div class="unlock next"><b>Next unlock at ' + money(nextAt.at) + ':</b> ' + nextAt.name + '. That is ' + money(nextAt.at - rev) + ' more in yearly revenue.</div>';
+  } else {
+    out += '<div class="unlock next"><b>You have reached the top of this map.</b> Next, use the loan calculator to test whether borrowing to grow would actually pay.</div>';
+  }
+  document.getElementById('chest').innerHTML = out;
+
+  // celebrate when a new program unlocks
+  if (celebrate) {
+    var before = 0;
+    var prev = (level - 1) * 10000;
+    for (var k = 0; k < programs.length; k++) { if (prev >= programs[k].at) before++; }
+    if (unlockedCount > before && level > lastLevel) {
+      burst();
+      showPop('Unlocked! New programs to look at');
+    }
+  }
+  lastLevel = level;
+}
+
+var bar = document.getElementById('rev_s');
+var box = document.getElementById('rev');
+
+bar.addEventListener('input', function () {
+  box.value = bar.value;
+  render(parseFloat(bar.value), true);
+});
+box.addEventListener('change', function () {
+  var v = Math.max(10000, Math.min(500000, Math.round((parseFloat(box.value) || 10000) / 10000) * 10000));
+  box.value = v;
+  bar.value = v;
+  render(v, true);
+});
+
+render(10000, false);
+</script>
+
+</body>
+</html>
