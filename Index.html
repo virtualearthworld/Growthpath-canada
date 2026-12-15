@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GrowthPath Canada: Loan Calculator</title>
+<style>
+  body { font-family: Arial, sans-serif; max-width: 640px; margin: 0 auto; padding: 16px; color: #222; background: #f7f8fa; }
+  h1 { font-size: 1.5rem; }
+  .card { background: #fff; border-radius: 10px; padding: 16px; margin-bottom: 16px; box-shadow: 0 1px 4px rgba(0,0,0,0.1); }
+  label { display: block; margin-top: 12px; font-weight: bold; font-size: 0.9rem; }
+  input, select { width: 100%; padding: 10px; margin-top: 4px; font-size: 1rem; box-sizing: border-box; }
+  button { margin-top: 16px; padding: 12px; width: 100%; font-size: 1rem; background: #0b6b3a; color: #fff; border: none; border-radius: 8px; cursor: pointer; }
+  .result { font-size: 1.05rem; margin: 6px 0; }
+  .good { color: #0b6b3a; font-weight: bold; }
+  .bad { color: #b00020; font-weight: bold; }
+  .small { font-size: 0.8rem; color: #555; }
+</style>
+</head>
+<body>
+
+<h1>GrowthPath Canada</h1>
+<p>Test whether borrowing to expand actually pays, before you borrow.</p>
+
+<div class="card">
+  <label>Loan type</label>
+  <select id="type" onchange="setRate()">
+    <option value="7.95">Government-backed loan (CSBFP), capped at prime + 3%</option>
+    <option value="10">Bank or BDC loan, typical range 8 to 12%</option>
+    <option value="custom">I know my rate</option>
+  </select>
+  <p class="small">Typical rates, not guaranteed. Rate shown assumes prime of 4.95%. Last checked December 15, 2026.</p>
+
+  <label>Loan amount ($)</label>
+  <input id="amount" type="number" value="200000">
+
+  <label>Interest rate (% per year)</label>
+  <input id="rate" type="number" step="0.01" value="7.95">
+
+  <label>Loan length (years)</label>
+  <input id="years" type="number" value="5">
+
+  <label>New venture: extra revenue per month ($)</label>
+  <input id="rev" type="number" value="10000">
+
+  <label>New venture: extra costs per month ($)</label>
+  <input id="cost" type="number" value="4000">
+
+  <label>Stress test: what if revenue comes in lower? <span id="cutLabel">0%</span></label>
+  <input id="cut" type="range" min="0" max="50" value="0" oninput="calc()">
+
+  <button onclick="calc()">Calculate</button>
+</div>
+
+<div class="card" id="out"></div>
+
+<p class="small">This tool gives general information and estimates only. It is not financial advice and does not guarantee any loan approval. Talk to a lender or accountant before borrowing.</p>
+
+<script>
+function setRate() {
+  var v = document.getElementById('type').value;
+  if (v !== 'custom') { document.getElementById('rate').value = v; }
+  calc();
+}
+
+function money(n) {
+  return '$' + Math.round(n).toLocaleString('en-CA');
+}
+
+function calc() {
+  var P = parseFloat(document.getElementById('amount').value) || 0;
+  var annual = parseFloat(document.getElementById('rate').value) || 0;
+  var years = parseFloat(document.getElementById('years').value) || 1;
+  var rev = parseFloat(document.getElementById('rev').value) || 0;
+  var cost = parseFloat(document.getElementById('cost').value) || 0;
+  var cut = parseFloat(document.getElementById('cut').value) || 0;
+  document.getElementById('cutLabel').textContent = cut + '%';
+
+  var r = annual / 100 / 12;
+  var n = years * 12;
+  var payment = r === 0 ? P / n : P * r / (1 - Math.pow(1 + r, -n));
+  var totalInterest = payment * n - P;
+
+  var revAfterCut = rev * (1 - cut / 100);
+  var netBeforeLoan = revAfterCut - cost;
+  var leftOver = netBeforeLoan - payment;
+
+  var verdict = leftOver >= 0
+    ? '<span class="good">At these numbers the venture covers the payment, with ' + money(leftOver) + ' a month left over.</span>'
+    : '<span class="bad">At these numbers the payment is bigger than the extra profit by ' + money(-leftOver) + ' a month.</span>';
+
+  document.getElementById('out').innerHTML =
+    '<div class="result">Monthly loan payment: <b>' + money(payment) + '</b></div>' +
+    '<div class="result">Total interest over the loan: <b>' + money(totalInterest) + '</b></div>' +
+    '<div class="result">Venture profit before the loan payment: <b>' + money(netBeforeLoan) + '</b> a month</div>' +
+    '<div class="result">' + verdict + '</div>';
+}
+
+setRate();
+</script>
+
+</body>
+</html>
