@@ -8,9 +8,11 @@
   body { font-family: Arial, sans-serif; max-width: 640px; margin: 0 auto; padding: 16px; color: #222; background: #f7f8fa; }
   h1 { font-size: 1.5rem; }
   .card { background: #fff; border-radius: 10px; padding: 16px; margin-bottom: 16px; box-shadow: 0 1px 4px rgba(0,0,0,0.1); }
-  label { display: block; margin-top: 12px; font-weight: bold; font-size: 0.9rem; }
-  input, select { width: 100%; padding: 10px; margin-top: 4px; font-size: 1rem; box-sizing: border-box; }
-  button { margin-top: 16px; padding: 12px; width: 100%; font-size: 1rem; background: #0b6b3a; color: #fff; border: none; border-radius: 8px; cursor: pointer; }
+  label { display: block; margin-top: 16px; font-weight: bold; font-size: 0.9rem; }
+  select { width: 100%; padding: 10px; margin-top: 4px; font-size: 1rem; box-sizing: border-box; }
+  .row { display: flex; align-items: center; gap: 12px; margin-top: 6px; }
+  .row input[type=range] { flex: 1; }
+  .row input[type=number] { width: 120px; padding: 8px; font-size: 1rem; box-sizing: border-box; }
   .result { font-size: 1.05rem; margin: 6px 0; }
   .good { color: #0b6b3a; font-weight: bold; }
   .bad { color: #b00020; font-weight: bold; }
@@ -24,7 +26,7 @@
 
 <div class="card">
   <label>Loan type</label>
-  <select id="type" onchange="setRate()">
+  <select id="type" onchange="setType()">
     <option value="7.95">Government-backed loan (CSBFP), capped at prime + 3%</option>
     <option value="10">Bank or BDC loan, typical range 8 to 12%</option>
     <option value="custom">I know my rate</option>
@@ -32,24 +34,40 @@
   <p class="small">Typical rates, not guaranteed. Rate shown assumes prime of 4.95%. Last checked December 15, 2026.</p>
 
   <label>Loan amount ($)</label>
-  <input id="amount" type="number" value="200000">
+  <div class="row">
+    <input type="range" id="amount_s" min="0" max="1150000" step="1000" value="200000">
+    <input type="number" id="amount" value="200000">
+  </div>
 
   <label>Interest rate (% per year)</label>
-  <input id="rate" type="number" step="0.01" value="7.95">
+  <div class="row">
+    <input type="range" id="rate_s" min="0" max="25" step="0.05" value="7.95">
+    <input type="number" id="rate" step="0.01" value="7.95">
+  </div>
 
   <label>Loan length (years)</label>
-  <input id="years" type="number" value="5">
+  <div class="row">
+    <input type="range" id="years_s" min="1" max="25" step="1" value="5">
+    <input type="number" id="years" value="5">
+  </div>
 
   <label>New venture: extra revenue per month ($)</label>
-  <input id="rev" type="number" value="10000">
+  <div class="row">
+    <input type="range" id="rev_s" min="0" max="100000" step="500" value="10000">
+    <input type="number" id="rev" value="10000">
+  </div>
 
   <label>New venture: extra costs per month ($)</label>
-  <input id="cost" type="number" value="4000">
+  <div class="row">
+    <input type="range" id="cost_s" min="0" max="100000" step="500" value="4000">
+    <input type="number" id="cost" value="4000">
+  </div>
 
-  <label>Stress test: what if revenue comes in lower? <span id="cutLabel">0%</span></label>
-  <input id="cut" type="range" min="0" max="50" value="0" oninput="calc()">
-
-  <button onclick="calc()">Calculate</button>
+  <label>Stress test: what if revenue comes in lower (%)</label>
+  <div class="row">
+    <input type="range" id="cut_s" min="0" max="50" step="1" value="0">
+    <input type="number" id="cut" value="0">
+  </div>
 </div>
 
 <div class="card" id="out"></div>
@@ -57,9 +75,29 @@
 <p class="small">This tool gives general information and estimates only. It is not financial advice and does not guarantee any loan approval. Talk to a lender or accountant before borrowing.</p>
 
 <script>
-function setRate() {
+var ids = ['amount', 'rate', 'years', 'rev', 'cost', 'cut'];
+
+function link(id) {
+  var box = document.getElementById(id);
+  var bar = document.getElementById(id + '_s');
+  bar.addEventListener('input', function () {
+    box.value = bar.value;
+    if (id === 'rate') { document.getElementById('type').value = 'custom'; }
+    calc();
+  });
+  box.addEventListener('input', function () {
+    bar.value = box.value;
+    if (id === 'rate') { document.getElementById('type').value = 'custom'; }
+    calc();
+  });
+}
+
+function setType() {
   var v = document.getElementById('type').value;
-  if (v !== 'custom') { document.getElementById('rate').value = v; }
+  if (v !== 'custom') {
+    document.getElementById('rate').value = v;
+    document.getElementById('rate_s').value = v;
+  }
   calc();
 }
 
@@ -67,14 +105,17 @@ function money(n) {
   return '$' + Math.round(n).toLocaleString('en-CA');
 }
 
+function num(id) {
+  return parseFloat(document.getElementById(id).value) || 0;
+}
+
 function calc() {
-  var P = parseFloat(document.getElementById('amount').value) || 0;
-  var annual = parseFloat(document.getElementById('rate').value) || 0;
-  var years = parseFloat(document.getElementById('years').value) || 1;
-  var rev = parseFloat(document.getElementById('rev').value) || 0;
-  var cost = parseFloat(document.getElementById('cost').value) || 0;
-  var cut = parseFloat(document.getElementById('cut').value) || 0;
-  document.getElementById('cutLabel').textContent = cut + '%';
+  var P = num('amount');
+  var annual = num('rate');
+  var years = num('years') || 1;
+  var rev = num('rev');
+  var cost = num('cost');
+  var cut = num('cut');
 
   var r = annual / 100 / 12;
   var n = years * 12;
@@ -96,7 +137,8 @@ function calc() {
     '<div class="result">' + verdict + '</div>';
 }
 
-setRate();
+for (var i = 0; i < ids.length; i++) { link(ids[i]); }
+calc();
 </script>
 
 </body>
