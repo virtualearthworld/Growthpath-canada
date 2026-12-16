@@ -75,12 +75,10 @@
 </div>
 
 <script>
-// Programs that unlock at a revenue level. Each has a source link.
 var programs = [];
 var businesses = [];
 var dataUpdated = "";
 
-// What to focus on at each stage.
 function focus(rev) {
   if (rev < 50000) return 'Focus: keep clean books, open a business bank account, pay everything on time, and build your credit file.';
   if (rev < 100000) return 'Focus: show steady monthly deposits and keep your personal credit score at 600 or higher. Lenders look for stable revenue.';
@@ -88,8 +86,6 @@ function focus(rev) {
   return 'Focus: plan what the money is for. Compare the loan payment against what the new venture can earn, using the calculator.';
 }
 
-
-// Tier by the biggest amount a program offers.
 function tierOf(p) {
   if (p.max >= 500000) return { id: 'diamond', label: 'DIAMOND' };
   if (p.max >= 100000) return { id: 'gold', label: 'GOLD' };
@@ -105,8 +101,7 @@ function fits(p) {
 function esc(s) {
   return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
 }
-
-var lastLevel = 1;
+  var lastLevel = 1;
 var fx = document.getElementById('fx');
 var ctx = fx.getContext('2d');
 var bits = [];
@@ -137,3 +132,116 @@ function animate() {
       var b = bits[i];
       b.x += b.vx; b.y += b.vy; b.vy += 0.35; b.life--;
       ctx.fillStyle = b.color;
+      ctx.fillRect(b.x, b.y, b.size, b.size);
+      if (b.life <= 0) bits.splice(i, 1);
+    }
+    if (bits.length > 0) { requestAnimationFrame(loop); }
+    else { running = false; ctx.clearRect(0, 0, fx.width, fx.height); }
+  })();
+}
+
+function showPop(text) {
+  var p = document.getElementById('pop');
+  p.innerHTML = text;
+  p.className = 'show';
+  setTimeout(function () { p.className = ''; }, 2200);
+}
+
+function money(n) { return '$' + Math.round(n).toLocaleString('en-CA'); }
+  function render(rev, celebrate) {
+  var level = Math.round(rev / 10000);
+  document.getElementById('revText').textContent = money(rev);
+  document.getElementById('level').innerHTML = '<b>Level ' + level + ' of 50</b>';
+
+  var html = '';
+  for (var i = 1; i <= 50; i++) {
+    var cls = i < level ? 'dot done' : (i === level ? 'dot now' : 'dot');
+    html += '<div class="' + cls + '">' + i + '</div>';
+  }
+  document.getElementById('path').innerHTML = html;
+
+  var out = '<div class="chest"><h3>Treasure chest: programs you may be able to look at</h3>';
+  out += '<div class="legend"><span style="background:#b87333">Copper: small</span><span style="background:#c8cdd7;color:#222">Silver</span><span style="background:#ffd54a;color:#222">Gold</span><span style="background:linear-gradient(90deg,#8fe6ff,#d0a8ff);color:#14123a">Diamond: biggest</span></div>';
+  var unlockedCount = 0;
+  var nextAt = null;
+  var shown = programs.filter(fits);
+  for (var j = 0; j < shown.length; j++) {
+    var p = shown[j];
+    if (rev >= p.at) {
+      unlockedCount++;
+      var t = tierOf(p);
+      var amt = p.max > 0 ? 'Up to ' + money(p.max) : 'Free tip';
+      out += '<div class="tier ' + t.id + '"><span class="amt">' + amt + '</span><span class="badge">' + t.label + '</span><br><b>' + esc(p.name) + '</b><br>' + esc(p.note) + '<br><a href="' + esc(p.url) + '" target="_blank" rel="noopener">Check the official page</a><div class="checked">Last checked ' + esc(p.checked) + '. Confirm on the official page, details change.</div></div>';
+    } else if (nextAt === null) {
+      nextAt = p;
+    }
+  }
+  if (unlockedCount === 0) { out += '<div class="unlock">Nothing unlocked yet. Drag the slider up.</div>'; }
+  out += '</div>';
+
+  out += '<div class="unlock" style="margin-top:12px"><b>Rule of thumb for a credit line</b><br>Lenders often size a line at about 10 to 20 percent of yearly revenue, which at your level is roughly ' + money(rev * 0.1) + ' to ' + money(rev * 0.2) + '. Real offers vary by lender, credit and cash flow.</div>';
+
+  out += '<div class="unlock">' + focus(rev) + '</div>';
+
+  if (nextAt) {
+    out += '<div class="unlock next"><b>Next unlock at ' + money(nextAt.at) + ':</b> ' + nextAt.name + '. That is ' + money(nextAt.at - rev) + ' more in yearly revenue.</div>';
+  } else {
+    out += '<div class="unlock next"><b>You have reached the top of this map.</b> Next, use the loan calculator to test whether borrowing to grow would actually pay.</div>';
+  }
+  document.getElementById('chest').innerHTML = out;
+
+  if (celebrate) {
+    var before = 0;
+    var prev = (level - 1) * 10000;
+    for (var k = 0; k < shown.length; k++) { if (prev >= shown[k].at) before++; }
+    if (unlockedCount > before && level > lastLevel) {
+      burst();
+      showPop('Unlocked! New programs to look at');
+    }
+  }
+  lastLevel = level;
+}
+
+var bar = document.getElementById('rev_s');
+var box = document.getElementById('rev');
+
+bar.addEventListener('input', function () {
+  box.value = bar.value;
+  render(parseFloat(bar.value), true);
+});
+box.addEventListener('change', function () {
+  var v = Math.max(10000, Math.min(500000, Math.round((parseFloat(box.value) || 10000) / 10000) * 10000));
+  box.value = v;
+  bar.value = v;
+  render(v, true);
+});
+
+function currentRev() { return parseFloat(bar.value); }
+
+document.getElementById('biz').addEventListener('change', function () {
+  lastLevel = Math.round(currentRev() / 10000);
+  render(currentRev(), false);
+});
+
+fetch('programs.json')
+  .then(function (r) { return r.json(); })
+  .then(function (d) {
+    programs = d.programs;
+    businesses = d.businesses;
+    dataUpdated = d.updated;
+    var sel = document.getElementById('biz');
+    for (var i = 0; i < businesses.length; i++) {
+      var o = document.createElement('option');
+      o.value = businesses[i].id;
+      o.textContent = businesses[i].label;
+      sel.appendChild(o);
+    }
+    render(10000, false);
+  })
+  .catch(function () {
+    document.getElementById('chest').innerHTML = '<div class="unlock">Could not load the program list. If you opened this file straight from your computer, open it through the live website instead.</div>';
+  });
+</script>
+
+</body>
+</html>
