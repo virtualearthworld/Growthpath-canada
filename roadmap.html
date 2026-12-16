@@ -26,6 +26,22 @@
   #pop { position: fixed; left: 50%; top: 18%; transform: translateX(-50%) scale(0); background: #ffd54a; color: #222; padding: 14px 22px; border-radius: 14px; font-weight: bold; font-size: 1.1rem; z-index: 20; transition: transform 0.25s; text-align: center; }
   #pop.show { transform: translateX(-50%) scale(1); }
   canvas { position: fixed; left: 0; top: 0; width: 100%; height: 100%; pointer-events: none; z-index: 10; }
+
+  select#biz { width: 100%; padding: 12px; font-size: 1rem; border-radius: 8px; border: none; margin-top: 6px; }
+  .tier { border-radius: 12px; padding: 12px; margin: 10px 0; border: 2px solid; position: relative; }
+  .tier .badge { display: inline-block; font-size: 0.72rem; font-weight: bold; padding: 3px 10px; border-radius: 20px; margin-bottom: 6px; letter-spacing: 0.5px; }
+  .tier .amt { float: right; font-weight: bold; font-size: 0.95rem; }
+  .tier.copper { background: rgba(184,115,51,0.18); border-color: #b87333; }
+  .tier.copper .badge { background: #b87333; color: #fff; }
+  .tier.silver { background: rgba(200,205,215,0.16); border-color: #c8cdd7; }
+  .tier.silver .badge { background: #c8cdd7; color: #222; }
+  .tier.gold { background: rgba(255,213,74,0.18); border-color: #ffd54a; box-shadow: 0 0 10px rgba(255,213,74,0.35); }
+  .tier.gold .badge { background: #ffd54a; color: #222; }
+  .tier.diamond { background: linear-gradient(135deg, rgba(120,220,255,0.25), rgba(200,160,255,0.25)); border-color: #8fe6ff; box-shadow: 0 0 16px rgba(143,230,255,0.6); }
+  .tier.diamond .badge { background: linear-gradient(90deg, #8fe6ff, #d0a8ff); color: #14123a; }
+  .checked { font-size: 0.72rem; color: #c9d4ff; margin-top: 4px; }
+  .legend { display: flex; flex-wrap: wrap; gap: 8px; font-size: 0.72rem; margin-top: 8px; }
+  .legend span { padding: 2px 8px; border-radius: 12px; }
 </style>
 </head>
 <body>
@@ -34,6 +50,12 @@
 
 <h1>GrowthPath Canada</h1>
 <p class="sub">Drag your yearly revenue up and unlock what is out there.</p>
+
+<div class="card">
+  <div>What kind of business?</div>
+  <select id="biz"></select>
+  <div class="small" style="margin-top:6px">Pick yours and the chest shows programs that fit. General programs for any business always show.</div>
+</div>
 
 <div class="card">
   <div>Yearly revenue</div>
@@ -54,16 +76,9 @@
 
 <script>
 // Programs that unlock at a revenue level. Each has a source link.
-var programs = [
-  { at: 10000, name: 'Starter business credit card', note: 'Entry level business cards often start with limits around $5,000 (for example, Scotiabank lists a $5,000 minimum credit limit). Approval depends heavily on your personal credit.', url: 'https://www.scotiabank.com/ca/en/business-banking/banking-solutions/credit-cards.html' },
-  { at: 10000, name: 'Build your business credit file', note: 'Register with Dun and Bradstreet Canada and open a business bank account so your payments get reported.', url: 'https://www.dnb.com/en-ca.html' },
-  { at: 20000, name: 'Futurpreneur (ages 18 to 39)', note: 'Start-up loans up to $75,000 together with BDC, plus a mentor. For owners aged 18 to 39, pre-launch or within 24 months of full time operation.', url: 'https://futurpreneur.ca/en/offering/core-startup/' },
-  { at: 30000, name: 'Canada Small Business Financing Program', note: 'Government-backed loans through regular banks for businesses under $10 million in revenue. Capped at the lender prime rate plus 3% on floating term loans.', url: 'https://ised-isde.canada.ca/site/canada-small-business-financing-program/en/find-loan-your-small-business/helping-small-businesses-get-loans' },
-  { at: 50000, name: 'Online lender credit lines', note: 'Some alternative lenders work with businesses from about $50,000 a year. Typical offers are small, and rates are often higher than banks.', url: 'https://creditresources.ca/loans/business-line-credit-canada-requirements-rates-bad/' },
-  { at: 100000, name: 'BDC Small Business Loan', note: 'Up to $350,000. BDC asks for at least $100,000 in yearly revenue, a personal credit score of 600 or higher, profits, and 24 months in business.', url: 'https://www.bdc.ca/en/financing/small-business-loan' },
-  { at: 100000, name: 'Bank business lines of credit', note: 'Traditional banks often want roughly $100,000 to $250,000 in yearly revenue for unsecured lines.', url: 'https://creditresources.ca/loans/business-line-credit-canada-requirements-rates-bad/' },
-  { at: 300000, name: 'Bigger term loans and equipment financing', note: 'At this size many owners talk to a bank about larger term loans, equipment financing or a second location. The Small Business Financing Program allows up to $1.15 million per borrower.', url: 'https://ised-isde.canada.ca/site/canada-small-business-financing-program/en/find-loan-your-small-business/helping-small-businesses-get-loans' }
-];
+var programs = [];
+var businesses = [];
+var dataUpdated = "";
 
 // What to focus on at each stage.
 function focus(rev) {
@@ -71,6 +86,24 @@ function focus(rev) {
   if (rev < 100000) return 'Focus: show steady monthly deposits and keep your personal credit score at 600 or higher. Lenders look for stable revenue.';
   if (rev < 300000) return 'Focus: show profit and 24 months of history. Prepare tax filings and financial statements before you apply.';
   return 'Focus: plan what the money is for. Compare the loan payment against what the new venture can earn, using the calculator.';
+}
+
+
+// Tier by the biggest amount a program offers.
+function tierOf(p) {
+  if (p.max >= 500000) return { id: 'diamond', label: 'DIAMOND' };
+  if (p.max >= 100000) return { id: 'gold', label: 'GOLD' };
+  if (p.max >= 20000) return { id: 'silver', label: 'SILVER' };
+  return { id: 'copper', label: 'COPPER' };
+}
+
+function fits(p) {
+  var b = document.getElementById('biz').value;
+  return p.businesses.indexOf('all') !== -1 || p.businesses.indexOf(b) !== -1;
+}
+
+function esc(s) {
+  return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
 }
 
 var lastLevel = 1;
@@ -104,92 +137,3 @@ function animate() {
       var b = bits[i];
       b.x += b.vx; b.y += b.vy; b.vy += 0.35; b.life--;
       ctx.fillStyle = b.color;
-      ctx.fillRect(b.x, b.y, b.size, b.size);
-      if (b.life <= 0) bits.splice(i, 1);
-    }
-    if (bits.length > 0) { requestAnimationFrame(loop); }
-    else { running = false; ctx.clearRect(0, 0, fx.width, fx.height); }
-  })();
-}
-
-function showPop(text) {
-  var p = document.getElementById('pop');
-  p.innerHTML = text;
-  p.className = 'show';
-  setTimeout(function () { p.className = ''; }, 2200);
-}
-
-function money(n) { return '$' + Math.round(n).toLocaleString('en-CA'); }
-
-function render(rev, celebrate) {
-  var level = Math.round(rev / 10000);
-  document.getElementById('revText').textContent = money(rev);
-  document.getElementById('level').innerHTML = '<b>Level ' + level + ' of 50</b>';
-
-  // path dots
-  var html = '';
-  for (var i = 1; i <= 50; i++) {
-    var cls = i < level ? 'dot done' : (i === level ? 'dot now' : 'dot');
-    html += '<div class="' + cls + '">' + i + '</div>';
-  }
-  document.getElementById('path').innerHTML = html;
-
-  // unlocked and next
-  var out = '<div class="chest"><h3>Treasure chest: programs you may be able to look at</h3>';
-  var unlockedCount = 0;
-  var nextAt = null;
-  for (var j = 0; j < programs.length; j++) {
-    var p = programs[j];
-    if (rev >= p.at) {
-      unlockedCount++;
-      out += '<div class="unlock"><b>' + p.name + '</b><br>' + p.note + '<br><a href="' + p.url + '" target="_blank" rel="noopener">Check the official page</a></div>';
-    } else if (nextAt === null) {
-      nextAt = p;
-    }
-  }
-  out += '</div>';
-
-  // credit line rule of thumb
-  out += '<div class="unlock" style="margin-top:12px"><b>Rule of thumb for a credit line</b><br>Lenders often size a line at about 10 to 20 percent of yearly revenue, which at your level is roughly ' + money(rev * 0.1) + ' to ' + money(rev * 0.2) + '. Real offers vary by lender, credit and cash flow.</div>';
-
-  out += '<div class="unlock">' + focus(rev) + '</div>';
-
-  if (nextAt) {
-    out += '<div class="unlock next"><b>Next unlock at ' + money(nextAt.at) + ':</b> ' + nextAt.name + '. That is ' + money(nextAt.at - rev) + ' more in yearly revenue.</div>';
-  } else {
-    out += '<div class="unlock next"><b>You have reached the top of this map.</b> Next, use the loan calculator to test whether borrowing to grow would actually pay.</div>';
-  }
-  document.getElementById('chest').innerHTML = out;
-
-  // celebrate when a new program unlocks
-  if (celebrate) {
-    var before = 0;
-    var prev = (level - 1) * 10000;
-    for (var k = 0; k < programs.length; k++) { if (prev >= programs[k].at) before++; }
-    if (unlockedCount > before && level > lastLevel) {
-      burst();
-      showPop('Unlocked! New programs to look at');
-    }
-  }
-  lastLevel = level;
-}
-
-var bar = document.getElementById('rev_s');
-var box = document.getElementById('rev');
-
-bar.addEventListener('input', function () {
-  box.value = bar.value;
-  render(parseFloat(bar.value), true);
-});
-box.addEventListener('change', function () {
-  var v = Math.max(10000, Math.min(500000, Math.round((parseFloat(box.value) || 10000) / 10000) * 10000));
-  box.value = v;
-  bar.value = v;
-  render(v, true);
-});
-
-render(10000, false);
-</script>
-
-</body>
-</html>
