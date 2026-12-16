@@ -101,7 +101,8 @@ function fits(p) {
 function esc(s) {
   return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
 }
-  var lastLevel = 1;
+
+var lastLevel = 1;
 var fx = document.getElementById('fx');
 var ctx = fx.getContext('2d');
 var bits = [];
@@ -148,7 +149,8 @@ function showPop(text) {
 }
 
 function money(n) { return '$' + Math.round(n).toLocaleString('en-CA'); }
-  function render(rev, celebrate) {
+
+function render(rev, celebrate) {
   var level = Math.round(rev / 10000);
   document.getElementById('revText').textContent = money(rev);
   document.getElementById('level').innerHTML = '<b>Level ' + level + ' of 50</b>';
