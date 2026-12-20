@@ -40,19 +40,6 @@
   ],
   "programs": [
     {
-      "id": "starter-card",
-      "name": "Starter business credit card",
-      "type": "loan",
-      "at": 10000,
-      "max": 5000,
-      "businesses": [
-        "all"
-      ],
-      "note": "Entry level business cards often start with limits around $5,000. Approval depends heavily on your personal credit.",
-      "url": "https://www.scotiabank.com/ca/en/business-banking/banking-solutions/credit-cards.html",
-      "checked": "2026-12-15"
-    },
-    {
       "id": "credit-file",
       "name": "Build your business credit file",
       "type": "tip",
@@ -63,293 +50,191 @@
       ],
       "note": "Register with Dun and Bradstreet Canada and open a business bank account so your payments get reported.",
       "url": "https://www.dnb.com/en-ca.html",
-      "checked": "2026-12-15"
+      "checked": "2026-12-15",
+      "tier": "copper"
     },
     {
       "id": "futurpreneur",
       "name": "Futurpreneur (ages 18 to 39)",
       "type": "loan",
-      "at": 20000,
+      "at": 10000,
       "max": 75000,
       "businesses": [
         "all"
       ],
-      "note": "Start-up loans up to $75,000 together with BDC, plus a mentor. For owners aged 18 to 39, pre-launch or within 24 months of full time operation.",
+      "note": "Startup financing up to $75,000 including BDC financing, plus mentorship. Review current eligibility rules; not every business or applicant qualifies.",
       "url": "https://futurpreneur.ca/en/offering/core-startup/",
-      "checked": "2026-12-15"
+      "checked": "2026-12-15",
+      "tier": "copper",
+      "amountLabel": "Up to $75,000",
+      "milestoneNote": "Not revenue-gated: for eligible Canadian citizens or permanent residents aged 18–39, with relevant experience and a qualifying start-up (not yet operating full-time or within 24 months)."
     },
     {
       "id": "csbfp",
       "name": "Canada Small Business Financing Program",
       "type": "loan",
-      "at": 30000,
+      "at": 10000,
       "max": 1150000,
       "businesses": [
         "all"
       ],
-      "note": "Government-backed loans through regular banks for businesses under $10 million in revenue. Capped at the lender prime rate plus 3% on floating term loans.",
+      "note": "Can finance eligible commercial property, equipment (including commercial vehicles), leasehold improvements, certain intangible assets and working capital. Not a grant or automatic approval.",
       "url": "https://ised-isde.canada.ca/site/canada-small-business-financing-program/en/find-loan-your-small-business/helping-small-businesses-get-loans",
-      "checked": "2026-12-15"
-    },
-    {
-      "id": "online-lines",
-      "name": "Online lender credit lines",
-      "type": "loan",
-      "at": 50000,
-      "max": 50000,
-      "businesses": [
-        "all"
-      ],
-      "note": "Some alternative lenders work with businesses from about $50,000 a year. Typical offers are small, and rates are often higher than banks.",
-      "url": "https://creditresources.ca/loans/business-line-credit-canada-requirements-rates-bad/",
-      "checked": "2026-12-15"
+      "checked": "2026-12-15",
+      "tier": "copper",
+      "amountLabel": "Program ceiling: $1.15M total; sub-limits apply",
+      "milestoneNote": "Available to eligible start-ups and existing businesses with gross annual revenue up to $10M. No $30K revenue threshold is published. The $1.15M ceiling combines up to $1M in term loans and $150K in a separate working-capital line; equipment/leasehold and intangible/working-capital sub-limits apply. A participating lender makes the approval decision."
     },
     {
       "id": "apprenticeship-service",
       "name": "Apprenticeship Service hiring incentive",
       "type": "grant",
-      "at": 60000,
+      "at": 10000,
       "max": 10000,
       "businesses": [
         "construction"
       ],
       "note": "A federal incentive for hiring a new first-year apprentice in an eligible Red Seal trade. The program page lists $5,000 per apprentice, and $10,000 if the apprentice is from an equity-deserving group. A newer Build Canada version advertises up to $10,000, so check the official page for the current rules.",
       "url": "https://www.canada.ca/en/employment-social-development/programs/apprentice-service-program.html",
-      "checked": "2026-12-20"
+      "checked": "2026-12-20",
+      "tier": "copper",
+      "milestoneNote": "Not revenue-gated. This is only relevant when hiring an eligible apprentice; confirm current program rules. The tax credit is not an upfront cash grant."
     },
     {
       "id": "ajctc",
       "name": "Apprenticeship Job Creation Tax Credit",
       "type": "tax-credit",
-      "at": 60000,
+      "at": 10000,
       "max": 2000,
       "businesses": [
         "construction"
       ],
       "note": "A non-refundable federal tax credit, not cash. It is 10% of an eligible apprentice's wages, up to $2,000 per year for each eligible apprentice, and it reduces the tax your business owes.",
       "url": "https://www.canada.ca/en/services/jobs/training/support-skilled-trades-apprentices/tax-deductions-employers.html",
-      "checked": "2026-12-20"
+      "checked": "2026-12-20",
+      "tier": "copper",
+      "milestoneNote": "Not revenue-gated. This is only relevant when hiring an eligible apprentice; confirm current program rules. The tax credit is not an upfront cash grant."
     },
     {
-      "id": "bdc-small",
-      "name": "BDC Small Business Loan",
+      "id": "bdc-small-loan-100k",
+      "name": "BDC Small Business Loan — up to $100,000",
       "type": "loan",
       "at": 100000,
-      "max": 350000,
+      "max": 100000,
       "businesses": [
         "all"
       ],
-      "note": "Up to $350,000. BDC asks for at least $100,000 in yearly revenue, a personal credit score of 600 or higher, profits, and 24 months in business.",
+      "note": "BDC publishes basic screening criteria of at least $100,000 annual revenue, 600+ personal credit, currently generating profits and 24 months in business. Meeting these does not guarantee approval.",
       "url": "https://www.bdc.ca/en/financing/small-business-loan",
-      "checked": "2026-12-15"
-    },
-    {
-      "id": "bank-lines",
-      "name": "Bank business lines of credit",
-      "type": "loan",
-      "at": 100000,
-      "max": 250000,
-      "businesses": [
-        "all"
-      ],
-      "note": "Traditional banks often want roughly $100,000 to $250,000 in yearly revenue for unsecured lines.",
-      "url": "https://creditresources.ca/loans/business-line-credit-canada-requirements-rates-bad/",
-      "checked": "2026-12-15"
-    },
-    {
-      "id": "big-term",
-      "name": "Bigger term loans and equipment financing",
-      "type": "loan",
-      "at": 300000,
-      "max": 1150000,
-      "businesses": [
-        "all"
-      ],
-      "note": "At this size many owners talk to a bank about larger term loans, equipment financing or a second location. The Small Business Financing Program allows up to $1.15 million per borrower.",
-      "url": "https://ised-isde.canada.ca/site/canada-small-business-financing-program/en/find-loan-your-small-business/helping-small-businesses-get-loans",
-      "checked": "2026-12-15"
+      "checked": "2026-12-15",
+      "tier": "silver",
+      "amountLabel": "Up to $100,000",
+      "milestoneNote": "Published revenue benchmark: $100,000 per year. BDC also looks for profit, 24 months in business and 600+ personal credit."
     },
     {
       "id": "truck-asset-finance",
       "name": "Truck or trailer asset-financing route",
       "type": "asset-finance",
-      "tier": "silver",
-      "at": 20000,
+      "tier": "copper",
+      "at": 10000,
       "max": 0,
       "businesses": [
         "trucking"
       ],
-      "note": "Explore dealer/vendor financing, BDC equipment loans and bank asset financing for a commercial truck or trailer. Down payment, rate, term and approval depend on the asset and your full business profile. A revenue milestone unlocks this research—not automatic truck eligibility.",
+      "note": "Explore dealer/vendor financing, BDC equipment loans and bank asset financing for a commercial truck or trailer. Down payment, rate, term and approval depend on the asset and your full business profile. A revenue milestone unlocks this research—not automatic truck eligibility. The federal CSBFP may also support eligible equipment or leasehold costs for qualifying businesses; its overall caps and lender approval apply.",
       "url": "https://www.bdc.ca/en/articles-tools/money-finance/get-financing/how-finance-truck-or-trailer-purchase",
-      "checked": "2026-12-20"
-    },
-    {
-      "id": "truck-csbfp",
-      "name": "Commercial vehicle financing through CSBFP",
-      "type": "loan",
-      "tier": "gold",
-      "at": 100000,
-      "max": 1150000,
-      "businesses": [
-        "trucking"
-      ],
-      "note": "The federal program lists commercial vehicles as an example of eligible equipment. Program limits apply across the borrower’s financing and the bank or credit union makes the approval decision; the $1.15M program maximum is not a truck allowance.",
-      "url": "https://ised-isde.canada.ca/site/canada-small-business-financing-program/en/canada-small-business-financing-program/find-loan-your-small-business/helping-small-businesses-get-loans",
-      "checked": "2026-12-20"
+      "checked": "2026-12-20",
+      "milestoneNote": "No universal minimum annual revenue is published for this asset-financing route. This unlock is a research prompt only; lenders assess time in business, asset value, down payment, cash flow, credit and security."
     },
     {
       "id": "restaurant-equipment",
       "name": "Restaurant kitchen equipment financing",
       "type": "asset-finance",
-      "tier": "silver",
-      "at": 50000,
+      "tier": "copper",
+      "at": 10000,
       "max": 0,
       "businesses": [
         "restaurant"
       ],
-      "note": "Explore equipment loans or CSBFP financing for eligible ovens, refrigeration, dishwashers and other commercial equipment. Obtain supplier quotes and confirm eligibility with the lender.",
+      "note": "Explore equipment loans or CSBFP financing for eligible ovens, refrigeration, dishwashers and other commercial equipment. Obtain supplier quotes and confirm eligibility with the lender. The federal CSBFP may also support eligible equipment or leasehold costs for qualifying businesses; its overall caps and lender approval apply.",
       "url": "https://www.bdc.ca/en/financing/equipment-loan",
-      "checked": "2026-12-20"
-    },
-    {
-      "id": "restaurant-fitout",
-      "name": "Restaurant leasehold & fit-out financing",
-      "type": "loan",
-      "tier": "gold",
-      "at": 100000,
-      "max": 500000,
-      "businesses": [
-        "restaurant"
-      ],
-      "note": "Eligible leasehold improvements may be financed through the CSBFP. The program has a combined limit for equipment and leasehold improvements; the financial institution decides approval.",
-      "url": "https://www.ised-isde.canada.ca/site/canada-small-business-financing-program/en/canada-small-business-financing-program/find-loan-your-small-business/helping-small-businesses-get-loans",
-      "checked": "2026-12-20"
+      "checked": "2026-12-20",
+      "milestoneNote": "No universal minimum annual revenue is published for this asset-financing route. This unlock is a research prompt only; lenders assess time in business, asset value, down payment, cash flow, credit and security."
     },
     {
       "id": "salon-equipment",
       "name": "Salon chairs, stations & equipment financing",
       "type": "asset-finance",
-      "tier": "silver",
-      "at": 30000,
+      "tier": "copper",
+      "at": 10000,
       "max": 0,
       "businesses": [
         "salon"
       ],
-      "note": "Explore equipment financing for eligible salon and barber equipment. Compare supplier terms with bank or BDC equipment financing and check the total cost.",
+      "note": "Explore equipment financing for eligible salon and barber equipment. Compare supplier terms with bank or BDC equipment financing and check the total cost. The federal CSBFP may also support eligible equipment or leasehold costs for qualifying businesses; its overall caps and lender approval apply.",
       "url": "https://www.bdc.ca/en/financing/equipment-loan",
-      "checked": "2026-12-20"
-    },
-    {
-      "id": "salon-fitout",
-      "name": "Salon leasehold improvement financing",
-      "type": "loan",
-      "tier": "gold",
-      "at": 100000,
-      "max": 500000,
-      "businesses": [
-        "salon"
-      ],
-      "note": "Eligible renovations and fit-outs in leased premises may qualify under CSBFP leasehold-improvement rules. Confirm the work and eligible costs with the lender before committing.",
-      "url": "https://www.ised-isde.canada.ca/site/canada-small-business-financing-program/en/canada-small-business-financing-program/find-loan-your-small-business/helping-small-businesses-get-loans",
-      "checked": "2026-12-20"
+      "checked": "2026-12-20",
+      "milestoneNote": "No universal minimum annual revenue is published for this asset-financing route. This unlock is a research prompt only; lenders assess time in business, asset value, down payment, cash flow, credit and security."
     },
     {
       "id": "construction-equipment",
       "name": "Construction vehicle, tool & equipment financing",
       "type": "asset-finance",
-      "tier": "silver",
-      "at": 50000,
+      "tier": "copper",
+      "at": 10000,
       "max": 0,
       "businesses": [
         "construction"
       ],
-      "note": "Explore BDC equipment financing or CSBFP financing for eligible commercial vehicles, tools, trailers and machinery. The lender assesses the asset, cash flow and repayment capacity.",
+      "note": "Explore BDC equipment financing or CSBFP financing for eligible commercial vehicles, tools, trailers and machinery. The lender assesses the asset, cash flow and repayment capacity. The federal CSBFP may also support eligible equipment or leasehold costs for qualifying businesses; its overall caps and lender approval apply.",
       "url": "https://www.bdc.ca/en/financing/equipment-loan",
-      "checked": "2026-12-20"
+      "checked": "2026-12-20",
+      "milestoneNote": "No universal minimum annual revenue is published for this asset-financing route. This unlock is a research prompt only; lenders assess time in business, asset value, down payment, cash flow, credit and security."
     },
     {
       "id": "retail-fixtures",
       "name": "Retail fixtures, POS & store equipment financing",
       "type": "asset-finance",
-      "tier": "silver",
-      "at": 50000,
+      "tier": "copper",
+      "at": 10000,
       "max": 0,
       "businesses": [
         "retail"
       ],
-      "note": "Explore equipment financing for eligible display cases, shelving, computers, checkout equipment and other store assets. Confirm the asset classification with the lender.",
+      "note": "Explore equipment financing for eligible display cases, shelving, computers, checkout equipment and other store assets. Confirm the asset classification with the lender. The federal CSBFP may also support eligible equipment or leasehold costs for qualifying businesses; its overall caps and lender approval apply.",
       "url": "https://www.bdc.ca/en/financing/equipment-loan",
-      "checked": "2026-12-20"
-    },
-    {
-      "id": "retail-working-capital",
-      "name": "Retail working-capital line",
-      "type": "loan",
-      "tier": "gold",
-      "at": 100000,
-      "max": 150000,
-      "businesses": [
-        "retail"
-      ],
-      "note": "CSBFP lines of credit can finance eligible working-capital costs, up to the program line-of-credit limit. The lender decides whether your inventory and operating plan fit the rules.",
-      "url": "https://www.ised-isde.canada.ca/site/canada-small-business-financing-program/en/canada-small-business-financing-program/find-loan-your-small-business/helping-small-businesses-get-loans",
-      "checked": "2026-12-20"
+      "checked": "2026-12-20",
+      "milestoneNote": "No universal minimum annual revenue is published for this asset-financing route. This unlock is a research prompt only; lenders assess time in business, asset value, down payment, cash flow, credit and security."
     },
     {
       "id": "online-tech",
       "name": "Online business technology & software financing",
       "type": "asset-finance",
-      "tier": "silver",
-      "at": 50000,
+      "tier": "copper",
+      "at": 10000,
       "max": 0,
       "businesses": [
         "online"
       ],
-      "note": "Explore financing for eligible computers, servers, software and certain intangible assets. Confirm that the specific website/platform project is eligible before relying on financing.",
+      "note": "Explore financing for eligible computers, servers, software and certain intangible assets. Confirm that the specific website/platform project is eligible before relying on financing. The federal CSBFP may also support eligible equipment or leasehold costs for qualifying businesses; its overall caps and lender approval apply.",
       "url": "https://www.ised-isde.canada.ca/site/canada-small-business-financing-program/en/canada-small-business-financing-program/find-loan-your-small-business/helping-small-businesses-get-loans",
-      "checked": "2026-12-20"
-    },
-    {
-      "id": "online-working-capital",
-      "name": "E-commerce working-capital line",
-      "type": "loan",
-      "tier": "gold",
-      "at": 100000,
-      "max": 150000,
-      "businesses": [
-        "online"
-      ],
-      "note": "A CSBFP line of credit may finance eligible working-capital costs. The program maximum is not an offer; lender underwriting and eligible-use rules apply.",
-      "url": "https://www.ised-isde.canada.ca/site/canada-small-business-financing-program/en/canada-small-business-financing-program/find-loan-your-small-business/helping-small-businesses-get-loans",
-      "checked": "2026-12-20"
+      "checked": "2026-12-20",
+      "milestoneNote": "No universal minimum annual revenue is published for this asset-financing route. This unlock is a research prompt only; lenders assess time in business, asset value, down payment, cash flow, credit and security."
     },
     {
       "id": "services-equipment",
       "name": "Professional equipment & technology financing",
       "type": "asset-finance",
-      "tier": "silver",
-      "at": 50000,
+      "tier": "copper",
+      "at": 10000,
       "max": 0,
       "businesses": [
         "services"
       ],
-      "note": "Explore financing for eligible computers, servers, specialist equipment, software and commercial vehicles used by the business.",
+      "note": "Explore financing for eligible computers, servers, specialist equipment, software and commercial vehicles used by the business. The federal CSBFP may also support eligible equipment or leasehold costs for qualifying businesses; its overall caps and lender approval apply.",
       "url": "https://www.bdc.ca/en/financing/equipment-loan",
-      "checked": "2026-12-20"
-    },
-    {
-      "id": "services-fitout",
-      "name": "Office or clinic leasehold improvement financing",
-      "type": "loan",
-      "tier": "gold",
-      "at": 100000,
-      "max": 500000,
-      "businesses": [
-        "services"
-      ],
-      "note": "Eligible improvements to rented commercial premises may qualify under CSBFP leasehold-improvement rules. Confirm your business activity and planned work with the lender.",
-      "url": "https://www.ised-isde.canada.ca/site/canada-small-business-financing-program/en/canada-small-business-financing-program/find-loan-your-small-business/helping-small-businesses-get-loans",
-      "checked": "2026-12-20"
+      "checked": "2026-12-20",
+      "milestoneNote": "No universal minimum annual revenue is published for this asset-financing route. This unlock is a research prompt only; lenders assess time in business, asset value, down payment, cash flow, credit and security."
     },
     {
       "id": "growth-government-finder",
@@ -363,7 +248,8 @@
       ],
       "note": "At the $1M annual-revenue milestone, review federal, provincial and local supports for your specific sector, project and location. This is a research reward, not a grant or automatic eligibility. The CSBFP itself is available to qualifying small businesses with gross annual revenue up to $10M; lender approval and eligible-use rules still apply.",
       "url": "https://innovation.canada.ca/",
-      "checked": "2026-12-20"
+      "checked": "2026-12-20",
+      "milestoneNote": "This $1M level is a planning/research milestone only. Many government programs have separate sector, project, location and business-size rules; some are available much earlier."
     },
     {
       "id": "franchise-planning-guide",
@@ -383,7 +269,7 @@
       "id": "franchise-startup-finance",
       "name": "BDC start-up financing for franchise purchases",
       "type": "loan",
-      "tier": "silver",
+      "tier": "copper",
       "at": 10000,
       "max": 150000,
       "businesses": [
@@ -391,21 +277,88 @@
       ],
       "note": "BDC's start-up financing page says the loan can help buy a franchise and offers up to $150,000. General requirements include a Canadian business, 12+ months in business, revenue generation and a good credit track record. Approval is not guaranteed.",
       "url": "https://www.bdc.ca/en/financing/starting-business-loan",
-      "checked": "2026-12-20"
+      "checked": "2026-12-20",
+      "amountLabel": "Up to $150,000",
+      "milestoneNote": "BDC's published general criteria include a Canadian business, 12+ months in business, revenue generation and a good credit track record. A new franchise that has not opened and generated revenue may not meet these criteria yet."
     },
     {
       "id": "franchise-acquisition-finance",
       "name": "BDC business purchase financing (existing franchise)",
       "type": "loan",
-      "tier": "gold",
-      "at": 100000,
+      "tier": "copper",
+      "at": 10000,
       "max": 0,
       "businesses": [
         "franchise"
       ],
       "note": "For an existing, revenue-generating franchise business with an agreed purchase price, BDC may assess a business acquisition loan. Expect to provide a letter of intent, financial statements or tax returns, down-payment details and transaction structure. Not intended as a pre-approval.",
       "url": "https://www.bdc.ca/en/financing/buy-transfer-a-business-loan",
-      "checked": "2026-12-20"
+      "checked": "2026-12-20",
+      "milestoneNote": "No universal revenue threshold is published on this page. Financing is assessed against the target business, purchase structure, cash flow, down payment and financial history."
+    },
+    {
+      "id": "bdc-small-loan-350k",
+      "name": "BDC Small Business Loan — $100,000 to $350,000",
+      "type": "loan",
+      "tier": "gold",
+      "at": 250000,
+      "max": 350000,
+      "amountLabel": "Up to $350,000",
+      "businesses": [
+        "all"
+      ],
+      "url": "https://www.bdc.ca/en/financing/small-business-loan",
+      "checked": "2026-12-20",
+      "note": "BDC publishes basic screening criteria of at least $250,000 annual revenue, 600+ personal credit, current profitability and financial statements for the last 24 months. Approval and amount depend on full underwriting.",
+      "milestoneNote": "Published revenue benchmark: $250,000 per year for the larger loan range. This is a screening criterion, not automatic qualification."
+    },
+    {
+      "id": "driven-business-loan",
+      "name": "Driven — alternative business financing",
+      "type": "loan",
+      "tier": "gold",
+      "at": 120000,
+      "max": 500000,
+      "amountLabel": "$10,000–$500,000 advertised range",
+      "businesses": [
+        "all"
+      ],
+      "url": "https://www.driven.ca/small-business-loans",
+      "checked": "2026-12-20",
+      "note": "Driven publishes a $120,000 annual revenue minimum, 6+ months in business, 600+ credit, Canadian incorporation and a business bank account. Advertised loans range from $10,000 to $500,000; repayment terms up to 24 months. Approval is not guaranteed.",
+      "milestoneNote": "Revenue benchmark: $120,000 annually, plus 6+ months operating, 600+ credit and incorporated Canadian business."
+    },
+    {
+      "id": "journey-capital-loan",
+      "name": "Journey Capital — term loan / line of credit",
+      "type": "loan",
+      "tier": "gold",
+      "at": 120000,
+      "max": 500000,
+      "amountLabel": "$10,000–$500,000 advertised range",
+      "businesses": [
+        "all"
+      ],
+      "url": "https://www.journeycapital.ca/business-term-loan/",
+      "checked": "2026-12-20",
+      "note": "Journey Capital publishes basic requirements of $120,000 annual revenue, 6+ months operating, 600 credit, Canadian incorporation and a business bank account. Advertised term loans and lines of credit range up to $500,000; terms and pricing vary by product.",
+      "milestoneNote": "Revenue benchmark: $120,000 annually, plus 6+ months operating, 600 credit, incorporation and a business bank account."
+    },
+    {
+      "id": "merchant-growth-loan",
+      "name": "Merchant Growth — term financing",
+      "type": "loan",
+      "tier": "gold",
+      "at": 120000,
+      "max": 1000000,
+      "amountLabel": "$5,000–$1,000,000 advertised range",
+      "businesses": [
+        "all"
+      ],
+      "url": "https://www.merchantgrowth.com/term-financing/",
+      "checked": "2026-12-20",
+      "note": "Merchant Growth publishes a minimum of $10,000 monthly revenue and more than 6 months in business. Its current advertised term-financing range is $5,000–$1,000,000, with 6–24 month terms. High-frequency repayments and total cost require careful review.",
+      "milestoneNote": "Revenue benchmark: at least $10,000 per month (about $120,000 annualized) and more than 6 months operating. Not intended for start-ups or businesses with highly irregular revenue."
     }
   ],
   "businessProfiles": {
