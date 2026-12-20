@@ -581,6 +581,7 @@ function franchiseInvestmentText(b){
   return 'Total project cost: '+money(b.investmentLow)+'–'+money(b.investmentHigh);
 }
 function franchiseCashText(b){
+  if(b.cashLow===null||b.cashLow===undefined) return 'Published minimum cash requirement: contact franchisor';
   if(b.cashHigh===null||b.cashHigh===undefined||b.cashHigh===b.cashLow) return 'Minimum liquid / unencumbered cash: '+money(b.cashLow);
   return 'Published cash requirement: '+money(b.cashLow)+'–'+money(b.cashHigh);
 }
@@ -595,7 +596,7 @@ function renderFranchiseGuide(p){
   }).join('');
   var options=franchiseBrands.map(function(b){return '<option value="'+esc(b.id)+'">'+esc(b.name)+'</option>';}).join('');
   host.innerHTML='<div class="unlock next"><b>'+esc(p.title)+'</b><br>'+esc(p.summary)+
-    '<div style="margin-top:10px"><b>Featured Canadian franchise brands</b></div>'+
+    '<div style="margin-top:10px"><b>Featured Canadian franchise brands</b></div><div class="small" style="margin:6px 0 10px"><a href="https://cfa.ca/lookforafranchise/" target="_blank" rel="noopener">Browse the Canadian Franchise Association directory for more brands and current opportunities</a></div>'+
     '<div class="small" style="margin:6px 0 10px">A curated starting directory, not every franchise operating in Canada. Brand availability, territory openings and resale opportunities change. Amounts are indicative published figures in Canadian dollars—not quotes or guarantees.</div>'+
     '<div class="pl-grid">'+cards+'</div>'+
     '<div class="unlock" style="margin-top:12px"><b>Franchise capital and loan planner</b><br><span class="small">Choose a brand, enter the cash you can invest, and estimate the remaining capital gap. For brands without a published total cost, contact the franchisor for a current project budget.</span>'+
@@ -622,16 +623,16 @@ function updateFranchiseCalc(){
   var cash=Math.max(0,Number(cashEl.value)||0);
   var rate=Math.max(0,Math.min(30,Number(rateEl.value)||0));
   var months=Math.max(1,Number(termEl.value)||84);
-  var cashGap=Math.max(0,b.cashLow-cash);
+  var cashGap=(b.cashLow===null||b.cashLow===undefined)?null:Math.max(0,b.cashLow-cash);
   var gapEl=document.getElementById('franchiseCashGap');
   var loanEl=document.getElementById('franchiseLoanNeed');
   var monthlyEl=document.getElementById('franchiseMonthly');
   var note=document.getElementById('franchisePlannerNote');
-  gapEl.textContent=money(cashGap);
+  gapEl.textContent=cashGap===null?'Not published':money(cashGap);
   if(b.investmentLow===null||b.investmentLow===undefined){
     loanEl.textContent='Contact franchisor';
     monthlyEl.textContent='Not available';
-    note.textContent='This brand does not publish a single total investment range. Your entered cash is compared with the published minimum liquid-cash requirement only. Request the specific restaurant or territory cost, then confirm financing with a lender.';
+    note.textContent='This brand does not publish a single total investment range. '+(cashGap===null?'A minimum cash requirement is not published either.':'Your entered cash is compared with the published minimum cash requirement only.')+' Request the specific location or territory cost, then confirm financing with a lender.';
     return;
   }
   var estimate=b.investmentHigh===null||b.investmentHigh===undefined?b.investmentLow:(b.investmentLow+b.investmentHigh)/2;
