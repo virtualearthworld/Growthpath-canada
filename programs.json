@@ -15,11 +15,11 @@
     },
     {
       "id": "restaurant",
-      "label": "Restaurant or food"
+      "label": "Restaurant or food business"
     },
     {
       "id": "construction",
-      "label": "Construction or trades"
+      "label": "Construction or skilled trades"
     },
     {
       "id": "retail",
@@ -27,11 +27,11 @@
     },
     {
       "id": "online",
-      "label": "Online or e-commerce"
+      "label": "Online services, software or e-commerce"
     },
     {
       "id": "services",
-      "label": "Other services"
+      "label": "Professional services (accounting, consulting and more)"
     }
   ],
   "programs": [
@@ -345,6 +345,20 @@
       ],
       "note": "Eligible improvements to rented commercial premises may qualify under CSBFP leasehold-improvement rules. Confirm your business activity and planned work with the lender.",
       "url": "https://www.ised-isde.canada.ca/site/canada-small-business-financing-program/en/canada-small-business-financing-program/find-loan-your-small-business/helping-small-businesses-get-loans",
+      "checked": "2026-12-20"
+    },
+    {
+      "id": "growth-government-finder",
+      "name": "Growth-stage government funding & incentive search",
+      "type": "tip",
+      "tier": "diamond",
+      "at": 1000000,
+      "max": 0,
+      "businesses": [
+        "all"
+      ],
+      "note": "At the $1M annual-revenue milestone, review federal, provincial and local supports for your specific sector, project and location. This is a research reward, not a grant or automatic eligibility. The CSBFP itself is available to qualifying small businesses with gross annual revenue up to $10M; lender approval and eligible-use rules still apply.",
+      "url": "https://innovation.canada.ca/",
       "checked": "2026-12-20"
     }
   ],
