@@ -251,7 +251,7 @@ function typeLabel(p) {
 }
 
 function amountText(p) {
-  if (p.type === 'asset-finance') return 'Quote-based · asset secured';
+  if (p.type === 'asset-finance') return 'Quote-based · lender terms vary';
   if (p.type === 'tip' || !(p.max > 0)) return 'Free tip';
   if (p.type === 'tax-credit') return 'Tax credit up to ' + money(p.max);
   return 'Up to ' + money(p.max);
@@ -272,8 +272,22 @@ function focus(rev) {
 }
 
 function privateLenderToolHtml() {
+  var sectorId=document.getElementById('biz').value;
+  var sectorProfile=businessProfiles[sectorId];
+  var sectorLabel=document.getElementById('biz').options[document.getElementById('biz').selectedIndex].text;
+  var purposeSets={
+    trucking:[['truck','Buy a truck or trailer'],['repair','Repairs, tires or maintenance'],['working','Fuel, insurance or operating cash'],['fleet','Add vehicles or expand a fleet'],['hire','Hire drivers or dispatch staff']],
+    restaurant:[['kitchen','Kitchen equipment or refrigeration'],['fitout','Restaurant renovation or leasehold fit-out'],['working','Food inventory, payroll or operating cash'],['hire','Hire kitchen or front-of-house staff'],['expand','Open another location']],
+    salon:[['stations','Chairs, barber stations or wash equipment'],['fitout','Salon renovation or leasehold fit-out'],['working','Products, payroll or operating cash'],['hire','Hire stylists or barbers'],['expand','Add stations or open another location']],
+    construction:[['vehicle','Work truck, trailer or machinery'],['materials','Materials for confirmed contracts'],['working','Payroll or operating cash between jobs'],['hire','Hire tradespeople or apprentices'],['expand','Add a crew or expand the shop']],
+    retail:[['inventory','Inventory and supplier orders'],['fixtures','Store fixtures, shelving or POS equipment'],['online','Build online sales or e-commerce systems'],['working','Payroll, rent or operating cash'],['expand','Open another location']],
+    online:[['technology','Computers, servers or software'],['platform','Build or improve a website/platform'],['working','Fulfilment, contractors or operating cash'],['hire','Hire developers or digital staff'],['expand','Scale sales into new markets']],
+    services:[['technology','Professional equipment or software'],['office','Office or clinic fit-out'],['working','Payroll or operating cash'],['hire','Hire professionals or contractors'],['expand','Expand service capacity or locations']]
+  };
+  var purposes=purposeSets[sectorId]||[['equipment','Buy equipment or a vehicle'],['working','Working capital / cover operating costs'],['hire','Hire staff'],['expand','Expand the business'],['contracts','Fund materials for confirmed contracts'],['buy','Buy a business or franchise']];
+  var purposeOptions=purposes.map(function(x){return '<option value="'+x[0]+'">'+x[1]+'</option>';}).join('');
   return '<section class="pl-game" id="plGame">' +
-    '<div class="pl-hero"><div><div class="pl-kicker">Side quest · Capital explorer</div><div class="pl-title">Unlock your funding potential</div><div class="pl-sub">Build your business profile, earn your readiness level and discover which private-lending routes may be worth exploring.</div></div><div class="pl-rank" id="plRank">LEVEL 1 · STARTER</div></div>' +
+    '<div class="pl-hero"><div><div class="pl-kicker">Side quest · Capital explorer · '+esc(sectorLabel)+'</div><div class="pl-title">Unlock your funding potential</div><div class="pl-sub">Build your '+esc(sectorLabel.toLowerCase())+' profile, earn your readiness level and explore financing routes matched to this business category.</div></div><div class="pl-rank" id="plRank">LEVEL 1 · STARTER</div></div>' +
     '<div class="pl-track" id="plTrack"><span class="on"></span><span></span><span></span><span></span></div>' +
     '<div class="pl-step active" data-pl-step="0"><div class="pl-stephead"><div class="pl-stepnum">01</div><div><div class="pl-stepname">Your business journey</div><div class="pl-hint">How long have you been building?</div></div></div>' +
     '<div class="pl-grid">' +
@@ -303,7 +317,7 @@ function privateLenderToolHtml() {
     '<div class="pl-step" data-pl-step="3"><div class="pl-stephead"><div class="pl-stepnum">04</div><div><div class="pl-stepname">Your funding mission</div><div class="pl-hint">Tell the dashboard what you want to achieve.</div></div></div>' +
     '<div class="pl-grid">' +
     '<div class="pl-field wide"><label>How much funding are you exploring?</label><div class="pl-value" id="plAskValue">$25,000</div><input id="plAsk" type="range" min="5000" max="250000" step="5000" value="25000"><div class="pl-hint">This is your target—not an approval amount.</div></div>' +
-    '<div class="pl-field wide"><label>What will the money help you do?</label><select id="plPurpose"><option value="equipment">Buy equipment or a vehicle</option><option value="working">Working capital / cover operating costs</option><option value="hire">Hire staff or add a crew</option><option value="expand">Expand / open another location</option><option value="contracts">Fund materials for confirmed contracts</option><option value="buy">Buy a business or franchise</option><option value="other">Other business purpose</option></select></div>' +
+    '<div class="pl-field wide"><label>What will the money help you do in this business?</label><select id="plPurpose">'+purposeOptions+'</select></div>' +
     '</div><div class="pl-actions"><button class="pl-btn secondary" type="button" data-pl-prev="2">← Back</button><button class="pl-btn" type="button" id="plReveal">Reveal my funding dashboard ✦</button></div></div>' +
     '<div class="pl-result" id="plResult" aria-live="polite"></div>' +
     '<div class="pl-disclaimer">This is an educational screening game, not a credit score, pre-approval or lender decision. Private lenders use different rules and may request bank statements, tax filings, financial statements, owner details, security and personal guarantees. Never treat the illustrative range as an offer. Compare total repayment, fees and payment frequency before accepting financing.</div>' +
@@ -341,6 +355,9 @@ function plDashboard() {
   var bank=document.getElementById('plBank').checked;
   var cra=document.getElementById('plCra').checked;
   var incorporated=document.getElementById('plStructure').value==='incorporated';
+  var sectorSelect=document.getElementById('biz');
+  var sectorLabel=sectorSelect.options[sectorSelect.selectedIndex].text;
+  var sectorProfile=businessProfiles[sectorSelect.value];
   var ask=plVal('plAsk'), points=0, checks=[];
   function metric(label,current,target,met,advice,weight){
     if(met) points+=weight;
@@ -399,7 +416,7 @@ function plDashboard() {
     {label:'Bank statements',current:statements+' months',target:'6 months',ok:statements>=6}
   ],'Its public business-financing information has referenced $10K monthly revenue, 600+ credit and six months of business bank statements.');
   var result=document.getElementById('plResult');
-  result.innerHTML='<div class="pl-unlockhero"><div class="pl-chesticon">🏆✨</div><div class="pl-kicker">QUEST COMPLETE · YOUR ACTION PLAN IS READY</div><div class="pl-unlocktitle">See what you have—and what to improve</div><div class="pl-unlocksub">Your actual figures are shown beside practical benchmarks drawn from lender-published screening examples.</div><div class="pl-bigband">'+points+' / 100</div><div class="pl-unlocksub">'+level+' · Progress against the improvement checklist</div></div>'+
+  result.innerHTML='<div class="pl-unlockhero"><div class="pl-chesticon">🏆✨</div><div class="pl-kicker">QUEST COMPLETE · '+sectorLabel.toUpperCase()+' FUNDING ACTION PLAN</div><div class="pl-unlocktitle">See what you have—and what to improve</div><div class="pl-unlocksub">Your actual figures are shown beside practical benchmarks and financing routes relevant to '+sectorLabel.toLowerCase()+'.</div><div class="pl-bigband">'+points+' / 100</div><div class="pl-unlocksub">'+level+' · Progress against the improvement checklist</div></div>'+
   '<div class="pl-scorebox" style="margin-top:12px"><div class="pl-kicker">Your current position</div><div class="pl-metrics"><div class="pl-metric"><b>'+money(revenue)+'</b><span>Latest annual revenue</span></div><div class="pl-metric"><b>'+money(profit)+'</b><span>Annual operating profit</span></div><div class="pl-metric"><b>'+money(monthly)+'</b><span>Average monthly deposits</span></div><div class="pl-metric"><b>'+credit+'</b><span>Owner credit score</span></div><div class="pl-metric"><b>'+years.toFixed(1)+' yrs</b><span>Time in business</span></div><div class="pl-metric"><b>'+money(ask)+'</b><span>Funding amount you want to explore</span></div></div></div>'+
   '<div class="pl-scorebox" id="plFundingTargetBox" style="margin-top:12px"><div class="pl-kicker">Your indicative funding range</div><div class="pl-range" id="plIndicativeRange"></div><div class="pl-sub">A rough planning guide based on 10%–20% of the latest annual revenue—not an eligibility decision, lender quote or promise. Actual offers can be lower, higher or unavailable.</div><div class="pl-field wide" style="margin-top:12px"><label for="plResultAsk">How much funding are you expecting?</label><div class="pl-value" id="plResultAskValue">'+money(ask)+'</div><input class="pl-range-input" id="plResultAsk" type="range" min="5000" max="250000" step="5000" value="'+ask+'"><div class="pl-range-labels"><span>$5,000</span><span>$250,000</span></div><div class="pl-hint" id="plFundingFit"></div></div><div class="pl-amountnote" id="plTargetGapAdvice"></div></div>'+
   '<div class="pl-kicker">Your improvement plan · Current vs target</div><div class="pl-sub">Each item tells you where you stand now, what benchmark to work toward, and what action can close the gap. Targets are screening examples—not guaranteed approval requirements. The funding-target note above updates when you move the expected-amount slider.</div><div class="pl-gapgrid">'+checks.map(progressCard).join('')+'</div>'+
