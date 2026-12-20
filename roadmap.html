@@ -188,7 +188,7 @@
   <div class="big" id="revText">$10,000</div>
   <div class="row">
     <input type="range" id="rev_s" min="5000" max="1000000" step="5000" value="5000">
-    <input type="number" id="rev" min="10000" max="1000000" step="10000" value="10000">
+    <input type="number" id="rev" min="5000" max="1000000" step="5000" value="5000">
   </div>
   <div class="small">Important: the slider does not calculate how much a lender will approve. Some programs have no minimum revenue threshold; others publish specific revenue, time-in-business, credit and profitability requirements.</div>
   <div class="path milestone-path" id="path" aria-label="Four category-specific revenue milestones"></div>
@@ -215,10 +215,10 @@ var openTiers = {};
 var lastRev = 5000;
 
 var TIERS = [
-  { id:"copper",glyph:"★",name:"Copper tier",achieve:"Early-stage business foundations and starter funding routes.",how:"Build clean records, verify program criteria and keep a cash reserve." },
-  { id:"silver",glyph:"★",name:"Silver tier",achieve:"Established operations and more substantial financing routes.",how:"Prepare financial statements, quotes and cash-flow forecasts." },
-  { id:"gold",glyph:"★",name:"Gold tier",achieve:"Growth-stage funding and expansion planning.",how:"Compare repayment capacity, profitability, collateral and lender requirements." },
-  { id:"diamond",glyph:"◆",name:"Diamond tier",achieve:"Major expansion and larger financing opportunities.",how:"Use a detailed business plan and confirm all terms directly with lenders." }
+  { id:"copper",threshold:10000,glyph:"★",name:"Copper tier",achieve:"Early-stage business foundations and starter funding routes.",how:"Build clean records, verify program criteria and keep a cash reserve." },
+  { id:"silver",threshold:100000,glyph:"★",name:"Silver tier",achieve:"Established operations and more substantial financing routes.",how:"Prepare financial statements, quotes and cash-flow forecasts." },
+  { id:"gold",threshold:250000,glyph:"★",name:"Gold tier",achieve:"Growth-stage funding and expansion planning.",how:"Compare repayment capacity, profitability, collateral and lender requirements." },
+  { id:"diamond",threshold:500000,glyph:"◆",name:"Diamond tier",achieve:"Major expansion and larger financing opportunities.",how:"Use a detailed business plan and confirm all terms directly with lenders." }
 ];
 function categoryTiers(){var p=businessProfiles[document.getElementById("biz").value];return p&&p.roadmap&&p.roadmap.tiers?p.roadmap.tiers.map(function(t,i){return {id:["copper","silver","gold","diamond"][i],glyph:i===3?"◆":"★",name:t.name,threshold:t.threshold,achieve:t.achieve,how:t.how};}):TIERS;}
 function programAt(p){var b=document.getElementById("biz").value;return p.atByBusiness&&p.atByBusiness[b]!==undefined?Number(p.atByBusiness[b]):Number(p.at||0);}
