@@ -1,14 +1,38 @@
 {
   "updated": "2026-12-20",
   "businesses": [
-    { "id": "all", "label": "Any business" },
-    { "id": "salon", "label": "Salon or barbershop" },
-    { "id": "trucking", "label": "Trucking or transport" },
-    { "id": "restaurant", "label": "Restaurant or food" },
-    { "id": "construction", "label": "Construction or trades" },
-    { "id": "retail", "label": "Retail shop" },
-    { "id": "online", "label": "Online or e-commerce" },
-    { "id": "services", "label": "Other services" }
+    {
+      "id": "all",
+      "label": "Any business"
+    },
+    {
+      "id": "salon",
+      "label": "Salon or barbershop"
+    },
+    {
+      "id": "trucking",
+      "label": "Trucking or transport"
+    },
+    {
+      "id": "restaurant",
+      "label": "Restaurant or food"
+    },
+    {
+      "id": "construction",
+      "label": "Construction or trades"
+    },
+    {
+      "id": "retail",
+      "label": "Retail shop"
+    },
+    {
+      "id": "online",
+      "label": "Online or e-commerce"
+    },
+    {
+      "id": "services",
+      "label": "Other services"
+    }
   ],
   "programs": [
     {
@@ -17,7 +41,9 @@
       "type": "loan",
       "at": 10000,
       "max": 5000,
-      "businesses": ["all"],
+      "businesses": [
+        "all"
+      ],
       "note": "Entry level business cards often start with limits around $5,000. Approval depends heavily on your personal credit.",
       "url": "https://www.scotiabank.com/ca/en/business-banking/banking-solutions/credit-cards.html",
       "checked": "2026-12-15"
@@ -28,7 +54,9 @@
       "type": "tip",
       "at": 10000,
       "max": 0,
-      "businesses": ["all"],
+      "businesses": [
+        "all"
+      ],
       "note": "Register with Dun and Bradstreet Canada and open a business bank account so your payments get reported.",
       "url": "https://www.dnb.com/en-ca.html",
       "checked": "2026-12-15"
@@ -39,7 +67,9 @@
       "type": "loan",
       "at": 20000,
       "max": 75000,
-      "businesses": ["all"],
+      "businesses": [
+        "all"
+      ],
       "note": "Start-up loans up to $75,000 together with BDC, plus a mentor. For owners aged 18 to 39, pre-launch or within 24 months of full time operation.",
       "url": "https://futurpreneur.ca/en/offering/core-startup/",
       "checked": "2026-12-15"
@@ -50,7 +80,9 @@
       "type": "loan",
       "at": 30000,
       "max": 1150000,
-      "businesses": ["all"],
+      "businesses": [
+        "all"
+      ],
       "note": "Government-backed loans through regular banks for businesses under $10 million in revenue. Capped at the lender prime rate plus 3% on floating term loans.",
       "url": "https://ised-isde.canada.ca/site/canada-small-business-financing-program/en/find-loan-your-small-business/helping-small-businesses-get-loans",
       "checked": "2026-12-15"
@@ -61,7 +93,9 @@
       "type": "loan",
       "at": 50000,
       "max": 50000,
-      "businesses": ["all"],
+      "businesses": [
+        "all"
+      ],
       "note": "Some alternative lenders work with businesses from about $50,000 a year. Typical offers are small, and rates are often higher than banks.",
       "url": "https://creditresources.ca/loans/business-line-credit-canada-requirements-rates-bad/",
       "checked": "2026-12-15"
@@ -72,7 +106,9 @@
       "type": "grant",
       "at": 60000,
       "max": 10000,
-      "businesses": ["construction"],
+      "businesses": [
+        "construction"
+      ],
       "note": "A federal incentive for hiring a new first-year apprentice in an eligible Red Seal trade. The program page lists $5,000 per apprentice, and $10,000 if the apprentice is from an equity-deserving group. A newer Build Canada version advertises up to $10,000, so check the official page for the current rules.",
       "url": "https://www.canada.ca/en/employment-social-development/programs/apprentice-service-program.html",
       "checked": "2026-12-20"
@@ -83,7 +119,9 @@
       "type": "tax-credit",
       "at": 60000,
       "max": 2000,
-      "businesses": ["construction"],
+      "businesses": [
+        "construction"
+      ],
       "note": "A non-refundable federal tax credit, not cash. It is 10% of an eligible apprentice's wages, up to $2,000 per year for each eligible apprentice, and it reduces the tax your business owes.",
       "url": "https://www.canada.ca/en/services/jobs/training/support-skilled-trades-apprentices/tax-deductions-employers.html",
       "checked": "2026-12-20"
@@ -94,7 +132,9 @@
       "type": "loan",
       "at": 100000,
       "max": 350000,
-      "businesses": ["all"],
+      "businesses": [
+        "all"
+      ],
       "note": "Up to $350,000. BDC asks for at least $100,000 in yearly revenue, a personal credit score of 600 or higher, profits, and 24 months in business.",
       "url": "https://www.bdc.ca/en/financing/small-business-loan",
       "checked": "2026-12-15"
@@ -105,7 +145,9 @@
       "type": "loan",
       "at": 100000,
       "max": 250000,
-      "businesses": ["all"],
+      "businesses": [
+        "all"
+      ],
       "note": "Traditional banks often want roughly $100,000 to $250,000 in yearly revenue for unsecured lines.",
       "url": "https://creditresources.ca/loans/business-line-credit-canada-requirements-rates-bad/",
       "checked": "2026-12-15"
@@ -116,10 +158,357 @@
       "type": "loan",
       "at": 300000,
       "max": 1150000,
-      "businesses": ["all"],
+      "businesses": [
+        "all"
+      ],
       "note": "At this size many owners talk to a bank about larger term loans, equipment financing or a second location. The Small Business Financing Program allows up to $1.15 million per borrower.",
       "url": "https://ised-isde.canada.ca/site/canada-small-business-financing-program/en/find-loan-your-small-business/helping-small-businesses-get-loans",
       "checked": "2026-12-15"
+    },
+    {
+      "id": "truck-asset-finance",
+      "name": "Truck or trailer asset-financing route",
+      "type": "asset-finance",
+      "tier": "silver",
+      "at": 20000,
+      "max": 0,
+      "businesses": [
+        "trucking"
+      ],
+      "note": "Explore dealer/vendor financing, BDC equipment loans and bank asset financing for a commercial truck or trailer. Down payment, rate, term and approval depend on the asset and your full business profile. A revenue milestone unlocks this research—not automatic truck eligibility.",
+      "url": "https://www.bdc.ca/en/articles-tools/money-finance/get-financing/how-finance-truck-or-trailer-purchase",
+      "checked": "2026-12-20"
+    },
+    {
+      "id": "truck-csbfp",
+      "name": "Commercial vehicle financing through CSBFP",
+      "type": "loan",
+      "tier": "gold",
+      "at": 100000,
+      "max": 1150000,
+      "businesses": [
+        "trucking"
+      ],
+      "note": "The federal program lists commercial vehicles as an example of eligible equipment. Program limits apply across the borrower’s financing and the bank or credit union makes the approval decision; the $1.15M program maximum is not a truck allowance.",
+      "url": "https://ised-isde.canada.ca/site/canada-small-business-financing-program/en/canada-small-business-financing-program/find-loan-your-small-business/helping-small-businesses-get-loans",
+      "checked": "2026-12-20"
+    },
+    {
+      "id": "restaurant-equipment",
+      "name": "Restaurant kitchen equipment financing",
+      "type": "asset-finance",
+      "tier": "silver",
+      "at": 50000,
+      "max": 0,
+      "businesses": [
+        "restaurant"
+      ],
+      "note": "Explore equipment loans or CSBFP financing for eligible ovens, refrigeration, dishwashers and other commercial equipment. Obtain supplier quotes and confirm eligibility with the lender.",
+      "url": "https://www.bdc.ca/en/financing/equipment-loan",
+      "checked": "2026-12-20"
+    },
+    {
+      "id": "restaurant-fitout",
+      "name": "Restaurant leasehold & fit-out financing",
+      "type": "loan",
+      "tier": "gold",
+      "at": 100000,
+      "max": 500000,
+      "businesses": [
+        "restaurant"
+      ],
+      "note": "Eligible leasehold improvements may be financed through the CSBFP. The program has a combined limit for equipment and leasehold improvements; the financial institution decides approval.",
+      "url": "https://www.ised-isde.canada.ca/site/canada-small-business-financing-program/en/canada-small-business-financing-program/find-loan-your-small-business/helping-small-businesses-get-loans",
+      "checked": "2026-12-20"
+    },
+    {
+      "id": "salon-equipment",
+      "name": "Salon chairs, stations & equipment financing",
+      "type": "asset-finance",
+      "tier": "silver",
+      "at": 30000,
+      "max": 0,
+      "businesses": [
+        "salon"
+      ],
+      "note": "Explore equipment financing for eligible salon and barber equipment. Compare supplier terms with bank or BDC equipment financing and check the total cost.",
+      "url": "https://www.bdc.ca/en/financing/equipment-loan",
+      "checked": "2026-12-20"
+    },
+    {
+      "id": "salon-fitout",
+      "name": "Salon leasehold improvement financing",
+      "type": "loan",
+      "tier": "gold",
+      "at": 100000,
+      "max": 500000,
+      "businesses": [
+        "salon"
+      ],
+      "note": "Eligible renovations and fit-outs in leased premises may qualify under CSBFP leasehold-improvement rules. Confirm the work and eligible costs with the lender before committing.",
+      "url": "https://www.ised-isde.canada.ca/site/canada-small-business-financing-program/en/canada-small-business-financing-program/find-loan-your-small-business/helping-small-businesses-get-loans",
+      "checked": "2026-12-20"
+    },
+    {
+      "id": "construction-equipment",
+      "name": "Construction vehicle, tool & equipment financing",
+      "type": "asset-finance",
+      "tier": "silver",
+      "at": 50000,
+      "max": 0,
+      "businesses": [
+        "construction"
+      ],
+      "note": "Explore BDC equipment financing or CSBFP financing for eligible commercial vehicles, tools, trailers and machinery. The lender assesses the asset, cash flow and repayment capacity.",
+      "url": "https://www.bdc.ca/en/financing/equipment-loan",
+      "checked": "2026-12-20"
+    },
+    {
+      "id": "retail-fixtures",
+      "name": "Retail fixtures, POS & store equipment financing",
+      "type": "asset-finance",
+      "tier": "silver",
+      "at": 50000,
+      "max": 0,
+      "businesses": [
+        "retail"
+      ],
+      "note": "Explore equipment financing for eligible display cases, shelving, computers, checkout equipment and other store assets. Confirm the asset classification with the lender.",
+      "url": "https://www.bdc.ca/en/financing/equipment-loan",
+      "checked": "2026-12-20"
+    },
+    {
+      "id": "retail-working-capital",
+      "name": "Retail working-capital line",
+      "type": "loan",
+      "tier": "gold",
+      "at": 100000,
+      "max": 150000,
+      "businesses": [
+        "retail"
+      ],
+      "note": "CSBFP lines of credit can finance eligible working-capital costs, up to the program line-of-credit limit. The lender decides whether your inventory and operating plan fit the rules.",
+      "url": "https://www.ised-isde.canada.ca/site/canada-small-business-financing-program/en/canada-small-business-financing-program/find-loan-your-small-business/helping-small-businesses-get-loans",
+      "checked": "2026-12-20"
+    },
+    {
+      "id": "online-tech",
+      "name": "Online business technology & software financing",
+      "type": "asset-finance",
+      "tier": "silver",
+      "at": 50000,
+      "max": 0,
+      "businesses": [
+        "online"
+      ],
+      "note": "Explore financing for eligible computers, servers, software and certain intangible assets. Confirm that the specific website/platform project is eligible before relying on financing.",
+      "url": "https://www.ised-isde.canada.ca/site/canada-small-business-financing-program/en/canada-small-business-financing-program/find-loan-your-small-business/helping-small-businesses-get-loans",
+      "checked": "2026-12-20"
+    },
+    {
+      "id": "online-working-capital",
+      "name": "E-commerce working-capital line",
+      "type": "loan",
+      "tier": "gold",
+      "at": 100000,
+      "max": 150000,
+      "businesses": [
+        "online"
+      ],
+      "note": "A CSBFP line of credit may finance eligible working-capital costs. The program maximum is not an offer; lender underwriting and eligible-use rules apply.",
+      "url": "https://www.ised-isde.canada.ca/site/canada-small-business-financing-program/en/canada-small-business-financing-program/find-loan-your-small-business/helping-small-businesses-get-loans",
+      "checked": "2026-12-20"
+    },
+    {
+      "id": "services-equipment",
+      "name": "Professional equipment & technology financing",
+      "type": "asset-finance",
+      "tier": "silver",
+      "at": 50000,
+      "max": 0,
+      "businesses": [
+        "services"
+      ],
+      "note": "Explore financing for eligible computers, servers, specialist equipment, software and commercial vehicles used by the business.",
+      "url": "https://www.bdc.ca/en/financing/equipment-loan",
+      "checked": "2026-12-20"
+    },
+    {
+      "id": "services-fitout",
+      "name": "Office or clinic leasehold improvement financing",
+      "type": "loan",
+      "tier": "gold",
+      "at": 100000,
+      "max": 500000,
+      "businesses": [
+        "services"
+      ],
+      "note": "Eligible improvements to rented commercial premises may qualify under CSBFP leasehold-improvement rules. Confirm your business activity and planned work with the lender.",
+      "url": "https://www.ised-isde.canada.ca/site/canada-small-business-financing-program/en/canada-small-business-financing-program/find-loan-your-small-business/helping-small-businesses-get-loans",
+      "checked": "2026-12-20"
     }
-  ]
+  ],
+  "businessProfiles": {
+    "salon": {
+      "title": "Salon & barbershop growth path",
+      "summary": "Build a stronger shop with financing routes for chairs, wash stations, tools, fit-out work and booking technology.",
+      "opportunities": [
+        [
+          "Equipment & stations",
+          "Explore financing for salon chairs, wash stations, dryers, barber stations and other business equipment. Compare equipment loans and supplier finance."
+        ],
+        [
+          "Leasehold improvements",
+          "If you rent your premises, eligible renovations and fit-outs may be financeable through the CSBFP, subject to lender approval."
+        ],
+        [
+          "Bookings & business systems",
+          "Plan for booking/POS software, computers and payment systems. Keep quotes and show how the investment supports revenue."
+        ]
+      ],
+      "focus": [
+        "Track every appointment and average ticket; separate personal and business banking.",
+        "Build repeat bookings and document monthly deposits before taking on fixed payments.",
+        "Prepare equipment quotes, lease details, tax filings and cash-flow projections before a larger fit-out."
+      ]
+    },
+    "trucking": {
+      "title": "Trucking & transport growth path",
+      "summary": "Plan for a first truck, trailer, replacement vehicle or fleet expansion using asset-backed financing—not revenue alone.",
+      "opportunities": [
+        [
+          "Truck or trailer financing",
+          "Compare dealer/vendor financing, a BDC equipment loan and a bank loan. The truck or trailer may secure the financing; down payment and terms depend on the lender and asset."
+        ],
+        [
+          "Government-backed equipment route",
+          "The CSBFP can finance eligible commercial vehicles for qualifying small businesses. A financial institution decides whether to approve the loan."
+        ],
+        [
+          "Working capital buffer",
+          "Plan separately for fuel, insurance, repairs, permits and payroll. A vehicle payment is only one part of the monthly cost."
+        ]
+      ],
+      "focus": [
+        "Document contracts, freight revenue, kilometres, fuel, repairs and insurance costs.",
+        "Build a down payment and show cash left after all operating costs and existing debt.",
+        "Before buying, compare the full monthly truck cost with conservative contracted revenue—not just gross sales."
+      ]
+    },
+    "restaurant": {
+      "title": "Restaurant & food business growth path",
+      "summary": "Unlock routes for kitchen equipment, refrigeration, restaurant fit-outs, point-of-sale systems and operating cash.",
+      "opportunities": [
+        [
+          "Kitchen equipment",
+          "Explore financing for ovens, ranges, refrigeration, dishwashers, prep equipment and commercial fixtures."
+        ],
+        [
+          "Restaurant fit-out",
+          "Eligible leasehold improvements to a rented restaurant space may be financed through the CSBFP, subject to program rules and lender approval."
+        ],
+        [
+          "Working capital",
+          "Plan cash for food inventory, wages, utilities and seasonal swings. A working-capital line is not the same as a grant."
+        ]
+      ],
+      "focus": [
+        "Track food cost, labour cost, gross margin, waste and sales by daypart.",
+        "Show stable deposits and enough cash after payroll, rent, suppliers and existing debt.",
+        "Get equipment quotes and a realistic opening/renovation budget before signing a lease."
+      ]
+    },
+    "construction": {
+      "title": "Construction & skilled-trades growth path",
+      "summary": "Plan for work vehicles, tools, machinery, shop improvements, contract materials and eligible apprentice-hiring incentives.",
+      "opportunities": [
+        [
+          "Vehicles, tools & equipment",
+          "Explore asset financing for work trucks, trailers, machinery, tools and other equipment used by the business."
+        ],
+        [
+          "Contract working capital",
+          "Plan financing for eligible working-capital needs such as materials and operating costs; lenders will examine contracts, margins and collection timing."
+        ],
+        [
+          "Apprentice incentives",
+          "Check current federal and provincial apprentice-hiring incentives and tax credits. Eligibility depends on the trade, apprentice and current program rules."
+        ]
+      ],
+      "focus": [
+        "Track job-level profit, deposits, receivables, change orders and outstanding holdbacks.",
+        "Show signed work, gross margin and enough cash to cover payroll and materials before customer payments arrive.",
+        "Prepare equipment quotes, financial statements, tax filings and a cash-flow forecast."
+      ]
+    },
+    "retail": {
+      "title": "Retail business growth path",
+      "summary": "Build toward store fixtures, point-of-sale systems, inventory funding, e-commerce tools and a second location.",
+      "opportunities": [
+        [
+          "Store equipment & fixtures",
+          "Explore financing for shelving, display cases, refrigeration, checkout systems, computers and other eligible equipment."
+        ],
+        [
+          "Inventory & working capital",
+          "Plan seasonal inventory and supplier payments carefully. Ask lenders which working-capital costs qualify; ordinary inventory is not automatically covered by every loan product."
+        ],
+        [
+          "Online sales",
+          "Consider eligible software, website and technology costs, with a clear plan for how they improve sales and operations."
+        ]
+      ],
+      "focus": [
+        "Track gross margin, inventory turnover, shrinkage and sales by product category.",
+        "Build reliable monthly deposits and avoid tying up all cash in slow-moving stock.",
+        "Prepare supplier quotes, inventory plans, POS reports and cash-flow projections."
+      ]
+    },
+    "online": {
+      "title": "Online & e-commerce growth path",
+      "summary": "Plan for computers, servers, software, eligible intangible assets, platform improvements and working capital.",
+      "opportunities": [
+        [
+          "Technology & software",
+          "Explore financing for eligible computers, servers, telecommunications equipment and software."
+        ],
+        [
+          "Digital assets",
+          "Certain eligible intangible assets, including software and website-related assets, may fit CSBFP rules. Confirm the exact project with the lender first."
+        ],
+        [
+          "Working capital",
+          "Plan for fulfilment, platform fees, contractors and other operating costs. Keep marketing spend separate from any claim of guaranteed grant funding."
+        ]
+      ],
+      "focus": [
+        "Track monthly recurring revenue, conversion, refunds, customer acquisition cost and gross margin.",
+        "Show stable payment-processor deposits and clean bookkeeping across sales channels.",
+        "Prepare software/vendor quotes, platform revenue reports and a 12-month cash-flow forecast."
+      ]
+    },
+    "services": {
+      "title": "Professional & other services growth path",
+      "summary": "Plan for computers, specialist equipment, software, business vehicles, office improvements and working capital.",
+      "opportunities": [
+        [
+          "Professional equipment",
+          "Explore financing for eligible tools, computers, servers, communications equipment and specialist business equipment."
+        ],
+        [
+          "Office or clinic fit-out",
+          "If you lease your premises, eligible leasehold improvements may be financeable through the CSBFP, subject to lender approval."
+        ],
+        [
+          "Capacity & working capital",
+          "Plan for hiring, contractor costs and operating expenses. Match repayment commitments to recurring client revenue and signed contracts."
+        ]
+      ],
+      "focus": [
+        "Track recurring clients, signed contracts, billable utilization and gross margin.",
+        "Build a consistent record of deposits and cash available after payroll, rent and debt.",
+        "Prepare client agreements, equipment/software quotes and realistic revenue projections."
+      ]
+    }
+  }
 }
