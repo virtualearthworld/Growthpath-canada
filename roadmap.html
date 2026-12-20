@@ -86,6 +86,13 @@
   .pl-field label { display:block;margin:0 0 7px;font-size:.78rem;font-weight:750;color:#dce8ff; }
   .pl-field input[type=number],.pl-field select { width:100%;padding:10px;border:1px solid #50658b;border-radius:9px;background:#111d38;color:white;font-size:1rem; }
   .pl-field input[type=range] { width:100%;accent-color:#65e5cf; }
+  .pl-range-input{width:100%;height:25px;accent-color:#65e5cf;cursor:pointer;touch-action:pan-y}
+  .pl-range-labels{display:flex;justify-content:space-between;gap:8px;color:#9fb4d7;font-size:.68rem;margin-top:-2px}
+  .pl-number-row{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:7px}
+  .pl-number-row input{max-width:125px!important;padding:7px!important;font-size:.88rem!important}
+  .pl-number-row .pl-hint{margin:0}
+  .pl-field>.pl-value{margin:0 0 3px}
+
   .pl-value { color:#8fe6ff;font-weight:900;font-size:1.05rem; }
   .pl-hint { font-size:.7rem;color:#9fb4d7;margin-top:5px;line-height:1.35; }
   .pl-chips { display:flex;flex-wrap:wrap;gap:7px; }
@@ -275,7 +282,15 @@ function privateLenderToolHtml() {
 }
 
 function plNumberField(id,label,value,min,max,hint) {
-  return '<div class="pl-field"><label for="' + id + '">' + label + '</label><input id="' + id + '" type="number" min="' + min + '" max="' + max + '" value="' + value + '">' + (hint ? '<div class="pl-hint">' + hint + '</div>' : '') + '</div>';
+  var span=max-min;
+  var step=span>=5000000?1000:(span>=500000?500:(span>=100000?100:1));
+  var shownStep=step.toLocaleString('en-CA');
+  return '<div class="pl-field"><label for="' + id + '">' + label + '</label>' +
+    '<div class="pl-value" id="' + id + '_display">' + money(value) + '</div>' +
+    '<input class="pl-range-input" id="' + id + '_range" type="range" min="' + min + '" max="' + max + '" step="' + step + '" value="' + value + '" aria-label="' + label + ' slider">' +
+    '<div class="pl-range-labels"><span>' + money(min) + '</span><span>' + money(max) + '</span></div>' +
+    '<div class="pl-number-row"><span class="pl-hint">Or enter exact amount:</span><input id="' + id + '" type="number" min="' + min + '" max="' + max + '" step="' + step + '" value="' + value + '"></div>' +
+    (hint ? '<div class="pl-hint">' + hint + '</div>' : '') + '</div>';
 }
 
 function plVal(id) { return Number(document.getElementById(id).value) || 0; }
@@ -507,8 +522,22 @@ document.getElementById('biz').addEventListener('change', function () {
 });
 
 document.getElementById('chest').addEventListener('input', function(e) {
-  if(e.target && e.target.id==='plCredit') document.getElementById('plCreditValue').textContent=e.target.value;
-  if(e.target && e.target.id==='plAsk') document.getElementById('plAskValue').textContent=money(Number(e.target.value));
+  var target=e.target;
+  if(!target) return;
+  if(target.id==='plCredit') document.getElementById('plCreditValue').textContent=target.value;
+  if(target.id==='plAsk') document.getElementById('plAskValue').textContent=money(Number(target.value));
+  if(target.id && target.id.endsWith('_range')) {
+    var base=target.id.slice(0,-6), number=document.getElementById(base), display=document.getElementById(base+'_display');
+    if(number) number.value=target.value;
+    if(display) display.textContent=money(Number(target.value));
+  } else if(target.type==='number' && target.id.indexOf('pl')===0) {
+    var slider=document.getElementById(target.id+'_range'), display=document.getElementById(target.id+'_display');
+    if(slider && target.value!=='') {
+      var v=Math.max(Number(slider.min),Math.min(Number(slider.max),Number(target.value)));
+      slider.value=v;
+      if(display) display.textContent=money(v);
+    }
+  }
 });
 document.getElementById('chest').addEventListener('click', function (e) {
   var target=e.target;
