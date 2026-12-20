@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-15",
+  "updated": "2026-12-20",
   "businesses": [
     { "id": "all", "label": "Any business" },
     { "id": "salon", "label": "Salon or barbershop" },
@@ -65,6 +65,28 @@
       "note": "Some alternative lenders work with businesses from about $50,000 a year. Typical offers are small, and rates are often higher than banks.",
       "url": "https://creditresources.ca/loans/business-line-credit-canada-requirements-rates-bad/",
       "checked": "2026-12-15"
+    },
+    {
+      "id": "apprenticeship-service",
+      "name": "Apprenticeship Service hiring incentive",
+      "type": "grant",
+      "at": 60000,
+      "max": 10000,
+      "businesses": ["construction"],
+      "note": "A federal incentive for hiring a new first-year apprentice in an eligible Red Seal trade. The program page lists $5,000 per apprentice, and $10,000 if the apprentice is from an equity-deserving group. A newer Build Canada version advertises up to $10,000, so check the official page for the current rules.",
+      "url": "https://www.canada.ca/en/employment-social-development/programs/apprentice-service-program.html",
+      "checked": "2026-12-20"
+    },
+    {
+      "id": "ajctc",
+      "name": "Apprenticeship Job Creation Tax Credit",
+      "type": "tax-credit",
+      "at": 60000,
+      "max": 2000,
+      "businesses": ["construction"],
+      "note": "A non-refundable federal tax credit, not cash. It is 10% of an eligible apprentice's wages, up to $2,000 per year for each eligible apprentice, and it reduces the tax your business owes.",
+      "url": "https://www.canada.ca/en/services/jobs/training/support-skilled-trades-apprentices/tax-deductions-employers.html",
+      "checked": "2026-12-20"
     },
     {
       "id": "bdc-small",
