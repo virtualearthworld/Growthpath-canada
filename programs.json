@@ -384,7 +384,7 @@
       "name": "BDC start-up financing for franchise purchases",
       "type": "loan",
       "tier": "silver",
-      "at": 50000,
+      "at": 10000,
       "max": 150000,
       "businesses": [
         "franchise"
@@ -889,6 +889,62 @@
       "capitalNote": "Published Recipe Brands investment and cash-contribution range; final amount varies by concept, format and market.",
       "url": "https://www.swisschalet.com/en/franchising/franchise-investments.html",
       "source": "Recipe Brands franchise investments",
+      "checked": "2026-12-20"
+    },
+    {
+      "id": "jani-king",
+      "name": "Jani-King",
+      "segment": "Commercial cleaning",
+      "investmentLow": 13400,
+      "investmentHigh": null,
+      "cashLow": 3000,
+      "cashHigh": 3000,
+      "fee": null,
+      "capitalNote": "Plans start at $13,400. Jani-King recommends at least $3,000 in free capital for additional equipment, staffing and other business costs; actual plan pricing varies.",
+      "url": "https://janiking.ca/unit-franchise/",
+      "source": "Jani-King Canada unit franchise",
+      "checked": "2026-12-20"
+    },
+    {
+      "id": "kumon",
+      "name": "Kumon",
+      "segment": "Education / tutoring",
+      "investmentLow": 87950,
+      "investmentHigh": 277900,
+      "cashLow": 100000,
+      "cashHigh": 100000,
+      "fee": 2000,
+      "capitalNote": "Kumon states a minimum $100,000 liquid capital requirement. Total cost varies by location and build-out; published fee may be $2,000–$3,000 plus materials and other expenses.",
+      "url": "https://www.kumonfranchise.com/ca-en/investment-fees",
+      "source": "Kumon Canada investment and fees",
+      "checked": "2026-12-20"
+    },
+    {
+      "id": "tutor-doctor",
+      "name": "Tutor Doctor",
+      "segment": "Education / tutoring",
+      "investmentLow": 95095,
+      "investmentHigh": 142595,
+      "cashLow": null,
+      "cashHigh": null,
+      "fee": 54700,
+      "capitalNote": "Published entry option for one protected territory. The brand also offers larger territory packages. Confirm the current Item 7 costs and any liquid-capital requirement with the franchisor.",
+      "url": "https://www.tutordoctorfranchise.com/canada",
+      "source": "Tutor Doctor Canada franchise",
+      "checked": "2026-12-20"
+    },
+    {
+      "id": "molly-maid",
+      "name": "MOLLY MAID",
+      "segment": "Residential cleaning",
+      "investmentLow": 25000,
+      "investmentHigh": 30000,
+      "cashLow": 5000,
+      "cashHigh": 10000,
+      "fee": 13000,
+      "capitalNote": "Neighbourhood model: $13,000 franchise fee, $4,000 technology fee, $3,000 start-up advertising and $5,000–$10,000 operating capital. New and established franchise models have different costs; vehicles and other expenses may add to the budget.",
+      "url": "https://franchise.mollymaid.ca/franchise-models/",
+      "source": "MOLLY MAID Canada franchise models",
       "checked": "2026-12-20"
     }
   ]
