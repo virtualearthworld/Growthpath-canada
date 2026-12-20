@@ -111,6 +111,33 @@
   .pl-checks li { padding:8px 0;border-bottom:1px solid #ffffff17;font-size:.82rem;line-height:1.35; }
   .pl-checks b { color:#8fffe0; }
   .pl-disclaimer { font-size:.7rem;line-height:1.45;color:#aebfdf;margin-top:12px; }
+
+  /* Funding reveal: cinematic unlock screen */
+  .pl-result.show{display:block;animation:plReveal .75s cubic-bezier(.2,.8,.2,1) both}
+  @keyframes plReveal{0%{opacity:0;transform:translateY(28px) scale(.96);filter:brightness(2)}65%{opacity:1;transform:translateY(-3px) scale(1.01)}100%{opacity:1;transform:none;filter:none}}
+  .pl-unlockhero{position:relative;overflow:hidden;text-align:center;padding:22px 14px;border-radius:18px;background:radial-gradient(circle at 50% 0%,#fff3a455,transparent 45%),linear-gradient(135deg,#30205e,#123d62 58%,#07534e);border:1px solid #ffe18c;box-shadow:0 0 24px #ffd54a55,inset 0 0 30px #8fe6ff22}
+  .pl-chesticon{font-size:3.4rem;filter:drop-shadow(0 0 15px #ffd54a);animation:plPulse 1.7s ease-in-out infinite}
+  @keyframes plPulse{50%{transform:scale(1.12);filter:drop-shadow(0 0 24px #fff0a0)}}
+  .pl-unlocktitle{font-size:1.5rem;font-weight:1000;color:#fff3b0;margin:7px 0}
+  .pl-unlocksub{font-size:.82rem;color:#e1edff;line-height:1.45}
+  .pl-bigband{font-size:clamp(1.7rem,7vw,2.6rem);font-weight:1000;letter-spacing:-1px;color:#8fffe0;text-shadow:0 0 18px #59dfc288;margin:10px 0}
+  .pl-lendergrid{display:grid;grid-template-columns:1fr;gap:11px;margin-top:10px}
+  .pl-lender{padding:14px;border-radius:15px;background:linear-gradient(145deg,#1d3153,#101b35);border:1px solid #536e9d;box-shadow:0 7px 18px #0003}
+  .pl-lender.match{border-color:#61e7c6;box-shadow:0 0 16px #49e1c133}
+  .pl-lender.partial{border-color:#e6bd66}
+  .pl-lenderhead{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+  .pl-lendername{font-size:1.05rem;font-weight:900;color:#fff}
+  .pl-status{font-size:.65rem;font-weight:900;letter-spacing:.5px;padding:5px 8px;border-radius:99px;background:#354967;color:#e7efff}
+  .pl-status.good{background:#145b50;color:#9fffe5}
+  .pl-status.warn{background:#654a1e;color:#ffe4a0}
+  .pl-productrange{font-size:1.2rem;font-weight:950;color:#8fe6ff;margin:9px 0 3px}
+  .pl-lender p{font-size:.8rem;line-height:1.45;color:#d4e0f5;margin:6px 0}
+  .pl-reason{font-size:.75rem;color:#b9cbea;line-height:1.5;margin:8px 0}
+  .pl-link{display:inline-block;margin-top:8px;padding:9px 12px;border-radius:9px;background:linear-gradient(90deg,#72f0ce,#8fe6ff);color:#10213c!important;text-decoration:none;font-size:.78rem;font-weight:900}
+  .pl-amountnote{font-size:.72rem;line-height:1.5;color:#b8c8e5;margin-top:10px;padding:10px;border-radius:10px;background:#07152b88}
+  .pl-result .pl-kicker{margin-top:16px}
+  @media(min-width:620px){.pl-lendergrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
   @media(max-width:480px){.pl-grid{grid-template-columns:1fr}.pl-field.wide{grid-column:auto}.pl-range{font-size:1.35rem}}
 </style>
 </head>
@@ -262,46 +289,60 @@ function plShowStep(n) {
 function plDashboard() {
   var years=plVal('plYears')+plVal('plMonths')/12;
   var revs=[plVal('plRev1'),plVal('plRev2'),plVal('plRev3'),plVal('plRev4')];
-  var revenue=revs[3];
-  var profit=plVal('plProfit');
-  var monthly=plVal('plMonthly');
-  var cash=plVal('plCash');
-  var credit=plVal('plCredit');
-  var statements=plVal('plStatements');
+  var revenue=revs[3], profit=plVal('plProfit'), monthly=plVal('plMonthly');
+  var cash=plVal('plCash'), credit=plVal('plCredit'), statements=plVal('plStatements');
   var registered=document.getElementById('plRegistered').checked;
   var bank=document.getElementById('plBank').checked;
   var cra=document.getElementById('plCra').checked;
+  var incorporated=document.getElementById('plStructure').value==='incorporated';
   var growth=revs[2]>0?((revenue-revs[2])/revs[2])*100:null;
   var points=0,checks=[];
   function check(ok,good,bad,weight){if(ok){points+=weight;checks.push('<li>✦ <b>'+good+'</b></li>');}else{checks.push('<li>○ '+bad+'</li>');}}
-  check(years>=1,'At least 12 months of operating history','Under 12 months in business: fewer alternative-lender routes may be available.',15);
-  check(revenue>=120000,'Revenue meets a $120K/year published alternative-lender example','Revenue is below a $120K/year published example threshold.',20);
-  check(credit>=600,'Credit meets a 600+ published lender example','Credit is below a 600+ published lender example.',15);
-  check(registered,'Canadian business registration confirmed','Confirm your Canadian business registration.',10);
-  check(bank,'Business bank account confirmed','Open/use a dedicated business bank account.',10);
-  check(statements>=6,'Six or more months of bank statements available','Gather 3–6 months of business bank statements.',10);
-  check(profit>0,'Positive operating profit entered','Work on improving or documenting operating profitability.',10);
-  check(cash>0,'Positive monthly cash available after current commitments','Current cash-flow estimate is tight or negative.',10);
+  check(years>=.5,'At least 6 months in business','Build at least 6 months of operating history.',10);
+  check(revenue>=120000,'Annual revenue meets $120,000 published lender examples','Revenue is below the $120,000 annual example threshold.',15);
+  check(credit>=600,'Credit meets 600+ published lender examples','Credit is below the 600+ examples; some providers publish lower thresholds.',10);
+  check(registered,'Canadian business registration confirmed','Confirm Canadian business registration.',10);
+  check(bank,'Business bank account confirmed','Use a dedicated business bank account.',10);
+  check(statements>=6,'Six or more months of statements available','Gather 6 months of statements if possible.',10);
+  check(profit>0,'Positive operating profit entered','Document profitability or explain the path to positive profit.',10);
+  check(cash>0,'Positive monthly cash available after current commitments','Your entered monthly cash buffer is tight or negative.',10);
+  check(cra,'CRA filings marked up to date','Bring CRA filings and account status up to date.',5);
+  check(incorporated,'Incorporated business structure selected','Some providers require an incorporated Canadian entity.',5);
   var ask=plVal('plAsk');
-  var illustrativeLow=Math.min(50000,revenue*.05);
-  var illustrativeHigh=Math.min(50000,revenue*.15);
-  var targetText=ask<=illustrativeHigh?'Your target sits within the dashboard’s illustrative revenue-based exploration band.':'Your target is above the dashboard’s illustrative band; a lender may offer less or require stronger cash flow/security.';
   var level=points>=80?'POWER BUILDER':points>=60?'GROWTH EXPLORER':points>=40?'FOUNDATION BUILDER':'EARLY QUEST';
-  var route=(years>=.5&&revenue>=120000&&credit>=600&&registered&&bank);
-  var altRoute=(years>=1&&monthly>=15000&&credit>=500&&registered&&bank);
-  var routes='';
-  routes+='<li>'+(route?'✦ <b>Alternative-lender example:</b> your entries meet the published baseline advertised by some Canadian providers (6+ months, $120K annual revenue, 600+ credit, Canadian registration and business bank account).':'○ <b>Alternative-lender example:</b> one or more baseline signals are not yet met. Some providers publish requirements around 6+ months, $120K annual revenue and 600+ credit.')+'</li>';
-  routes+='<li>'+(altRoute?'✦ <b>Another lender-network example:</b> your entries meet a separate published baseline of 1+ year, $15K average monthly revenue and 500+ credit.':'○ <b>Another lender-network example:</b> check the 1+ year, approximately $15K/month revenue and 500+ credit baseline before exploring this route.')+'</li>';
-  routes+='<li>'+(years>=2&&revenue>=100000&&profit>0?'✦ <b>Established-business route:</b> you have some of the signals commonly requested for larger established-business financing.':'○ <b>Established-business route:</b> longer history, documented profits and financial statements may strengthen this path.')+'</li>';
+  function lender(name,product,range,url,tests,notes){
+    var passed=tests.filter(function(x){return x.ok;}).length;
+    var total=tests.length,all=passed===total;
+    var missing=tests.filter(function(x){return !x.ok;}).map(function(x){return x.label;});
+    return '<article class="pl-lender '+(all?'match':(passed>=Math.ceil(total/2)?'partial':''))+'"><div class="pl-lenderhead"><div class="pl-lendername">'+name+'</div><span class="pl-status '+(all?'good':(passed>=Math.ceil(total/2)?'warn':''))+'">'+(all?'PUBLISHED BASELINE MET':passed+'/'+total+' SIGNALS MET')+'</span></div><div class="pl-productrange">'+range+'</div><p>'+product+'</p><div class="pl-reason"><b>Why this result:</b> '+(all?'Your answers meet the basic criteria publicly listed by this provider. This is not approval.': 'Your profile matches '+passed+' of '+total+' listed screening signals.')+(missing.length?'<br><b>Still to check:</b> '+missing.join('; ')+'.':'')+'</div><p>'+notes+'</p><a class="pl-link" href="'+url+'" target="_blank" rel="noopener">Visit lender website ↗</a></article>';
+  }
+  var lenders='';
+  lenders+=lender('Driven','Business term financing / credit products.','Published product range: $10,000–$500,000','https://www.driven.ca/canadian-small-business-loans',[
+    {ok:years>=.5,label:'6+ months in business'},{ok:credit>=600,label:'600+ credit'},{ok:revenue>=120000,label:'$120K+ annual revenue'},{ok:registered&&incorporated,label:'Canadian incorporated business'},{ok:bank,label:'Business bank account'}
+  ],'Its public page also asks for 6 months of bank history and good standing. Funding amount is decided after underwriting.');
+  lenders+=lender('Journey Capital','Business term loan, line of credit and Flex Funds options.','Published products: $5,000–$500,000','https://www.journeycapital.ca/',[
+    {ok:years>=.5,label:'6+ months in business'},{ok:credit>=600,label:'600+ credit'},{ok:revenue>=120000,label:'$120K+ annual revenue'},{ok:registered&&incorporated,label:'Canadian incorporation'},{ok:bank,label:'Business bank account'}
+  ],'Journey says the published basics include 6 months, $120K annual revenue, 600 credit, Canadian incorporation and a business account. Amounts above $300K may require extra security.');
+  lenders+=lender('Merchant Growth','Canadian business term financing.','Published funding range: $5,000–$1,000,000','https://www.merchantgrowth.com/term-financing/',[
+    {ok:years>0.5,label:'More than 6 months operating'},{ok:monthly>=10000,label:'$10K+ monthly revenue'},{ok:registered,label:'Canadian business'}
+  ],'Its public criteria emphasize operating in Canada, more than 6 months in business and at least $10K monthly revenue. It reviews cash flow; highly irregular revenue may be a poor fit.');
+  lenders+=lender('Advance Funds Network','Business term loans, lines of credit and other funding options.','Funding amount: assessed by provider','https://advancefundsnetwork.ca/business-financing-faqs/',[
+    {ok:years>=1,label:'1+ year in business'},{ok:monthly>=15000,label:'$15K+ average monthly revenue'},{ok:credit>=500,label:'500+ credit'},{ok:registered,label:'Canadian registered business'}
+  ],'Its FAQ publishes these three basic thresholds: one year, average monthly revenue of $15K and credit score 500+. The provider matches applicants to products.');
+  lenders+=lender('Spring Financial','Business financing, including loans, lines of credit and merchant financing.','Published product range: $5,000–$500,000','https://springfinancial.ca/business-financing/',[
+    {ok:monthly>=10000,label:'$10K+ monthly revenue'},{ok:credit>=600,label:'600+ credit'},{ok:registered,label:'Canadian business'}
+  ],'Its public FAQ says businesses generally need at least $10K monthly revenue and a 600+ credit score. Six months of business bank statements are requested.');
   var result=document.getElementById('plResult');
-  result.innerHTML='<div class="pl-scorebox"><div class="pl-scoretop"><div><div class="pl-kicker">Your business readiness level</div><div class="pl-score">'+points+'<span style="font-size:.85rem;color:#c7d7f7"> / 100</span></div><b>'+level+'</b></div><div style="font-size:2.5rem">🏆</div></div><div class="pl-meter"><span style="width:'+points+'%"></span></div><div class="pl-sub">This is a profile-completion indicator—not a lender credit score or approval probability.</div></div>'+
-    '<div class="pl-scorebox" style="margin-top:10px"><div class="pl-kicker">Your funding exploration range</div><div class="pl-range">'+money(illustrativeLow)+' – '+money(illustrativeHigh)+'</div><div class="pl-sub">Illustrative planning band only, based on 5%–15% of the latest annual revenue entered, capped at $50,000 for this example tool.</div><div class="pl-metrics"><div class="pl-metric"><b>'+money(ask)+'</b><span>Your funding target</span></div><div class="pl-metric"><b>'+money(cash)+'</b><span>Monthly cash available (entered)</span></div><div class="pl-metric"><b>'+years.toFixed(1)+' yrs</b><span>Time in business</span></div><div class="pl-metric"><b>'+(growth===null?'N/A':(growth>=0?'+':'')+growth.toFixed(1)+'%')+'</b><span>Latest annual revenue change</span></div></div><div class="pl-hint" style="margin-top:9px">'+targetText+'</div></div>'+
-    '<div class="pl-kicker" style="margin-top:15px">Your unlock checklist</div><ul class="pl-checks">'+checks.join('')+'</ul>'+
-    '<div class="pl-kicker">Lender routes worth exploring</div><ul class="pl-checks">'+routes+'</ul>'+
-    '<div class="pl-actions"><button type="button" class="pl-btn secondary" id="plEdit">← Edit my profile</button><button type="button" class="pl-btn" id="plRestart">Play again ↻</button></div>'+
-    '<div class="pl-disclaimer">The revenue-based band is a deliberately broad planning illustration, not a published lender formula. Real offers are based on verified deposits, repayment capacity, business history, credit, debt, industry, use of funds, collateral and underwriting. A lender can offer less or decline even when every indicator is positive. Published examples: <a href="https://www.driven.ca/canadian-small-business-loans" target="_blank" rel="noopener">Driven eligibility overview</a> · <a href="https://advancefundsnetwork.ca/business-financing-faqs/" target="_blank" rel="noopener">Advance Funds Network requirements</a>. Criteria can change.</div>';
+  result.innerHTML='<div class="pl-unlockhero"><div class="pl-chesticon">🏆✨</div><div class="pl-kicker">QUEST COMPLETE · FUNDING CHEST OPENED</div><div class="pl-unlocktitle">Your funding map is unlocked!</div><div class="pl-unlocksub">We compared the business profile you entered with published Canadian lender screening criteria.</div><div class="pl-bigband">'+points+' / 100</div><div class="pl-unlocksub">'+level+' · Profile readiness signals</div></div>'+
+  '<div class="pl-scorebox" style="margin-top:12px"><div class="pl-kicker">Your requested funding target</div><div class="pl-range">'+money(ask)+'</div><div class="pl-sub">Your target is compared below with each provider’s publicly advertised product range and basic screening criteria.</div><div class="pl-metrics"><div class="pl-metric"><b>'+money(revenue)+'</b><span>Latest annual revenue entered</span></div><div class="pl-metric"><b>'+money(monthly)+'</b><span>Average monthly deposits entered</span></div><div class="pl-metric"><b>'+years.toFixed(1)+' yrs</b><span>Time in business</span></div><div class="pl-metric"><b>'+credit+'</b><span>Owner credit score entered</span></div></div></div>'+
+  '<div class="pl-kicker">Your business readiness checklist</div><ul class="pl-checks">'+checks.join('')+'</ul>'+
+  '<div class="pl-kicker">Lenders your profile may fit</div><div class="pl-sub">The cards show each provider’s published product range—not a personal offer or an amount you are guaranteed to receive. A lender decides the actual amount after reviewing documents and repayment capacity.</div><div class="pl-lendergrid">'+lenders+'</div>'+
+  '<div class="pl-amountnote"><b>Important: what does “eligible” mean here?</b><br>When all listed basic signals are met, the card says “published baseline met”—not approved. The providers do not publish a formula that converts your answers into a guaranteed personal loan amount. Your real offer may be lower, higher, or declined. Your monthly cash available, existing debt, profit, statements, industry, use of funds, collateral and personal guarantees can materially change the decision.</div>'+
+  '<div class="pl-actions"><button type="button" class="pl-btn secondary" id="plEdit">← Edit my profile</button><button type="button" class="pl-btn" id="plRestart">Play again ↻</button></div>'+
+  '<div class="pl-disclaimer">Criteria reviewed against public provider pages on December 20, 2026. Website terms can change; confirm directly before applying. We have not submitted your information to any lender. This screening is educational only and is not a credit decision, pre-approval, offer or financial advice. Do not enter account numbers, SIN or banking passwords here.</div>';
   result.classList.add('show');
-  result.scrollIntoView({behavior:'smooth',block:'nearest'});
+  burst();setTimeout(burst,350);setTimeout(burst,700);
+  result.scrollIntoView({behavior:'smooth',block:'start'});
 }
 
 function cardHtml(p) {
