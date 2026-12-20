@@ -370,7 +370,9 @@
         "Track every appointment and average ticket; separate personal and business banking.",
         "Build repeat bookings and document monthly deposits before taking on fixed payments.",
         "Prepare equipment quotes, lease details, tax filings and cash-flow projections before a larger fit-out."
-      ]
+      ],
+      "assetLabel": "Salon equipment package",
+      "assetExample": 20000
     },
     "trucking": {
       "title": "Trucking & transport growth path",
@@ -393,7 +395,9 @@
         "Document contracts, freight revenue, kilometres, fuel, repairs and insurance costs.",
         "Build a down payment and show cash left after all operating costs and existing debt.",
         "Before buying, compare the full monthly truck cost with conservative contracted revenue—not just gross sales."
-      ]
+      ],
+      "assetLabel": "Truck or trailer purchase price",
+      "assetExample": 150000
     },
     "restaurant": {
       "title": "Restaurant & food business growth path",
@@ -416,7 +420,9 @@
         "Track food cost, labour cost, gross margin, waste and sales by daypart.",
         "Show stable deposits and enough cash after payroll, rent, suppliers and existing debt.",
         "Get equipment quotes and a realistic opening/renovation budget before signing a lease."
-      ]
+      ],
+      "assetLabel": "Kitchen equipment package",
+      "assetExample": 60000
     },
     "construction": {
       "title": "Construction & skilled-trades growth path",
@@ -439,7 +445,9 @@
         "Track job-level profit, deposits, receivables, change orders and outstanding holdbacks.",
         "Show signed work, gross margin and enough cash to cover payroll and materials before customer payments arrive.",
         "Prepare equipment quotes, financial statements, tax filings and a cash-flow forecast."
-      ]
+      ],
+      "assetLabel": "Work truck, trailer or equipment",
+      "assetExample": 75000
     },
     "retail": {
       "title": "Retail business growth path",
@@ -462,7 +470,9 @@
         "Track gross margin, inventory turnover, shrinkage and sales by product category.",
         "Build reliable monthly deposits and avoid tying up all cash in slow-moving stock.",
         "Prepare supplier quotes, inventory plans, POS reports and cash-flow projections."
-      ]
+      ],
+      "assetLabel": "Store fixtures and POS equipment",
+      "assetExample": 30000
     },
     "online": {
       "title": "Online & e-commerce growth path",
@@ -485,7 +495,9 @@
         "Track monthly recurring revenue, conversion, refunds, customer acquisition cost and gross margin.",
         "Show stable payment-processor deposits and clean bookkeeping across sales channels.",
         "Prepare software/vendor quotes, platform revenue reports and a 12-month cash-flow forecast."
-      ]
+      ],
+      "assetLabel": "Computers, servers and software",
+      "assetExample": 15000
     },
     "services": {
       "title": "Professional & other services growth path",
@@ -508,7 +520,9 @@
         "Track recurring clients, signed contracts, billable utilization and gross margin.",
         "Build a consistent record of deposits and cash available after payroll, rent and debt.",
         "Prepare client agreements, equipment/software quotes and realistic revenue projections."
-      ]
+      ],
+      "assetLabel": "Professional equipment or technology",
+      "assetExample": 25000
     }
   }
 }
