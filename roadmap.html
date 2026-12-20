@@ -19,7 +19,7 @@
   .dot.now { background: #ffd54a; color: #222; box-shadow: 0 0 10px #ffd54a; font-weight: bold; }
   a { color: #8fd3ff; }
   .small { font-size: 0.78rem; color: #c9d4ff; }
-  .research milestone { margin: 10px 0; }
+  .unlock { margin: 10px 0; }
   .next { color: #7dffb0; }
   select#biz { width: 100%; padding: 12px; font-size: 1rem; border-radius: 8px; border: none; margin-top: 6px; }
   h2 { font-size: 1.15rem; color: #ffd54a; margin: 0 0 10px 0; }
@@ -70,13 +70,13 @@
 <div id="pop"></div>
 
 <h1>GrowthPath Canada</h1>
-<p class="sub">Explore funding programs as your revenue grows. Revenue milestones are research prompts, not approval thresholds.</p>
+<p class="sub">Drag your yearly revenue up and unlock what is out there.</p>
 <p><a href="index.html">Back to the Loan Calculator</a></p>
 
 <div class="card">
   <div>What kind of business?</div>
   <select id="biz"></select>
-  <div class="small" style="margin-top:6px">Choose your industry to filter the research list. Always verify current eligibility with the program administrator.</div>
+  <div class="small" style="margin-top:6px">Pick yours and the chest shows programs that fit. General programs for any business always show.</div>
 </div>
 
 <div class="card">
@@ -118,7 +118,7 @@ var TIERS = [
     how: 'Lenders often ask for profit history, around 24 months in business, and sometimes collateral or a personal guarantee. Talk to a bank or a BDC advisor, and use the loan calculator first to test whether borrowing pays.' },
   { id: 'diamond', glyph: '◆', name: 'Diamond tier',
     achieve: 'The biggest programs on the map, with maximums above $500,000. These are for businesses planning a major expansion.',
-    how: 'The amount shown is a published program maximum, not an estimate of what you will be offered. Revenue milestones only organize research; they do not establish eligibility. Big loans are decided case by case on profit, cash flow and collateral, so talk to a lender and bring a clear plan for the money.' }
+    how: 'The amount shown is the program maximum, not what you will be offered. Big loans are decided case by case on profit, cash flow and collateral, so talk to a lender and bring a clear plan for the money.' }
 ];
 
 function money(n) { return '$' + Math.round(n).toLocaleString('en-CA'); }
@@ -154,9 +154,41 @@ function amountText(p) {
 
 function focus(rev) {
   if (rev < 50000) return 'Focus: keep clean books, open a business bank account, pay everything on time, and build your credit file.';
-  if (rev < 100000) return 'Focus: show consistent deposits and positive cash flow where possible. Lender credit-score requirements vary.';
-  if (rev < 300000) return 'Focus: document profitability, operating history, tax filings and financial statements. Individual lender requirements vary.';
-  return 'Focus: prepare a specific use-of-funds plan. Compare expected cash flow with all borrowing costs using the calculator.';
+  if (rev < 100000) return 'Focus: show steady monthly deposits and keep your personal credit score at 600 or higher. Lenders look for stable revenue.';
+  if (rev < 300000) return 'Focus: show profit and 24 months of history. Prepare tax filings and financial statements before you apply.';
+  return 'Focus: plan what the money is for. Compare the loan payment against what the new venture can earn, using the calculator.';
+}
+
+function privateLenderToolHtml() {
+  return '<div class="pcard" style="border:1px solid #8fd3ff;margin-top:12px">' +
+    '<div class="pname">Private lender estimate</div>' +
+    '<div class="pnote">Estimate a possible planning range using your business figures. This is not an approval or a lender quote.</div>' +
+    '<label>Annual business revenue ($)<input id="plRevenue" type="number" min="0" value="50000" style="width:100%;padding:8px;margin:5px 0"></label>' +
+    '<label>Annual operating profit ($)<input id="plProfit" type="number" value="10000" style="width:100%;padding:8px;margin:5px 0"></label>' +
+    '<label>Owner credit score<input id="plCredit" type="number" min="300" max="900" value="680" style="width:100%;padding:8px;margin:5px 0"></label>' +
+    '<label>Existing monthly loan payments ($)<input id="plDebt" type="number" min="0" value="0" style="width:100%;padding:8px;margin:5px 0"></label>' +
+    '<button type="button" id="plCalculate" style="padding:10px 14px;border:0;border-radius:8px;cursor:pointer">Estimate private financing</button>' +
+    '<div id="plResult" aria-live="polite" class="pnote" style="margin-top:10px">Enter your figures and calculate an illustrative range.</div>' +
+    '<div class="small">The range uses 10%–20% of annual revenue, capped at the example $50,000 product amount. Profit, credit and existing debt are shown as review factors—not automatic approval rules. Private lender pricing varies and may be substantially higher than bank financing.</div>' +
+    '</div>';
+}
+
+function calculatePrivateLender() {
+  var revenue = Math.max(0, Number(document.getElementById('plRevenue').value) || 0);
+  var profit = Number(document.getElementById('plProfit').value) || 0;
+  var credit = Number(document.getElementById('plCredit').value) || 0;
+  var debt = Math.max(0, Number(document.getElementById('plDebt').value) || 0);
+  var low = Math.min(50000, revenue * 0.10);
+  var high = Math.min(50000, revenue * 0.20);
+  var factors = [];
+  factors.push(profit > 0 ? 'Positive operating profit entered' : 'No positive operating profit entered');
+  factors.push(credit >= 680 ? 'Credit score may support a lender review' : 'Credit score may limit lender options');
+  factors.push(debt === 0 ? 'No existing monthly loan payments entered' : 'Existing debt payments will affect affordability');
+  var result = document.getElementById('plResult');
+  result.innerHTML = '<b>Illustrative planning range: ' + money(low) + '–' + money(high) + '</b><br>' +
+    'Annual revenue entered: ' + money(revenue) + '<br>' +
+    '<ul><li>' + factors.join('</li><li>') + '</li></ul>' +
+    '<b>Important:</b> lenders may offer less or decline. They assess bank deposits, cash flow, time in business, credit, debt, fees and security. Check the actual offer and total repayment cost before accepting.';
 }
 
 function cardHtml(p) {
@@ -166,6 +198,7 @@ function cardHtml(p) {
     '<div class="pname">' + esc(p.name) + '</div>' +
     '<div class="pnote">' + esc(p.note) + '</div>' +
     (isMoney ? '<div class="pmax">Program maximum, not an offer.</div>' : '') +
+    (p.id === 'online-lines' ? privateLenderToolHtml() : '') +
     '<a href="' + esc(p.url) + '" target="_blank" rel="noopener">Check the official page</a>' +
     '<div class="checked">Last checked ' + esc(p.checked) + '. Confirm on the official page, details change.</div>' +
     '</div>';
@@ -174,14 +207,14 @@ function cardHtml(p) {
 function tierHtml(t, shown, rev) {
   var list = shown.filter(function (p) { return tierOf(p) === t.id; });
   list.sort(function (a, b) { return a.at - b.at; });
-  var available to research = list.filter(function (p) { return rev >= p.at; });
+  var unlocked = list.filter(function (p) { return rev >= p.at; });
   var locked = list.filter(function (p) { return rev < p.at; });
 
   if (list.length === 0) {
     return '<div class="tier ' + t.id + ' lockedtier"><div class="thead"><div class="medal">' + t.glyph + '</div><div class="ttext"><div class="tname">' + t.name + '</div><div class="tsub">No programs here yet for this business type.</div></div></div></div>';
   }
   if (unlocked.length === 0) {
-    return '<div class="tier ' + t.id + ' lockedtier"><div class="thead"><div class="medal">' + t.glyph + '</div><div class="ttext"><div class="tname">' + t.name + '</div><div class="tsub">Research milestone begins at ' + money(list[0].at) + ' in yearly revenue.</div></div></div></div>';
+    return '<div class="tier ' + t.id + ' lockedtier"><div class="thead"><div class="medal">' + t.glyph + '</div><div class="ttext"><div class="tname">' + t.name + '</div><div class="tsub">Locked. First reward unlocks at ' + money(list[0].at) + ' in yearly revenue.</div></div></div></div>';
   }
 
   var open = !!openTiers[t.id];
@@ -201,7 +234,7 @@ function tierHtml(t, shown, rev) {
       '<div class="tlabel">Your unlocked rewards</div>';
     for (var i = 0; i < unlocked.length; i++) { html += cardHtml(unlocked[i]); }
     if (locked.length > 0) {
-      html += '<div class="more">' + locked.length + ' more in this tier appear as your revenue grows; revenue alone does not qualify you. Next at ' + money(locked[0].at) + '.</div>';
+      html += '<div class="more">' + locked.length + ' more in this tier unlock as your revenue grows. Next at ' + money(locked[0].at) + '.</div>';
     }
     html += '<div class="tlabel">How to get it</div>' +
       '<div class="tdesc">' + t.how + '</div>' +
@@ -280,10 +313,10 @@ function render(rev, celebrate) {
     if (rev < shown[k].at && (nextAt === null || shown[k].at < nextAt.at)) { nextAt = shown[k]; }
   }
 
-  var extra = '<div class="unlock"><b>Illustrative planning note</b><br>Revenue alone cannot determine a credit limit. Lenders assess profitability, cash flow, existing debt, credit history, time in business and security.</div>';
+  var extra = '<div class="unlock"><b>Rule of thumb for a credit line</b><br>Lenders often size a line at about 10 to 20 percent of yearly revenue, which at your level is roughly ' + money(rev * 0.1) + ' to ' + money(rev * 0.2) + '. Real offers vary by lender, credit and cash flow.</div>';
   extra += '<div class="unlock">' + focus(rev) + '</div>';
   if (nextAt) {
-    extra += '<div class="unlock next"><b>Next research milestone at ' + money(nextAt.at) + ':</b> ' + esc(nextAt.name) + '. That is ' + money(nextAt.at - rev) + ' more in yearly revenue.</div>';
+    extra += '<div class="unlock next"><b>Next unlock at ' + money(nextAt.at) + ':</b> ' + esc(nextAt.name) + '. That is ' + money(nextAt.at - rev) + ' more in yearly revenue.</div>';
   } else {
     extra += '<div class="unlock next"><b>You have reached the top of this map.</b> Next, use the loan calculator to test whether borrowing to grow would actually pay.</div>';
   }
@@ -293,7 +326,7 @@ function render(rev, celebrate) {
     var names = [];
     for (var m = 0; m < newly.length; m++) { names.push(esc(newly[m].name)); }
     burst();
-    showPop('New research milestone: ' + names.join(' and '));
+    showPop('Unlocked! ' + names.join(' and '));
   }
   lastRev = rev;
 }
@@ -320,6 +353,7 @@ document.getElementById('biz').addEventListener('change', function () {
 });
 
 document.getElementById('chest').addEventListener('click', function (e) {
+  if (e.target && e.target.id === 'plCalculate') { calculatePrivateLender(); return; }
   var head = e.target.closest ? e.target.closest('.thead') : null;
   if (!head) return;
   var id = head.getAttribute('data-tier');

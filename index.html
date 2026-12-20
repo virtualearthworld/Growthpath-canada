@@ -17,40 +17,12 @@
   .good { color: #0b6b3a; font-weight: bold; }
   .bad { color: #b00020; font-weight: bold; }
   .small { font-size: 0.8rem; color: #555; }
-
-  .readiness { border: 1px solid #cbd5e1; }
-  .readiness h2 { margin: 0 0 6px; font-size: 1.2rem; }
-  .readiness .intro { color:#475569; line-height:1.45; }
-  .grid2 { display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:12px; }
-  .field label { margin-top:10px; }
-  .field input { width:100%; box-sizing:border-box; padding:10px; border:1px solid #cbd5e1; border-radius:8px; font-size:1rem; }
-  .metric { background:#f1f5f9; border-radius:8px; padding:12px; margin:8px 0; }
-  .metric strong { display:block; font-size:1.25rem; margin-top:4px; }
-  .readiness .note { font-size:.85rem; color:#475569; line-height:1.45; }
-  .status { padding:10px 12px; border-radius:8px; background:#e2e8f0; margin:10px 0; font-weight:bold; }
 </style>
 </head>
 <body>
 
 <h1>GrowthPath Canada</h1><p><a href="roadmap.html" style="display:inline-block;padding:12px 18px;background:#0b6b3a;color:#fff;text-decoration:none;border-radius:8px;font-weight:bold;">Open the Roadmap</a></p>
 <p>Test whether borrowing to expand actually pays, before you borrow.</p>
-
-<div class="card readiness">
-  <h2>Business financing readiness check</h2>
-  <p class="intro">Build a clearer picture of your business before approaching a lender. Enter actual figures from your books. This is a preparation tool—not a loan approval or a prediction of how much a bank will lend.</p>
-  <div class="grid2">
-    <div class="field"><label for="r2023">Revenue — 2023 ($)</label><input id="r2023" type="number" min="0" value="100000"></div>
-    <div class="field"><label for="r2024">Revenue — 2024 ($)</label><input id="r2024" type="number" min="0" value="150000"></div>
-    <div class="field"><label for="r2025">Revenue — 2025 ($)</label><input id="r2025" type="number" min="0" value="200000"></div>
-    <div class="field"><label for="r2026">Revenue — 2026 ($)</label><input id="r2026" type="number" min="0" value="300000"></div>
-    <div class="field"><label for="expenses">Latest-year operating expenses ($)</label><input id="expenses" type="number" min="0" value="240000"></div>
-    <div class="field"><label for="yearsBusiness">Years in operation</label><input id="yearsBusiness" type="number" min="0" step="0.5" value="3"></div>
-    <div class="field"><label for="credit">Owner's approximate credit score</label><input id="credit" type="number" min="300" max="900" value="720"></div>
-    <div class="field"><label for="debt">Existing monthly business debt payments ($)</label><input id="debt" type="number" min="0" value="1000"></div>
-  </div>
-  <div id="readinessResults" aria-live="polite"><div class="metric">Revenue trend<strong>Enter your figures</strong></div></div>
-  <p class="note">Revenue is not profit, and neither alone determines borrowing capacity. Lenders may review tax returns, financial statements, cash flow, debt-service coverage, credit, collateral, guarantees, industry and use of funds. Grants have separate rules and are not unlocked by revenue targets.</p>
-</div>
 
 <div class="card">
   <label>Loan type</label>
@@ -169,36 +141,5 @@ for (var i = 0; i < ids.length; i++) { link(ids[i]); }
 calc();
 </script>
 
-
-<script>
-(function(){
- const ids=['r2023','r2024','r2025','r2026','expenses','yearsBusiness','credit','debt'];
- const val=id=>Math.max(0,Number(document.getElementById(id).value)||0);
- const cash=n=>n.toLocaleString('en-CA',{style:'currency',currency:'CAD',maximumFractionDigits:0});
- function update(){
-  const revs=[val('r2023'),val('r2024'),val('r2025'),val('r2026')];
-  const latest=revs[3], expenses=val('expenses'), profit=latest-expenses;
-  const margin=latest>0?profit/latest*100:null;
-  const first=revs.find(v=>v>0); const growth=first>0?(latest/first)**(1/(revs.filter(v=>v>0).length-1||1))-1:null;
-  const age=val('yearsBusiness'), credit=val('credit'), debt=val('debt');
-  const checks=[
-   {ok:revs.filter(v=>v>0).length>=3,label:'At least three years of revenue history entered'},
-   {ok:profit>0,label:'Latest-year operating profit is positive'},
-   {ok:age>=2,label:'Business has at least two years of operating history'},
-   {ok:credit>=650,label:'Owner credit score is 650 or higher (general preparation indicator)'},
-   {ok:debt>=0,label:'Existing monthly debt payments disclosed'}
-  ];
-  const score=checks.filter(x=>x.ok).length;
-  const status=score>=4?'Stronger preparation profile':score>=2?'Some preparation gaps to address':'Build the financial track record first';
-  let trend=growth===null?'Not enough revenue history':(growth*100).toFixed(1)+'% average annual growth (approx.)';
-  document.getElementById('readinessResults').innerHTML=
-   '<div class="status">'+status+' — '+score+' of 5 preparation indicators met</div>'+
-   '<div class="grid2"><div class="metric">Latest-year revenue<strong>'+cash(latest)+'</strong></div><div class="metric">Operating profit (before tax, as entered)<strong>'+cash(profit)+'</strong></div><div class="metric">Operating profit margin<strong>'+(margin===null?'—':margin.toFixed(1)+'%')+'</strong></div><div class="metric">Revenue trend<strong>'+trend+'</strong></div></div>'+
-   '<b>Preparation checklist</b><ul>'+checks.map(x=>'<li>'+(x.ok?'✓ ':'○ ')+x.label+'</li>').join('')+'</ul>'+
-   '<p class="note">Existing monthly debt payments entered: '+cash(debt)+'. Use your accountant-prepared statements to confirm profit and debt figures. This score is a checklist only; it does not represent lender criteria or eligibility.</p>';
- }
- ids.forEach(id=>document.getElementById(id).addEventListener('input',update)); update();
-})();
-</script>
 </body>
 </html>
