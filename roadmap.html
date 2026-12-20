@@ -529,13 +529,13 @@ document.getElementById('chest').addEventListener('input', function(e) {
   if(target.id && target.id.endsWith('_range')) {
     var base=target.id.slice(0,-6), number=document.getElementById(base), display=document.getElementById(base+'_display');
     if(number) number.value=target.value;
-    if(display) display.textContent=money(Number(target.value));
+    if(display) display.textContent=(base==='plYears'||base==='plMonths')?Number(target.value).toLocaleString('en-CA'):money(Number(target.value));
   } else if(target.type==='number' && target.id.indexOf('pl')===0) {
     var slider=document.getElementById(target.id+'_range'), display=document.getElementById(target.id+'_display');
     if(slider && target.value!=='') {
       var v=Math.max(Number(slider.min),Math.min(Number(slider.max),Number(target.value)));
       slider.value=v;
-      if(display) display.textContent=money(v);
+      if(display) display.textContent=(target.id==='plYears'||target.id==='plMonths')?Number(v).toLocaleString('en-CA'):money(v);
     }
   }
 });
