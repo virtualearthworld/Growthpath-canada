@@ -51,7 +51,18 @@
       "note": "Register with Dun and Bradstreet Canada and open a business bank account so your payments get reported.",
       "url": "https://www.dnb.com/en-ca.html",
       "checked": "2026-12-15",
-      "tier": "copper"
+      "tier": "copper",
+      "atByBusiness": {
+        "salon": 5000,
+        "trucking": 25000,
+        "restaurant": 10000,
+        "construction": 5000,
+        "retail": 10000,
+        "online": 5000,
+        "services": 5000,
+        "franchise": 10000
+      },
+      "milestoneNote": "A first-stage credit-building resource; no revenue threshold is published."
     },
     {
       "id": "futurpreneur",
@@ -67,7 +78,17 @@
       "checked": "2026-12-15",
       "tier": "copper",
       "amountLabel": "Up to $75,000",
-      "milestoneNote": "Not revenue-gated: for eligible Canadian citizens or permanent residents aged 18–39, with relevant experience and a qualifying start-up (not yet operating full-time or within 24 months)."
+      "milestoneNote": "Eligibility is based on founder age, business stage and program rules—not this revenue milestone.",
+      "atByBusiness": {
+        "salon": 5000,
+        "trucking": 25000,
+        "restaurant": 10000,
+        "construction": 5000,
+        "retail": 10000,
+        "online": 5000,
+        "services": 5000,
+        "franchise": 10000
+      }
     },
     {
       "id": "csbfp",
@@ -83,7 +104,17 @@
       "checked": "2026-12-15",
       "tier": "copper",
       "amountLabel": "Program ceiling: $1.15M total; sub-limits apply",
-      "milestoneNote": "Available to eligible start-ups and existing businesses with gross annual revenue up to $10M. No $30K revenue threshold is published. The $1.15M ceiling combines up to $1M in term loans and $150K in a separate working-capital line; equipment/leasehold and intangible/working-capital sub-limits apply. A participating lender makes the approval decision."
+      "milestoneNote": "No minimum annual revenue trigger is published; eligible start-ups and existing businesses may apply, subject to program and lender rules.",
+      "atByBusiness": {
+        "salon": 5000,
+        "trucking": 25000,
+        "restaurant": 10000,
+        "construction": 5000,
+        "retail": 10000,
+        "online": 5000,
+        "services": 5000,
+        "franchise": 10000
+      }
     },
     {
       "id": "apprenticeship-service",
@@ -136,7 +167,7 @@
       "name": "Truck or trailer asset-financing route",
       "type": "asset-finance",
       "tier": "copper",
-      "at": 10000,
+      "at": 25000,
       "max": 0,
       "businesses": [
         "trucking"
@@ -144,7 +175,7 @@
       "note": "Explore dealer/vendor financing, BDC equipment loans and bank asset financing for a commercial truck or trailer. Down payment, rate, term and approval depend on the asset and your full business profile. A revenue milestone unlocks this research—not automatic truck eligibility. The federal CSBFP may also support eligible equipment or leasehold costs for qualifying businesses; its overall caps and lender approval apply.",
       "url": "https://www.bdc.ca/en/articles-tools/money-finance/get-financing/how-finance-truck-or-trailer-purchase",
       "checked": "2026-12-20",
-      "milestoneNote": "No universal minimum annual revenue is published for this asset-financing route. This unlock is a research prompt only; lenders assess time in business, asset value, down payment, cash flow, credit and security."
+      "milestoneNote": "Shown as a sector-specific planning route at this stage; this is not a lender minimum or approval threshold. Confirm current terms with the provider."
     },
     {
       "id": "restaurant-equipment",
@@ -159,14 +190,14 @@
       "note": "Explore equipment loans or CSBFP financing for eligible ovens, refrigeration, dishwashers and other commercial equipment. Obtain supplier quotes and confirm eligibility with the lender. The federal CSBFP may also support eligible equipment or leasehold costs for qualifying businesses; its overall caps and lender approval apply.",
       "url": "https://www.bdc.ca/en/financing/equipment-loan",
       "checked": "2026-12-20",
-      "milestoneNote": "No universal minimum annual revenue is published for this asset-financing route. This unlock is a research prompt only; lenders assess time in business, asset value, down payment, cash flow, credit and security."
+      "milestoneNote": "Shown as a sector-specific planning route at this stage; this is not a lender minimum or approval threshold. Confirm current terms with the provider."
     },
     {
       "id": "salon-equipment",
       "name": "Salon chairs, stations & equipment financing",
       "type": "asset-finance",
       "tier": "copper",
-      "at": 10000,
+      "at": 5000,
       "max": 0,
       "businesses": [
         "salon"
@@ -174,14 +205,14 @@
       "note": "Explore equipment financing for eligible salon and barber equipment. Compare supplier terms with bank or BDC equipment financing and check the total cost. The federal CSBFP may also support eligible equipment or leasehold costs for qualifying businesses; its overall caps and lender approval apply.",
       "url": "https://www.bdc.ca/en/financing/equipment-loan",
       "checked": "2026-12-20",
-      "milestoneNote": "No universal minimum annual revenue is published for this asset-financing route. This unlock is a research prompt only; lenders assess time in business, asset value, down payment, cash flow, credit and security."
+      "milestoneNote": "Shown as a sector-specific planning route at this stage; this is not a lender minimum or approval threshold. Confirm current terms with the provider."
     },
     {
       "id": "construction-equipment",
       "name": "Construction vehicle, tool & equipment financing",
       "type": "asset-finance",
       "tier": "copper",
-      "at": 10000,
+      "at": 5000,
       "max": 0,
       "businesses": [
         "construction"
@@ -189,7 +220,7 @@
       "note": "Explore BDC equipment financing or CSBFP financing for eligible commercial vehicles, tools, trailers and machinery. The lender assesses the asset, cash flow and repayment capacity. The federal CSBFP may also support eligible equipment or leasehold costs for qualifying businesses; its overall caps and lender approval apply.",
       "url": "https://www.bdc.ca/en/financing/equipment-loan",
       "checked": "2026-12-20",
-      "milestoneNote": "No universal minimum annual revenue is published for this asset-financing route. This unlock is a research prompt only; lenders assess time in business, asset value, down payment, cash flow, credit and security."
+      "milestoneNote": "Shown as a sector-specific planning route at this stage; this is not a lender minimum or approval threshold. Confirm current terms with the provider."
     },
     {
       "id": "retail-fixtures",
@@ -204,14 +235,14 @@
       "note": "Explore equipment financing for eligible display cases, shelving, computers, checkout equipment and other store assets. Confirm the asset classification with the lender. The federal CSBFP may also support eligible equipment or leasehold costs for qualifying businesses; its overall caps and lender approval apply.",
       "url": "https://www.bdc.ca/en/financing/equipment-loan",
       "checked": "2026-12-20",
-      "milestoneNote": "No universal minimum annual revenue is published for this asset-financing route. This unlock is a research prompt only; lenders assess time in business, asset value, down payment, cash flow, credit and security."
+      "milestoneNote": "Shown as a sector-specific planning route at this stage; this is not a lender minimum or approval threshold. Confirm current terms with the provider."
     },
     {
       "id": "online-tech",
       "name": "Online business technology & software financing",
       "type": "asset-finance",
       "tier": "copper",
-      "at": 10000,
+      "at": 5000,
       "max": 0,
       "businesses": [
         "online"
@@ -219,14 +250,14 @@
       "note": "Explore financing for eligible computers, servers, software and certain intangible assets. Confirm that the specific website/platform project is eligible before relying on financing. The federal CSBFP may also support eligible equipment or leasehold costs for qualifying businesses; its overall caps and lender approval apply.",
       "url": "https://www.ised-isde.canada.ca/site/canada-small-business-financing-program/en/canada-small-business-financing-program/find-loan-your-small-business/helping-small-businesses-get-loans",
       "checked": "2026-12-20",
-      "milestoneNote": "No universal minimum annual revenue is published for this asset-financing route. This unlock is a research prompt only; lenders assess time in business, asset value, down payment, cash flow, credit and security."
+      "milestoneNote": "Shown as a sector-specific planning route at this stage; this is not a lender minimum or approval threshold. Confirm current terms with the provider."
     },
     {
       "id": "services-equipment",
       "name": "Professional equipment & technology financing",
       "type": "asset-finance",
       "tier": "copper",
-      "at": 10000,
+      "at": 5000,
       "max": 0,
       "businesses": [
         "services"
@@ -234,7 +265,7 @@
       "note": "Explore financing for eligible computers, servers, specialist equipment, software and commercial vehicles used by the business. The federal CSBFP may also support eligible equipment or leasehold costs for qualifying businesses; its overall caps and lender approval apply.",
       "url": "https://www.bdc.ca/en/financing/equipment-loan",
       "checked": "2026-12-20",
-      "milestoneNote": "No universal minimum annual revenue is published for this asset-financing route. This unlock is a research prompt only; lenders assess time in business, asset value, down payment, cash flow, credit and security."
+      "milestoneNote": "Shown as a sector-specific planning route at this stage; this is not a lender minimum or approval threshold. Confirm current terms with the provider."
     },
     {
       "id": "growth-government-finder",
@@ -263,7 +294,8 @@
       ],
       "note": "Compare Canadian franchise brands, published investment ranges, minimum liquid capital and franchise fees. Figures are indicative and must be confirmed in the franchisor’s current Franchise Disclosure Document.",
       "url": "https://www.cfa.ca/lookforafranchise/",
-      "checked": "2026-12-20"
+      "checked": "2026-12-20",
+      "milestoneNote": "Shown as a sector-specific planning route at this stage; this is not a lender minimum or approval threshold. Confirm current terms with the provider."
     },
     {
       "id": "franchise-startup-finance",
@@ -279,7 +311,7 @@
       "url": "https://www.bdc.ca/en/financing/starting-business-loan",
       "checked": "2026-12-20",
       "amountLabel": "Up to $150,000",
-      "milestoneNote": "BDC's published general criteria include a Canadian business, 12+ months in business, revenue generation and a good credit track record. A new franchise that has not opened and generated revenue may not meet these criteria yet."
+      "milestoneNote": "Shown as a sector-specific planning route at this stage; this is not a lender minimum or approval threshold. Confirm current terms with the provider."
     },
     {
       "id": "franchise-acquisition-finance",
@@ -294,7 +326,7 @@
       "note": "For an existing, revenue-generating franchise business with an agreed purchase price, BDC may assess a business acquisition loan. Expect to provide a letter of intent, financial statements or tax returns, down-payment details and transaction structure. Not intended as a pre-approval.",
       "url": "https://www.bdc.ca/en/financing/buy-transfer-a-business-loan",
       "checked": "2026-12-20",
-      "milestoneNote": "No universal revenue threshold is published on this page. Financing is assessed against the target business, purchase structure, cash flow, down payment and financial history."
+      "milestoneNote": "Shown as a sector-specific planning route at this stage; this is not a lender minimum or approval threshold. Confirm current terms with the provider."
     },
     {
       "id": "bdc-small-loan-350k",
@@ -385,7 +417,39 @@
         "Prepare equipment quotes, lease details, tax filings and cash-flow projections before a larger fit-out."
       ],
       "assetLabel": "Salon equipment package",
-      "assetExample": 20000
+      "assetExample": 20000,
+      "roadmap": {
+        "tiers": [
+          {
+            "id": "copper",
+            "name": "Solo Operator",
+            "threshold": 5000,
+            "achieve": "Build clean records, establish customers and identify realistic first purchases.",
+            "how": "Track deposits, keep business and personal finances separate, and confirm program eligibility."
+          },
+          {
+            "id": "silver",
+            "name": "Established Studio",
+            "threshold": 30000,
+            "achieve": "Support a stable operation with equipment, staff and working-capital planning.",
+            "how": "Prepare statements, supplier quotes, lease details and a cash-flow forecast."
+          },
+          {
+            "id": "gold",
+            "name": "Multi-Chair Salon",
+            "threshold": 100000,
+            "achieve": "Explore growth financing for larger assets, projects or expansion.",
+            "how": "Compare published lender criteria, profitability, debt service and repayment capacity."
+          },
+          {
+            "id": "diamond",
+            "name": "Salon Expansion",
+            "threshold": 300000,
+            "achieve": "Plan major expansion with strong financial controls and management capacity.",
+            "how": "Use detailed projections and confirm all terms directly with lenders."
+          }
+        ]
+      }
     },
     "trucking": {
       "title": "Trucking & transport growth path",
@@ -410,7 +474,39 @@
         "Before buying, compare the full monthly truck cost with conservative contracted revenue—not just gross sales."
       ],
       "assetLabel": "Truck or trailer purchase price",
-      "assetExample": 150000
+      "assetExample": 150000,
+      "roadmap": {
+        "tiers": [
+          {
+            "id": "copper",
+            "name": "Owner-Operator",
+            "threshold": 25000,
+            "achieve": "Build clean records, establish customers and identify realistic first purchases.",
+            "how": "Track deposits, keep business and personal finances separate, and confirm program eligibility."
+          },
+          {
+            "id": "silver",
+            "name": "Working Fleet",
+            "threshold": 100000,
+            "achieve": "Support a stable operation with equipment, staff and working-capital planning.",
+            "how": "Prepare statements, supplier quotes, lease details and a cash-flow forecast."
+          },
+          {
+            "id": "gold",
+            "name": "Fleet Builder",
+            "threshold": 300000,
+            "achieve": "Explore growth financing for larger assets, projects or expansion.",
+            "how": "Compare published lender criteria, profitability, debt service and repayment capacity."
+          },
+          {
+            "id": "diamond",
+            "name": "Regional Carrier",
+            "threshold": 750000,
+            "achieve": "Plan major expansion with strong financial controls and management capacity.",
+            "how": "Use detailed projections and confirm all terms directly with lenders."
+          }
+        ]
+      }
     },
     "restaurant": {
       "title": "Restaurant & food business growth path",
@@ -435,7 +531,39 @@
         "Get equipment quotes and a realistic opening/renovation budget before signing a lease."
       ],
       "assetLabel": "Kitchen equipment package",
-      "assetExample": 60000
+      "assetExample": 60000,
+      "roadmap": {
+        "tiers": [
+          {
+            "id": "copper",
+            "name": "Food Business Launch",
+            "threshold": 10000,
+            "achieve": "Build clean records, establish customers and identify realistic first purchases.",
+            "how": "Track deposits, keep business and personal finances separate, and confirm program eligibility."
+          },
+          {
+            "id": "silver",
+            "name": "Established Kitchen",
+            "threshold": 75000,
+            "achieve": "Support a stable operation with equipment, staff and working-capital planning.",
+            "how": "Prepare statements, supplier quotes, lease details and a cash-flow forecast."
+          },
+          {
+            "id": "gold",
+            "name": "Busy Restaurant",
+            "threshold": 250000,
+            "achieve": "Explore growth financing for larger assets, projects or expansion.",
+            "how": "Compare published lender criteria, profitability, debt service and repayment capacity."
+          },
+          {
+            "id": "diamond",
+            "name": "Restaurant Expansion",
+            "threshold": 600000,
+            "achieve": "Plan major expansion with strong financial controls and management capacity.",
+            "how": "Use detailed projections and confirm all terms directly with lenders."
+          }
+        ]
+      }
     },
     "construction": {
       "title": "Construction & skilled-trades growth path",
@@ -460,7 +588,39 @@
         "Prepare equipment quotes, financial statements, tax filings and a cash-flow forecast."
       ],
       "assetLabel": "Work truck, trailer or equipment",
-      "assetExample": 75000
+      "assetExample": 75000,
+      "roadmap": {
+        "tiers": [
+          {
+            "id": "copper",
+            "name": "Independent Trade",
+            "threshold": 5000,
+            "achieve": "Build clean records, establish customers and identify realistic first purchases.",
+            "how": "Track deposits, keep business and personal finances separate, and confirm program eligibility."
+          },
+          {
+            "id": "silver",
+            "name": "Established Contractor",
+            "threshold": 50000,
+            "achieve": "Support a stable operation with equipment, staff and working-capital planning.",
+            "how": "Prepare statements, supplier quotes, lease details and a cash-flow forecast."
+          },
+          {
+            "id": "gold",
+            "name": "Growing Construction Firm",
+            "threshold": 150000,
+            "achieve": "Explore growth financing for larger assets, projects or expansion.",
+            "how": "Compare published lender criteria, profitability, debt service and repayment capacity."
+          },
+          {
+            "id": "diamond",
+            "name": "Major Contractor",
+            "threshold": 400000,
+            "achieve": "Plan major expansion with strong financial controls and management capacity.",
+            "how": "Use detailed projections and confirm all terms directly with lenders."
+          }
+        ]
+      }
     },
     "retail": {
       "title": "Retail business growth path",
@@ -485,7 +645,39 @@
         "Prepare supplier quotes, inventory plans, POS reports and cash-flow projections."
       ],
       "assetLabel": "Store fixtures and POS equipment",
-      "assetExample": 30000
+      "assetExample": 30000,
+      "roadmap": {
+        "tiers": [
+          {
+            "id": "copper",
+            "name": "Independent Retailer",
+            "threshold": 10000,
+            "achieve": "Build clean records, establish customers and identify realistic first purchases.",
+            "how": "Track deposits, keep business and personal finances separate, and confirm program eligibility."
+          },
+          {
+            "id": "silver",
+            "name": "Established Store",
+            "threshold": 75000,
+            "achieve": "Support a stable operation with equipment, staff and working-capital planning.",
+            "how": "Prepare statements, supplier quotes, lease details and a cash-flow forecast."
+          },
+          {
+            "id": "gold",
+            "name": "Growing Retail Business",
+            "threshold": 250000,
+            "achieve": "Explore growth financing for larger assets, projects or expansion.",
+            "how": "Compare published lender criteria, profitability, debt service and repayment capacity."
+          },
+          {
+            "id": "diamond",
+            "name": "Multi-Location Retailer",
+            "threshold": 600000,
+            "achieve": "Plan major expansion with strong financial controls and management capacity.",
+            "how": "Use detailed projections and confirm all terms directly with lenders."
+          }
+        ]
+      }
     },
     "online": {
       "title": "Online & e-commerce growth path",
@@ -510,7 +702,39 @@
         "Prepare software/vendor quotes, platform revenue reports and a 12-month cash-flow forecast."
       ],
       "assetLabel": "Computers, servers and software",
-      "assetExample": 15000
+      "assetExample": 15000,
+      "roadmap": {
+        "tiers": [
+          {
+            "id": "copper",
+            "name": "Independent Digital Business",
+            "threshold": 5000,
+            "achieve": "Build clean records, establish customers and identify realistic first purchases.",
+            "how": "Track deposits, keep business and personal finances separate, and confirm program eligibility."
+          },
+          {
+            "id": "silver",
+            "name": "Growing Online Brand",
+            "threshold": 50000,
+            "achieve": "Support a stable operation with equipment, staff and working-capital planning.",
+            "how": "Prepare statements, supplier quotes, lease details and a cash-flow forecast."
+          },
+          {
+            "id": "gold",
+            "name": "Established Digital Company",
+            "threshold": 150000,
+            "achieve": "Explore growth financing for larger assets, projects or expansion.",
+            "how": "Compare published lender criteria, profitability, debt service and repayment capacity."
+          },
+          {
+            "id": "diamond",
+            "name": "Scaled Digital Business",
+            "threshold": 500000,
+            "achieve": "Plan major expansion with strong financial controls and management capacity.",
+            "how": "Use detailed projections and confirm all terms directly with lenders."
+          }
+        ]
+      }
     },
     "services": {
       "title": "Professional & other services growth path",
@@ -535,7 +759,39 @@
         "Prepare client agreements, equipment/software quotes and realistic revenue projections."
       ],
       "assetLabel": "Professional equipment or technology",
-      "assetExample": 25000
+      "assetExample": 25000,
+      "roadmap": {
+        "tiers": [
+          {
+            "id": "copper",
+            "name": "Independent Professional",
+            "threshold": 5000,
+            "achieve": "Build clean records, establish customers and identify realistic first purchases.",
+            "how": "Track deposits, keep business and personal finances separate, and confirm program eligibility."
+          },
+          {
+            "id": "silver",
+            "name": "Established Practice",
+            "threshold": 50000,
+            "achieve": "Support a stable operation with equipment, staff and working-capital planning.",
+            "how": "Prepare statements, supplier quotes, lease details and a cash-flow forecast."
+          },
+          {
+            "id": "gold",
+            "name": "Growing Practice",
+            "threshold": 150000,
+            "achieve": "Explore growth financing for larger assets, projects or expansion.",
+            "how": "Compare published lender criteria, profitability, debt service and repayment capacity."
+          },
+          {
+            "id": "diamond",
+            "name": "Multi-Team Practice",
+            "threshold": 400000,
+            "achieve": "Plan major expansion with strong financial controls and management capacity.",
+            "how": "Use detailed projections and confirm all terms directly with lenders."
+          }
+        ]
+      }
     },
     "franchise": {
       "title": "Buy a franchise — Canadian franchise marketplace",
@@ -560,7 +816,39 @@
         "Build conservative monthly projections and prove the business can cover rent, payroll, royalties, debt payments and owner compensation."
       ],
       "assetLabel": "Franchise investment",
-      "assetExample": 0
+      "assetExample": 0,
+      "roadmap": {
+        "tiers": [
+          {
+            "id": "copper",
+            "name": "Franchise Explorer",
+            "threshold": 10000,
+            "achieve": "Build clean records, establish customers and identify realistic first purchases.",
+            "how": "Track deposits, keep business and personal finances separate, and confirm program eligibility."
+          },
+          {
+            "id": "silver",
+            "name": "First-Location Plan",
+            "threshold": 100000,
+            "achieve": "Support a stable operation with equipment, staff and working-capital planning.",
+            "how": "Prepare statements, supplier quotes, lease details and a cash-flow forecast."
+          },
+          {
+            "id": "gold",
+            "name": "Franchise Operator",
+            "threshold": 300000,
+            "achieve": "Explore growth financing for larger assets, projects or expansion.",
+            "how": "Compare published lender criteria, profitability, debt service and repayment capacity."
+          },
+          {
+            "id": "diamond",
+            "name": "Multi-Unit Franchise Group",
+            "threshold": 750000,
+            "achieve": "Plan major expansion with strong financial controls and management capacity.",
+            "how": "Use detailed projections and confirm all terms directly with lenders."
+          }
+        ]
+      }
     }
   },
   "franchiseBrands": [
