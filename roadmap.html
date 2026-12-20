@@ -205,6 +205,7 @@
 var programs = [];
 var businesses = [];
 var businessProfiles = {};
+var franchiseBrands = [];
 var openTiers = {};
 var lastRev = 10000;
 
@@ -282,7 +283,8 @@ function privateLenderToolHtml() {
     construction:[['vehicle','Work truck, trailer or machinery'],['materials','Materials for confirmed contracts'],['working','Payroll or operating cash between jobs'],['hire','Hire tradespeople or apprentices'],['expand','Add a crew or expand the shop']],
     retail:[['inventory','Inventory and supplier orders'],['fixtures','Store fixtures, shelving or POS equipment'],['online','Build online sales or e-commerce systems'],['working','Payroll, rent or operating cash'],['expand','Open another location']],
     online:[['technology','Computers, servers or software'],['platform','Build or improve a website/platform'],['working','Fulfilment, contractors or operating cash'],['hire','Hire developers or digital staff'],['expand','Scale sales into new markets']],
-    services:[['technology','Professional equipment or software'],['office','Office or clinic fit-out'],['working','Payroll or operating cash'],['hire','Hire professionals or contractors'],['expand','Expand service capacity or locations']]
+    services:[['technology','Professional equipment or software'],['office','Office or clinic fit-out'],['working','Payroll or operating cash'],['hire','Hire professionals or contractors'],['expand','Expand service capacity or locations']],
+    franchise:[['startup','Pay franchise startup and opening costs'],['purchase','Buy an existing franchise location'],['fitout','Build or renovate a franchise location'],['working','Working capital, inventory and payroll'],['multiunit','Acquire another franchise territory or location']]
   };
   var purposes=purposeSets[sectorId]||[['equipment','Buy equipment or a vehicle'],['working','Working capital / cover operating costs'],['hire','Hire staff'],['expand','Expand the business'],['contracts','Fund materials for confirmed contracts'],['buy','Buy a business or franchise']];
   var purposeOptions=purposes.map(function(x){return '<option value="'+x[0]+'">'+x[1]+'</option>';}).join('');
@@ -554,6 +556,7 @@ function renderSectorGuide(rev) {
   var host=document.getElementById('sectorGuide');
   if(!host) return;
   if(!p){host.innerHTML='';return;}
+  if(id==='franchise'){renderFranchiseGuide(p);return;}
   var cards=p.opportunities.map(function(item){
     return '<div class="unlock"><b>'+esc(item[0])+'</b><br>'+esc(item[1])+'</div>';
   }).join('');
@@ -572,6 +575,73 @@ function renderSectorGuide(rev) {
   updateSectorAssetCalc();
 }
 
+function franchiseInvestmentText(b){
+  if(b.investmentLow===null||b.investmentLow===undefined) return 'Total project cost: contact franchisor / varies by opportunity';
+  if(b.investmentHigh===null||b.investmentHigh===undefined) return 'Total project cost: '+money(b.investmentLow)+'+';
+  return 'Total project cost: '+money(b.investmentLow)+'–'+money(b.investmentHigh);
+}
+function franchiseCashText(b){
+  if(b.cashHigh===null||b.cashHigh===undefined||b.cashHigh===b.cashLow) return 'Minimum liquid / unencumbered cash: '+money(b.cashLow);
+  return 'Published cash requirement: '+money(b.cashLow)+'–'+money(b.cashHigh);
+}
+function renderFranchiseGuide(p){
+  var host=document.getElementById('sectorGuide');
+  var cards=franchiseBrands.map(function(b){
+    var fee=b.fee===null||b.fee===undefined?'Not publicly stated':money(b.fee);
+    return '<div class="pcard"><div class="ptop"><span class="ptype">'+esc(b.segment)+'</span><span class="pamt">'+(b.fee===null||b.fee===undefined?'Fee varies':'Fee '+fee)+'</span></div>'+
+      '<div class="pname">'+esc(b.name)+'</div><div class="pnote"><b>'+esc(franchiseInvestmentText(b))+'</b><br>'+esc(franchiseCashText(b))+'<br>'+esc(b.capitalNote)+'</div>'+
+      '<a href="'+esc(b.url)+'" target="_blank" rel="noopener">Official franchise information</a>'+
+      '<div class="checked">Source: '+esc(b.source)+'. Checked '+esc(b.checked)+'. Confirm current terms directly with the franchisor.</div></div>';
+  }).join('');
+  var options=franchiseBrands.map(function(b){return '<option value="'+esc(b.id)+'">'+esc(b.name)+'</option>';}).join('');
+  host.innerHTML='<div class="unlock next"><b>'+esc(p.title)+'</b><br>'+esc(p.summary)+
+    '<div style="margin-top:10px"><b>Featured Canadian franchise brands</b></div>'+
+    '<div class="small" style="margin:6px 0 10px">A curated starting directory, not every franchise operating in Canada. Brand availability, territory openings and resale opportunities change. Amounts are indicative published figures in Canadian dollars—not quotes or guarantees.</div>'+
+    '<div class="pl-grid">'+cards+'</div>'+
+    '<div class="unlock" style="margin-top:12px"><b>Franchise capital and loan planner</b><br><span class="small">Choose a brand, enter the cash you can invest, and estimate the remaining capital gap. For brands without a published total cost, contact the franchisor for a current project budget.</span>'+
+    '<div class="pl-grid" style="margin-top:10px">'+
+    '<div class="pl-field"><label for="franchiseBrandChoice">Franchise brand</label><select id="franchiseBrandChoice">'+options+'</select></div>'+
+    '<div class="pl-field"><label for="franchiseAvailableCash">Your available investment cash</label><input id="franchiseAvailableCash" type="number" min="0" max="10000000" step="5000" value="150000"></div>'+
+    '<div class="pl-field"><label for="franchiseRate">Illustrative annual interest rate (%)</label><input id="franchiseRate" type="number" min="0" max="30" step="0.25" value="10"></div>'+
+    '<div class="pl-field"><label for="franchiseTerm">Illustrative repayment term</label><select id="franchiseTerm"><option value="36">36 months</option><option value="60">60 months</option><option value="84" selected>84 months</option><option value="120">120 months</option><option value="180">180 months</option></select></div></div>'+
+    '<div class="pl-metrics" style="margin-top:10px"><div class="pl-metric"><b id="franchiseCashGap">$0</b><span>Gap to minimum cash requirement</span></div><div class="pl-metric"><b id="franchiseLoanNeed">—</b><span>Illustrative capital still needed</span></div><div class="pl-metric"><b id="franchiseMonthly">—</b><span>Illustrative monthly payment</span></div></div>'+
+    '<div id="franchisePlannerNote" class="small" style="margin-top:8px"></div></div>'+
+    '<div class="unlock"><b>Funding routes and preparation</b></div>'+
+    p.opportunities.map(function(item){return '<div class="unlock"><b>'+esc(item[0])+'</b><br>'+esc(item[1])+'</div>';}).join('')+
+    '<div class="small" style="margin-top:8px">Revenue milestones in the roadmap unlock research, not eligibility. Franchisees may need substantial unencumbered cash, net worth and working capital. Do not use your full available cash as a down payment—keep a reserve for opening costs and slow months. Obtain the current provincial Franchise Disclosure Document and independent legal/accounting advice before signing.</div></div>';
+  updateFranchiseCalc();
+}
+function updateFranchiseCalc(){
+  var choice=document.getElementById('franchiseBrandChoice');
+  var cashEl=document.getElementById('franchiseAvailableCash');
+  var rateEl=document.getElementById('franchiseRate');
+  var termEl=document.getElementById('franchiseTerm');
+  if(!choice||!cashEl||!rateEl||!termEl) return;
+  var b=franchiseBrands.find(function(x){return x.id===choice.value;});
+  if(!b) return;
+  var cash=Math.max(0,Number(cashEl.value)||0);
+  var rate=Math.max(0,Math.min(30,Number(rateEl.value)||0));
+  var months=Math.max(1,Number(termEl.value)||84);
+  var cashGap=Math.max(0,b.cashLow-cash);
+  var gapEl=document.getElementById('franchiseCashGap');
+  var loanEl=document.getElementById('franchiseLoanNeed');
+  var monthlyEl=document.getElementById('franchiseMonthly');
+  var note=document.getElementById('franchisePlannerNote');
+  gapEl.textContent=money(cashGap);
+  if(b.investmentLow===null||b.investmentLow===undefined){
+    loanEl.textContent='Contact franchisor';
+    monthlyEl.textContent='Not available';
+    note.textContent='This brand does not publish a single total investment range. Your entered cash is compared with the published minimum liquid-cash requirement only. Request the specific restaurant or territory cost, then confirm financing with a lender.';
+    return;
+  }
+  var estimate=b.investmentHigh===null||b.investmentHigh===undefined?b.investmentLow:(b.investmentLow+b.investmentHigh)/2;
+  var principal=Math.max(0,estimate-cash);
+  var monthlyRate=rate/1200;
+  var payment=monthlyRate===0?principal/months:principal*monthlyRate/(1-Math.pow(1+monthlyRate,-months));
+  loanEl.textContent=money(principal);
+  monthlyEl.textContent=money(payment);
+  note.textContent='Planner uses the midpoint of the published investment range'+(b.investmentHigh===null||b.investmentHigh===undefined?' (minimum published cost)':'')+' and subtracts your entered cash. It is not a lender offer or a recommended borrowing amount. The cash-gap figure compares your cash only with the brand’s stated minimum cash requirement; additional working capital, fees, taxes and contingency may be needed. Monthly payment assumes a fully amortizing loan at your editable rate and term; actual franchise financing may be structured differently.';
+}
 function updateSectorAssetCalc() {
   var priceEl=document.getElementById('sectorAssetPrice');
   var downEl=document.getElementById('sectorDownPct');
@@ -601,9 +671,12 @@ document.getElementById('sectorGuide').addEventListener('input',function(e){
     var range=document.getElementById('sectorAssetPrice');
     if(range) range.value=Math.max(Number(range.min),Math.min(Number(range.max),Number(e.target.value)||Number(range.min)));
   }
+  if(e.target.id && e.target.id.indexOf('franchise')===0) updateFranchiseCalc();
   updateSectorAssetCalc();
 });
-document.getElementById('sectorGuide').addEventListener('change',updateSectorAssetCalc);
+document.getElementById('sectorGuide').addEventListener('change',function(){
+  updateSectorAssetCalc();updateFranchiseCalc();
+});
 
 function render(rev, celebrate) {
   var level = Math.max(1, Math.min(50, Math.round(rev / 20000)));
@@ -725,6 +798,7 @@ fetch('programs.json')
     programs = d.programs;
     businesses = d.businesses;
     businessProfiles = d.businessProfiles || {};
+    franchiseBrands = d.franchiseBrands || [];
     var sel = document.getElementById('biz');
     for (var i = 0; i < businesses.length; i++) {
       var o = document.createElement('option');
