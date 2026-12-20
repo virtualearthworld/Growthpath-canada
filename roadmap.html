@@ -63,6 +63,55 @@
   #pop { position: fixed; left: 50%; top: 16%; transform: translateX(-50%) scale(0); background: #ffd54a; color: #222; padding: 14px 22px; border-radius: 14px; font-weight: bold; font-size: 1.05rem; z-index: 20; transition: transform 0.25s; text-align: center; max-width: 85%; }
   #pop.show { transform: translateX(-50%) scale(1); }
   canvas { position: fixed; left: 0; top: 0; width: 100%; height: 100%; pointer-events: none; z-index: 10; }
+  /* Private lender quest dashboard */
+  .pl-game { margin-top:14px; padding:16px; border-radius:18px; color:#f4f7ff; background:radial-gradient(circle at 85% 0%,rgba(91,103,255,.38),transparent 34%),linear-gradient(145deg,#10152f,#172b50 65%,#18213d); border:1px solid rgba(143,211,255,.55); box-shadow:0 12px 32px rgba(0,0,0,.28); }
+  .pl-game * { box-sizing:border-box; }
+  .pl-hero { display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap; }
+  .pl-kicker { color:#8fe6ff;font-size:.7rem;font-weight:800;letter-spacing:1.6px;text-transform:uppercase; }
+  .pl-title { font-size:1.35rem;font-weight:900;margin:4px 0; }
+  .pl-sub { color:#c7d7f7;font-size:.86rem;line-height:1.4; }
+  .pl-rank { padding:8px 12px;border-radius:999px;background:linear-gradient(90deg,#7757e8,#348bc4);font-size:.75rem;font-weight:800;white-space:nowrap; }
+  .pl-track { display:flex;gap:5px;margin:16px 0 13px; }
+  .pl-track span { height:6px;flex:1;border-radius:9px;background:#394766; }
+  .pl-track span.on { background:linear-gradient(90deg,#47e1c1,#8fe6ff);box-shadow:0 0 10px #47e1c188; }
+  .pl-step { display:none;animation:plIn .25s ease; }
+  .pl-step.active { display:block; }
+  @keyframes plIn { from{opacity:.25;transform:translateY(5px)}to{opacity:1;transform:translateY(0)} }
+  .pl-stephead { display:flex;align-items:center;gap:10px;margin:8px 0 12px; }
+  .pl-stepnum { width:34px;height:34px;border-radius:11px;background:#293e68;display:grid;place-items:center;font-weight:900;color:#8fe6ff; }
+  .pl-stepname { font-weight:850;font-size:1rem; }
+  .pl-grid { display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px; }
+  .pl-field { min-width:0;padding:11px;border-radius:13px;background:rgba(255,255,255,.07);border:1px solid rgba(190,210,255,.12); }
+  .pl-field.wide { grid-column:1/-1; }
+  .pl-field label { display:block;margin:0 0 7px;font-size:.78rem;font-weight:750;color:#dce8ff; }
+  .pl-field input[type=number],.pl-field select { width:100%;padding:10px;border:1px solid #50658b;border-radius:9px;background:#111d38;color:white;font-size:1rem; }
+  .pl-field input[type=range] { width:100%;accent-color:#65e5cf; }
+  .pl-value { color:#8fe6ff;font-weight:900;font-size:1.05rem; }
+  .pl-hint { font-size:.7rem;color:#9fb4d7;margin-top:5px;line-height:1.35; }
+  .pl-chips { display:flex;flex-wrap:wrap;gap:7px; }
+  .pl-chip { display:inline-flex;align-items:center;gap:6px;padding:8px 10px;border-radius:999px;background:#26395e;color:#e7efff;font-size:.75rem;border:1px solid #526b99; }
+  .pl-chip input { accent-color:#59dfc2; }
+  .pl-actions { display:flex;justify-content:space-between;gap:9px;margin-top:14px; }
+  .pl-btn { border:0;border-radius:11px;padding:11px 15px;font-weight:850;cursor:pointer;color:#10213c;background:linear-gradient(90deg,#72f0ce,#8fe6ff); }
+  .pl-btn.secondary { color:#e7efff;background:#2b3d60;border:1px solid #58709a; }
+  .pl-btn:disabled { opacity:.4;cursor:not-allowed; }
+  .pl-result { display:none;margin-top:15px; }
+  .pl-result.show { display:block; }
+  .pl-scorebox { padding:15px;border-radius:16px;background:linear-gradient(135deg,rgba(72,225,193,.15),rgba(112,139,255,.18));border:1px solid rgba(143,230,255,.35); }
+  .pl-scoretop { display:flex;justify-content:space-between;gap:10px;align-items:center; }
+  .pl-score { font-size:2.1rem;font-weight:950;color:#8fffe0; }
+  .pl-meter { height:11px;border-radius:99px;background:#344361;overflow:hidden;margin:10px 0; }
+  .pl-meter span { display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#ffca68,#59dfc2,#8fe6ff);width:0;transition:width .5s; }
+  .pl-range { font-size:1.65rem;font-weight:950;color:#fff;margin:6px 0; }
+  .pl-metrics { display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px; }
+  .pl-metric { padding:10px;border-radius:11px;background:rgba(0,0,0,.2); }
+  .pl-metric b { display:block;font-size:1rem;color:#8fe6ff; }
+  .pl-metric span { font-size:.7rem;color:#c3d2ed; }
+  .pl-checks { list-style:none;padding:0;margin:12px 0; }
+  .pl-checks li { padding:8px 0;border-bottom:1px solid #ffffff17;font-size:.82rem;line-height:1.35; }
+  .pl-checks b { color:#8fffe0; }
+  .pl-disclaimer { font-size:.7rem;line-height:1.45;color:#aebfdf;margin-top:12px; }
+  @media(max-width:480px){.pl-grid{grid-template-columns:1fr}.pl-field.wide{grid-column:auto}.pl-range{font-size:1.35rem}}
 </style>
 </head>
 <body>
@@ -160,35 +209,99 @@ function focus(rev) {
 }
 
 function privateLenderToolHtml() {
-  return '<div class="pcard" style="border:1px solid #8fd3ff;margin-top:12px">' +
-    '<div class="pname">Private lender estimate</div>' +
-    '<div class="pnote">Estimate a possible planning range using your business figures. This is not an approval or a lender quote.</div>' +
-    '<label>Annual business revenue ($)<input id="plRevenue" type="number" min="0" value="50000" style="width:100%;padding:8px;margin:5px 0"></label>' +
-    '<label>Annual operating profit ($)<input id="plProfit" type="number" value="10000" style="width:100%;padding:8px;margin:5px 0"></label>' +
-    '<label>Owner credit score<input id="plCredit" type="number" min="300" max="900" value="680" style="width:100%;padding:8px;margin:5px 0"></label>' +
-    '<label>Existing monthly loan payments ($)<input id="plDebt" type="number" min="0" value="0" style="width:100%;padding:8px;margin:5px 0"></label>' +
-    '<button type="button" id="plCalculate" style="padding:10px 14px;border:0;border-radius:8px;cursor:pointer">Estimate private financing</button>' +
-    '<div id="plResult" aria-live="polite" class="pnote" style="margin-top:10px">Enter your figures and calculate an illustrative range.</div>' +
-    '<div class="small">The range uses 10%–20% of annual revenue, capped at the example $50,000 product amount. Profit, credit and existing debt are shown as review factors—not automatic approval rules. Private lender pricing varies and may be substantially higher than bank financing.</div>' +
-    '</div>';
+  return '<section class="pl-game" id="plGame">' +
+    '<div class="pl-hero"><div><div class="pl-kicker">Side quest · Capital explorer</div><div class="pl-title">Unlock your funding potential</div><div class="pl-sub">Build your business profile, earn your readiness level and discover which private-lending routes may be worth exploring.</div></div><div class="pl-rank" id="plRank">LEVEL 1 · STARTER</div></div>' +
+    '<div class="pl-track" id="plTrack"><span class="on"></span><span></span><span></span><span></span></div>' +
+    '<div class="pl-step active" data-pl-step="0"><div class="pl-stephead"><div class="pl-stepnum">01</div><div><div class="pl-stepname">Your business journey</div><div class="pl-hint">How long have you been building?</div></div></div>' +
+    '<div class="pl-grid">' +
+    plNumberField("plYears","Years actively operating",2,0,40,"Use completed years. You can enter months below for a newer business.") +
+    plNumberField("plMonths","Additional months",0,0,11,"For example: 1 year and 6 months = 1 year + 6 months.") +
+    '<div class="pl-field wide"><label>Business structure</label><select id="plStructure"><option value="incorporated">Incorporated company</option><option value="sole">Sole proprietorship</option><option value="partnership">Partnership</option><option value="other">Other / not sure</option></select></div>' +
+    '<div class="pl-field wide"><label>Business registration</label><div class="pl-chips"><label class="pl-chip"><input type="checkbox" id="plRegistered" checked> Registered in Canada</label><label class="pl-chip"><input type="checkbox" id="plBank" checked> Business bank account</label><label class="pl-chip"><input type="checkbox" id="plCra" checked> CRA filings up to date</label></div></div>' +
+    '</div><div class="pl-actions"><span></span><button class="pl-btn" type="button" data-pl-next="1">Next mission →</button></div></div>' +
+    '<div class="pl-step" data-pl-step="1"><div class="pl-stephead"><div class="pl-stepnum">02</div><div><div class="pl-stepname">Your revenue trail</div><div class="pl-hint">Show the journey—not just one year.</div></div></div>' +
+    '<div class="pl-grid">' +
+    plNumberField("plRev1","Revenue · 3 years ago ($)",0,0,10000000,"Enter 0 if the business had not started yet.") +
+    plNumberField("plRev2","Revenue · 2 years ago ($)",0,0,10000000,"") +
+    plNumberField("plRev3","Revenue · last year ($)",0,0,10000000,"") +
+    plNumberField("plRev4","Revenue · most recent year ($)",50000,0,10000000,"Use your latest completed or current annual estimate.") +
+    plNumberField("plMonthly","Average monthly deposits ($)",Math.round(50000/12),0,1000000,"Approximate business-account deposits.") +
+    plNumberField("plProfit","Annual operating profit ($)",10000,-1000000,5000000,"After normal operating costs, before financing costs and tax.") +
+    '<div class="pl-field wide"><label>How have sales been moving?</label><select id="plTrend"><option value="growing">Growing steadily</option><option value="stable">Mostly stable</option><option value="uneven">Up and down by season</option><option value="declining">Recently declining</option></select></div>' +
+    '</div><div class="pl-actions"><button class="pl-btn secondary" type="button" data-pl-prev="0">← Back</button><button class="pl-btn" type="button" data-pl-next="2">Next mission →</button></div></div>' +
+    '<div class="pl-step" data-pl-step="2"><div class="pl-stephead"><div class="pl-stepnum">03</div><div><div class="pl-stepname">Repayment strength & trust</div><div class="pl-hint">Lenders want to understand the money coming in and going out.</div></div></div>' +
+    '<div class="pl-grid">' +
+    '<div class="pl-field wide"><label>Owner credit score · <span class="pl-value" id="plCreditValue">650</span></label><input id="plCredit" type="range" min="300" max="900" step="10" value="650"><div class="pl-hint">Choose the approximate range from your latest credit report.</div></div>' +
+    plNumberField("plDebt","Existing monthly loan payments ($)",0,0,100000,"Include business loans, vehicle financing and other regular debt payments.") +
+    plNumberField("plCash","Monthly cash left after operating costs & current debt ($)",1500,-100000,100000,"A rough average of what remains to support a new payment.") +
+    '<div class="pl-field wide"><label>How many months of business bank statements can you provide?</label><select id="plStatements"><option value="0">Not available yet</option><option value="3">3 months</option><option value="6" selected>6 months</option><option value="12">12 months</option></select></div>' +
+    '<div class="pl-field wide"><label>Any collateral available if a lender asks?</label><select id="plCollateral"><option value="no">No / prefer unsecured</option><option value="equipment">Equipment or vehicle</option><option value="inventory">Inventory or business assets</option><option value="property">Commercial property</option><option value="unsure">Not sure</option></select></div>' +
+    '</div><div class="pl-actions"><button class="pl-btn secondary" type="button" data-pl-prev="1">← Back</button><button class="pl-btn" type="button" data-pl-next="3">Next mission →</button></div></div>' +
+    '<div class="pl-step" data-pl-step="3"><div class="pl-stephead"><div class="pl-stepnum">04</div><div><div class="pl-stepname">Your funding mission</div><div class="pl-hint">Tell the dashboard what you want to achieve.</div></div></div>' +
+    '<div class="pl-grid">' +
+    '<div class="pl-field wide"><label>How much funding are you exploring?</label><div class="pl-value" id="plAskValue">$25,000</div><input id="plAsk" type="range" min="5000" max="250000" step="5000" value="25000"><div class="pl-hint">This is your target—not an approval amount.</div></div>' +
+    '<div class="pl-field wide"><label>What will the money help you do?</label><select id="plPurpose"><option value="equipment">Buy equipment or a vehicle</option><option value="working">Working capital / cover operating costs</option><option value="hire">Hire staff or add a crew</option><option value="expand">Expand / open another location</option><option value="contracts">Fund materials for confirmed contracts</option><option value="buy">Buy a business or franchise</option><option value="other">Other business purpose</option></select></div>' +
+    '</div><div class="pl-actions"><button class="pl-btn secondary" type="button" data-pl-prev="2">← Back</button><button class="pl-btn" type="button" id="plReveal">Reveal my funding dashboard ✦</button></div></div>' +
+    '<div class="pl-result" id="plResult" aria-live="polite"></div>' +
+    '<div class="pl-disclaimer">This is an educational screening game, not a credit score, pre-approval or lender decision. Private lenders use different rules and may request bank statements, tax filings, financial statements, owner details, security and personal guarantees. Never treat the illustrative range as an offer. Compare total repayment, fees and payment frequency before accepting financing.</div>' +
+    '</section>';
 }
 
-function calculatePrivateLender() {
-  var revenue = Math.max(0, Number(document.getElementById('plRevenue').value) || 0);
-  var profit = Number(document.getElementById('plProfit').value) || 0;
-  var credit = Number(document.getElementById('plCredit').value) || 0;
-  var debt = Math.max(0, Number(document.getElementById('plDebt').value) || 0);
-  var low = Math.min(50000, revenue * 0.10);
-  var high = Math.min(50000, revenue * 0.20);
-  var factors = [];
-  factors.push(profit > 0 ? 'Positive operating profit entered' : 'No positive operating profit entered');
-  factors.push(credit >= 680 ? 'Credit score may support a lender review' : 'Credit score may limit lender options');
-  factors.push(debt === 0 ? 'No existing monthly loan payments entered' : 'Existing debt payments will affect affordability');
-  var result = document.getElementById('plResult');
-  result.innerHTML = '<b>Illustrative planning range: ' + money(low) + '–' + money(high) + '</b><br>' +
-    'Annual revenue entered: ' + money(revenue) + '<br>' +
-    '<ul><li>' + factors.join('</li><li>') + '</li></ul>' +
-    '<b>Important:</b> lenders may offer less or decline. They assess bank deposits, cash flow, time in business, credit, debt, fees and security. Check the actual offer and total repayment cost before accepting.';
+function plNumberField(id,label,value,min,max,hint) {
+  return '<div class="pl-field"><label for="' + id + '">' + label + '</label><input id="' + id + '" type="number" min="' + min + '" max="' + max + '" value="' + value + '">' + (hint ? '<div class="pl-hint">' + hint + '</div>' : '') + '</div>';
+}
+
+function plVal(id) { return Number(document.getElementById(id).value) || 0; }
+function plShowStep(n) {
+  var steps = document.querySelectorAll('#plGame .pl-step');
+  for (var i=0;i<steps.length;i++) steps[i].classList.toggle('active',i===n);
+  var bars = document.querySelectorAll('#plTrack span');
+  for (var j=0;j<bars.length;j++) bars[j].classList.toggle('on',j<=n);
+  document.getElementById('plRank').textContent='LEVEL '+(n+1)+' · '+['STARTER','BUILDER','RISING','READY TO REVEAL'][n];
+}
+function plDashboard() {
+  var years=plVal('plYears')+plVal('plMonths')/12;
+  var revs=[plVal('plRev1'),plVal('plRev2'),plVal('plRev3'),plVal('plRev4')];
+  var revenue=revs[3];
+  var profit=plVal('plProfit');
+  var monthly=plVal('plMonthly');
+  var cash=plVal('plCash');
+  var credit=plVal('plCredit');
+  var statements=plVal('plStatements');
+  var registered=document.getElementById('plRegistered').checked;
+  var bank=document.getElementById('plBank').checked;
+  var cra=document.getElementById('plCra').checked;
+  var growth=revs[2]>0?((revenue-revs[2])/revs[2])*100:null;
+  var points=0,checks=[];
+  function check(ok,good,bad,weight){if(ok){points+=weight;checks.push('<li>✦ <b>'+good+'</b></li>');}else{checks.push('<li>○ '+bad+'</li>');}}
+  check(years>=1,'At least 12 months of operating history','Under 12 months in business: fewer alternative-lender routes may be available.',15);
+  check(revenue>=120000,'Revenue meets a $120K/year published alternative-lender example','Revenue is below a $120K/year published example threshold.',20);
+  check(credit>=600,'Credit meets a 600+ published lender example','Credit is below a 600+ published lender example.',15);
+  check(registered,'Canadian business registration confirmed','Confirm your Canadian business registration.',10);
+  check(bank,'Business bank account confirmed','Open/use a dedicated business bank account.',10);
+  check(statements>=6,'Six or more months of bank statements available','Gather 3–6 months of business bank statements.',10);
+  check(profit>0,'Positive operating profit entered','Work on improving or documenting operating profitability.',10);
+  check(cash>0,'Positive monthly cash available after current commitments','Current cash-flow estimate is tight or negative.',10);
+  var ask=plVal('plAsk');
+  var illustrativeLow=Math.min(50000,revenue*.05);
+  var illustrativeHigh=Math.min(50000,revenue*.15);
+  var targetText=ask<=illustrativeHigh?'Your target sits within the dashboard’s illustrative revenue-based exploration band.':'Your target is above the dashboard’s illustrative band; a lender may offer less or require stronger cash flow/security.';
+  var level=points>=80?'POWER BUILDER':points>=60?'GROWTH EXPLORER':points>=40?'FOUNDATION BUILDER':'EARLY QUEST';
+  var route=(years>=.5&&revenue>=120000&&credit>=600&&registered&&bank);
+  var altRoute=(years>=1&&monthly>=15000&&credit>=500&&registered&&bank);
+  var routes='';
+  routes+='<li>'+(route?'✦ <b>Alternative-lender example:</b> your entries meet the published baseline advertised by some Canadian providers (6+ months, $120K annual revenue, 600+ credit, Canadian registration and business bank account).':'○ <b>Alternative-lender example:</b> one or more baseline signals are not yet met. Some providers publish requirements around 6+ months, $120K annual revenue and 600+ credit.')+'</li>';
+  routes+='<li>'+(altRoute?'✦ <b>Another lender-network example:</b> your entries meet a separate published baseline of 1+ year, $15K average monthly revenue and 500+ credit.':'○ <b>Another lender-network example:</b> check the 1+ year, approximately $15K/month revenue and 500+ credit baseline before exploring this route.')+'</li>';
+  routes+='<li>'+(years>=2&&revenue>=100000&&profit>0?'✦ <b>Established-business route:</b> you have some of the signals commonly requested for larger established-business financing.':'○ <b>Established-business route:</b> longer history, documented profits and financial statements may strengthen this path.')+'</li>';
+  var result=document.getElementById('plResult');
+  result.innerHTML='<div class="pl-scorebox"><div class="pl-scoretop"><div><div class="pl-kicker">Your business readiness level</div><div class="pl-score">'+points+'<span style="font-size:.85rem;color:#c7d7f7"> / 100</span></div><b>'+level+'</b></div><div style="font-size:2.5rem">🏆</div></div><div class="pl-meter"><span style="width:'+points+'%"></span></div><div class="pl-sub">This is a profile-completion indicator—not a lender credit score or approval probability.</div></div>'+
+    '<div class="pl-scorebox" style="margin-top:10px"><div class="pl-kicker">Your funding exploration range</div><div class="pl-range">'+money(illustrativeLow)+' – '+money(illustrativeHigh)+'</div><div class="pl-sub">Illustrative planning band only, based on 5%–15% of the latest annual revenue entered, capped at $50,000 for this example tool.</div><div class="pl-metrics"><div class="pl-metric"><b>'+money(ask)+'</b><span>Your funding target</span></div><div class="pl-metric"><b>'+money(cash)+'</b><span>Monthly cash available (entered)</span></div><div class="pl-metric"><b>'+years.toFixed(1)+' yrs</b><span>Time in business</span></div><div class="pl-metric"><b>'+(growth===null?'N/A':(growth>=0?'+':'')+growth.toFixed(1)+'%')+'</b><span>Latest annual revenue change</span></div></div><div class="pl-hint" style="margin-top:9px">'+targetText+'</div></div>'+
+    '<div class="pl-kicker" style="margin-top:15px">Your unlock checklist</div><ul class="pl-checks">'+checks.join('')+'</ul>'+
+    '<div class="pl-kicker">Lender routes worth exploring</div><ul class="pl-checks">'+routes+'</ul>'+
+    '<div class="pl-actions"><button type="button" class="pl-btn secondary" id="plEdit">← Edit my profile</button><button type="button" class="pl-btn" id="plRestart">Play again ↻</button></div>'+
+    '<div class="pl-disclaimer">The revenue-based band is a deliberately broad planning illustration, not a published lender formula. Real offers are based on verified deposits, repayment capacity, business history, credit, debt, industry, use of funds, collateral and underwriting. A lender can offer less or decline even when every indicator is positive. Published examples: <a href="https://www.driven.ca/canadian-small-business-loans" target="_blank" rel="noopener">Driven eligibility overview</a> · <a href="https://advancefundsnetwork.ca/business-financing-faqs/" target="_blank" rel="noopener">Advance Funds Network requirements</a>. Criteria can change.</div>';
+  result.classList.add('show');
+  result.scrollIntoView({behavior:'smooth',block:'nearest'});
 }
 
 function cardHtml(p) {
@@ -352,8 +465,20 @@ document.getElementById('biz').addEventListener('change', function () {
   render(currentRev(), false);
 });
 
+document.getElementById('chest').addEventListener('input', function(e) {
+  if(e.target && e.target.id==='plCredit') document.getElementById('plCreditValue').textContent=e.target.value;
+  if(e.target && e.target.id==='plAsk') document.getElementById('plAskValue').textContent=money(Number(e.target.value));
+});
 document.getElementById('chest').addEventListener('click', function (e) {
-  if (e.target && e.target.id === 'plCalculate') { calculatePrivateLender(); return; }
+  var target=e.target;
+  var control=target && target.closest ? target.closest('#plReveal,#plEdit,#plRestart,[data-pl-next],[data-pl-prev]') : target;
+  if(control && control.id==='plReveal'){plDashboard();return;}
+  if(control && control.id==='plEdit'){document.getElementById('plResult').classList.remove('show');plShowStep(0);return;}
+  if(control && control.id==='plRestart'){document.getElementById('plResult').classList.remove('show');plShowStep(0);return;}
+  var next=control && control.getAttribute ? control.getAttribute('data-pl-next') : null;
+  var prev=control && control.getAttribute ? control.getAttribute('data-pl-prev') : null;
+  if(next!==null && next!==undefined){plShowStep(Number(next));return;}
+  if(prev!==null && prev!==undefined){plShowStep(Number(prev));return;}
   var head = e.target.closest ? e.target.closest('.thead') : null;
   if (!head) return;
   var id = head.getAttribute('data-tier');
