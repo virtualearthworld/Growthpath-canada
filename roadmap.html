@@ -299,13 +299,16 @@ function privateLenderToolHtml() {
 }
 
 function plNumberField(id,label,value,min,max,hint) {
-  // Dollar sliders move in predictable $5,000 increments; time fields stay in whole units.
-  var sliderStep=(id==='plYears'||id==='plMonths')?1:5000;
+  // Time fields use plain counts; financial fields use dollars.
+  var isTime=id==='plYears'||id==='plMonths';
+  var unit=id==='plYears'?' years':(id==='plMonths'?' months':'');
+  var sliderStep=isTime?1:5000;
+  var shown=function(n){return isTime?Number(n).toLocaleString('en-CA')+unit:money(n);};
   return '<div class="pl-field"><label for="' + id + '">' + label + '</label>' +
-    '<div class="pl-value" id="' + id + '_display">' + ((id==='plYears'||id==='plMonths')?Number(value).toLocaleString('en-CA'):money(value)) + '</div>' +
+    '<div class="pl-value" id="' + id + '_display">' + shown(value) + '</div>' +
     '<input class="pl-range-input" id="' + id + '_range" type="range" min="' + min + '" max="' + max + '" step="' + sliderStep + '" value="' + value + '" aria-label="' + label + ' slider">' +
-    '<div class="pl-range-labels"><span>' + ((id==='plYears'||id==='plMonths')?Number(min).toLocaleString('en-CA'):money(min)) + '</span><span>' + ((id==='plYears'||id==='plMonths')?Number(max).toLocaleString('en-CA'):money(max)) + '</span></div>' +
-    '<div class="pl-number-row"><span class="pl-hint">Or enter exact amount:</span><input id="' + id + '" type="number" min="' + min + '" max="' + max + '" step="1" value="' + value + '"></div>' +
+    '<div class="pl-range-labels"><span>' + shown(min) + '</span><span>' + shown(max) + '</span></div>' +
+    '<div class="pl-number-row"><span class="pl-hint">Or enter exact '+(isTime?'number':'amount')+':</span><input id="' + id + '" type="number" min="' + min + '" max="' + max + '" step="1" value="' + value + '"></div>' +
     (hint ? '<div class="pl-hint">' + hint + '</div>' : '') + '</div>';
 }
 
@@ -386,14 +389,44 @@ function plDashboard() {
   var result=document.getElementById('plResult');
   result.innerHTML='<div class="pl-unlockhero"><div class="pl-chesticon">🏆✨</div><div class="pl-kicker">QUEST COMPLETE · YOUR ACTION PLAN IS READY</div><div class="pl-unlocktitle">See what you have—and what to improve</div><div class="pl-unlocksub">Your actual figures are shown beside practical benchmarks drawn from lender-published screening examples.</div><div class="pl-bigband">'+points+' / 100</div><div class="pl-unlocksub">'+level+' · Progress against the improvement checklist</div></div>'+
   '<div class="pl-scorebox" style="margin-top:12px"><div class="pl-kicker">Your current position</div><div class="pl-metrics"><div class="pl-metric"><b>'+money(revenue)+'</b><span>Latest annual revenue</span></div><div class="pl-metric"><b>'+money(profit)+'</b><span>Annual operating profit</span></div><div class="pl-metric"><b>'+money(monthly)+'</b><span>Average monthly deposits</span></div><div class="pl-metric"><b>'+credit+'</b><span>Owner credit score</span></div><div class="pl-metric"><b>'+years.toFixed(1)+' yrs</b><span>Time in business</span></div><div class="pl-metric"><b>'+money(ask)+'</b><span>Funding amount you want to explore</span></div></div></div>'+
-  '<div class="pl-kicker">Your improvement plan · Current vs target</div><div class="pl-sub">Each item tells you where you stand now, what benchmark to work toward, and what action can close the gap. Targets are screening examples—not guaranteed approval requirements.</div><div class="pl-gapgrid">'+checks.map(progressCard).join('')+'</div>'+
+  '<div class="pl-scorebox" id="plFundingTargetBox" style="margin-top:12px"><div class="pl-kicker">Your indicative funding range</div><div class="pl-range" id="plIndicativeRange"></div><div class="pl-sub">A rough planning guide based on 10%–20% of the latest annual revenue—not an eligibility decision, lender quote or promise. Actual offers can be lower, higher or unavailable.</div><div class="pl-field wide" style="margin-top:12px"><label for="plResultAsk">How much funding are you expecting?</label><div class="pl-value" id="plResultAskValue">'+money(ask)+'</div><input class="pl-range-input" id="plResultAsk" type="range" min="5000" max="250000" step="5000" value="'+ask+'"><div class="pl-range-labels"><span>$5,000</span><span>$250,000</span></div><div class="pl-hint" id="plFundingFit"></div></div><div class="pl-amountnote" id="plTargetGapAdvice"></div></div>'+
+  '<div class="pl-kicker">Your improvement plan · Current vs target</div><div class="pl-sub">Each item tells you where you stand now, what benchmark to work toward, and what action can close the gap. Targets are screening examples—not guaranteed approval requirements. The funding-target note above updates when you move the expected-amount slider.</div><div class="pl-gapgrid">'+checks.map(progressCard).join('')+'</div>'+
   '<div class="pl-kicker">Compare your profile with each lender</div><div class="pl-sub">These are provider-specific published screening examples. A lender may assess other factors and can change its criteria. “Checks met” does not mean approved or eligible for a particular amount.</div><div class="pl-lendergrid">'+lenders+'</div>'+
   '<div class="pl-amountnote"><b>Important:</b> There is no reliable way to calculate an exact personal loan amount from these few inputs. The lender must review cash flow, debts, statements, financials, industry, use of funds, collateral and any personal guarantee. The funding amount you entered is your goal, not money you have qualified for. Improving credit toward 700+, growing documented revenue and maintaining positive profit can strengthen your profile, but none guarantees approval.</div>'+
   '<div class="pl-actions"><button type="button" class="pl-btn secondary" id="plEdit">← Edit my profile</button><button type="button" class="pl-btn" id="plRestart">Play again ↻</button></div>'+
   '<div class="pl-disclaimer">Provider screening examples are informational and should be verified on the linked lender websites before applying. We have not submitted your information to any lender. This is not a credit decision, pre-approval, offer or financial advice. Do not enter account numbers, SIN or banking passwords here.</div>';
   result.classList.add('show');
+  updateFundingTarget(revenue,ask,cash);
   burst();setTimeout(burst,350);setTimeout(burst,700);
   result.scrollIntoView({behavior:'smooth',block:'start'});
+}
+
+function updateFundingTarget(revenue,ask,cash) {
+  var minRange=Math.max(0,Math.round((revenue*0.10)/5000)*5000);
+  var maxRange=Math.max(0,Math.round((revenue*0.20)/5000)*5000);
+  minRange=Math.min(minRange,250000);
+  maxRange=Math.min(Math.max(maxRange,minRange),250000);
+  var rangeEl=document.getElementById('plIndicativeRange');
+  var valueEl=document.getElementById('plResultAskValue');
+  var fitEl=document.getElementById('plFundingFit');
+  var adviceEl=document.getElementById('plTargetGapAdvice');
+  if(!rangeEl||!valueEl||!fitEl||!adviceEl) return;
+  rangeEl.textContent=revenue>0?money(minRange)+' – '+money(maxRange):'Not enough revenue information yet';
+  valueEl.textContent=money(ask);
+  if(revenue<=0) {
+    fitEl.textContent='Enter your latest annual revenue to create an illustrative planning range.';
+    adviceEl.innerHTML='<b>What to improve for this funding goal:</b> Start by documenting sales, deposits and operating history. Without revenue information, a meaningful range cannot be estimated.';
+  } else if(ask<minRange) {
+    fitEl.textContent='Your expected amount is below this illustrative range. This does not mean approval is likely.';
+    adviceEl.innerHTML='<b>Funding goal check:</b> Your target of '+money(ask)+' is below the rough revenue-based range. The key gaps to address are still the profile items below—especially credit, documented deposits, positive cash flow and complete statements. A smaller request does not guarantee approval.';
+  } else if(ask<=maxRange) {
+    fitEl.textContent='Your expected amount falls inside this illustrative range. It is not a pre-qualification.';
+    adviceEl.innerHTML='<b>Funding goal check:</b> Your target of '+money(ask)+' falls within the rough planning range. Focus on closing any profile gaps below and proving that monthly cash flow can comfortably support the repayments. Being inside this range does not mean a lender will offer it.';
+  } else {
+    fitEl.textContent='Your expected amount is above this illustrative range. A lender may still assess other factors, but the target may be ambitious against current revenue.';
+    var cashNote=cash>0?'Your entered monthly cash after costs and debt is '+money(cash)+'.':'Your entered monthly cash after costs and debt is not positive.';
+    adviceEl.innerHTML='<b>Funding goal check:</b> Your target of '+money(ask)+' is above the rough revenue-based range of '+money(minRange)+'–'+money(maxRange)+'. '+cashNote+' To support a larger request, work on increasing documented revenue, maintaining stronger positive cash flow, reducing existing debt where possible, and building a longer, consistent banking history. Do not borrow more than the business can repay.';
+  }
 }
 
 function cardHtml(p) {
@@ -562,16 +595,22 @@ document.getElementById('chest').addEventListener('input', function(e) {
   if(!target) return;
   if(target.id==='plCredit') document.getElementById('plCreditValue').textContent=target.value;
   if(target.id==='plAsk') document.getElementById('plAskValue').textContent=money(Number(target.value));
+  if(target.id==='plResultAsk') {
+    document.getElementById('plAsk').value=target.value;
+    document.getElementById('plAskValue').textContent=money(Number(target.value));
+    var latestRevenue=plVal('plRev4'), latestCash=plVal('plCash');
+    updateFundingTarget(latestRevenue,Number(target.value),latestCash);
+  }
   if(target.id && target.id.endsWith('_range')) {
     var base=target.id.slice(0,-6), number=document.getElementById(base), display=document.getElementById(base+'_display');
     if(number) number.value=target.value;
-    if(display) display.textContent=(base==='plYears'||base==='plMonths')?Number(target.value).toLocaleString('en-CA'):money(Number(target.value));
+    if(display) display.textContent=(base==='plYears'||base==='plMonths')?Number(target.value).toLocaleString('en-CA')+(base==='plYears'?' years':' months'):money(Number(target.value));
   } else if(target.type==='number' && target.id.indexOf('pl')===0) {
     var slider=document.getElementById(target.id+'_range'), display=document.getElementById(target.id+'_display');
     if(slider && target.value!=='') {
       var v=Math.max(Number(slider.min),Math.min(Number(slider.max),Number(target.value)));
       slider.value=v;
-      if(display) display.textContent=(target.id==='plYears'||target.id==='plMonths')?Number(v).toLocaleString('en-CA'):money(v);
+      if(display) display.textContent=(target.id==='plYears'||target.id==='plMonths')?Number(v).toLocaleString('en-CA')+(target.id==='plYears'?' years':' months'):money(v);
     }
   }
 });
