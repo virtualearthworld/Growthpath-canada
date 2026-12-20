@@ -272,10 +272,10 @@ function privateLenderToolHtml() {
     '</div><div class="pl-actions"><span></span><button class="pl-btn" type="button" data-pl-next="1">Next mission →</button></div></div>' +
     '<div class="pl-step" data-pl-step="1"><div class="pl-stephead"><div class="pl-stepnum">02</div><div><div class="pl-stepname">Your revenue trail</div><div class="pl-hint">Show the journey—not just one year.</div></div></div>' +
     '<div class="pl-grid">' +
-    plNumberField("plRev1","Revenue · 3 years ago ($)",0,0,10000000,"Enter 0 if the business had not started yet.") +
-    plNumberField("plRev2","Revenue · 2 years ago ($)",0,0,10000000,"") +
-    plNumberField("plRev3","Revenue · last year ($)",0,0,10000000,"") +
-    plNumberField("plRev4","Revenue · most recent year ($)",50000,0,10000000,"Use your latest completed or current annual estimate.") +
+    plNumberField("plRev1","Revenue · 3 years ago ($)",0,0,1000000,"Enter 0 if the business had not started yet.") +
+    plNumberField("plRev2","Revenue · 2 years ago ($)",0,0,1000000,"") +
+    plNumberField("plRev3","Revenue · last year ($)",0,0,1000000,"") +
+    plNumberField("plRev4","Revenue · most recent year ($)",50000,0,1000000,"Use your latest completed or current annual estimate.") +
     plNumberField("plMonthly","Average monthly deposits ($)",Math.round(50000/12),0,1000000,"Approximate business-account deposits.") +
     plNumberField("plProfit","Annual operating profit ($)",10000,-1000000,5000000,"After normal operating costs, before financing costs and tax.") +
     '<div class="pl-field wide"><label>How have sales been moving?</label><select id="plTrend"><option value="growing">Growing steadily</option><option value="stable">Mostly stable</option><option value="uneven">Up and down by season</option><option value="declining">Recently declining</option></select></div>' +
@@ -299,14 +299,13 @@ function privateLenderToolHtml() {
 }
 
 function plNumberField(id,label,value,min,max,hint) {
-  var span=max-min;
-  var step=span>=5000000?1000:(span>=500000?500:(span>=100000?100:1));
-  var shownStep=step.toLocaleString('en-CA');
+  // Dollar sliders move in predictable $5,000 increments; time fields stay in whole units.
+  var sliderStep=(id==='plYears'||id==='plMonths')?1:5000;
   return '<div class="pl-field"><label for="' + id + '">' + label + '</label>' +
-    '<div class="pl-value" id="' + id + '_display">' + money(value) + '</div>' +
-    '<input class="pl-range-input" id="' + id + '_range" type="range" min="' + min + '" max="' + max + '" step="' + step + '" value="' + value + '" aria-label="' + label + ' slider">' +
-    '<div class="pl-range-labels"><span>' + money(min) + '</span><span>' + money(max) + '</span></div>' +
-    '<div class="pl-number-row"><span class="pl-hint">Or enter exact amount:</span><input id="' + id + '" type="number" min="' + min + '" max="' + max + '" step="' + step + '" value="' + value + '"></div>' +
+    '<div class="pl-value" id="' + id + '_display">' + ((id==='plYears'||id==='plMonths')?Number(value).toLocaleString('en-CA'):money(value)) + '</div>' +
+    '<input class="pl-range-input" id="' + id + '_range" type="range" min="' + min + '" max="' + max + '" step="' + sliderStep + '" value="' + value + '" aria-label="' + label + ' slider">' +
+    '<div class="pl-range-labels"><span>' + ((id==='plYears'||id==='plMonths')?Number(min).toLocaleString('en-CA'):money(min)) + '</span><span>' + ((id==='plYears'||id==='plMonths')?Number(max).toLocaleString('en-CA'):money(max)) + '</span></div>' +
+    '<div class="pl-number-row"><span class="pl-hint">Or enter exact amount:</span><input id="' + id + '" type="number" min="' + min + '" max="' + max + '" step="1" value="' + value + '"></div>' +
     (hint ? '<div class="pl-hint">' + hint + '</div>' : '') + '</div>';
 }
 
