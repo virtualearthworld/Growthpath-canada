@@ -299,7 +299,7 @@ function plDashboard() {
     '<div class="pl-kicker" style="margin-top:15px">Your unlock checklist</div><ul class="pl-checks">'+checks.join('')+'</ul>'+
     '<div class="pl-kicker">Lender routes worth exploring</div><ul class="pl-checks">'+routes+'</ul>'+
     '<div class="pl-actions"><button type="button" class="pl-btn secondary" id="plEdit">← Edit my profile</button><button type="button" class="pl-btn" id="plRestart">Play again ↻</button></div>'+
-    '<div class="pl-disclaimer">The revenue-based band is a deliberately broad planning illustration, not a published lender formula. Real offers are based on verified deposits, repayment capacity, business history, credit, debt, industry, use of funds, collateral and underwriting. A lender can offer less or decline even when every indicator is positive. Sources: Driven’s published Canadian baseline and Advance Funds Network’s published criteria; criteria can change.</div>';
+    '<div class="pl-disclaimer">The revenue-based band is a deliberately broad planning illustration, not a published lender formula. Real offers are based on verified deposits, repayment capacity, business history, credit, debt, industry, use of funds, collateral and underwriting. A lender can offer less or decline even when every indicator is positive. Published examples: <a href="https://www.driven.ca/canadian-small-business-loans" target="_blank" rel="noopener">Driven eligibility overview</a> · <a href="https://advancefundsnetwork.ca/business-financing-faqs/" target="_blank" rel="noopener">Advance Funds Network requirements</a>. Criteria can change.</div>';
   result.classList.add('show');
   result.scrollIntoView({behavior:'smooth',block:'nearest'});
 }
@@ -471,11 +471,12 @@ document.getElementById('chest').addEventListener('input', function(e) {
 });
 document.getElementById('chest').addEventListener('click', function (e) {
   var target=e.target;
-  if(target && target.id==='plReveal'){plDashboard();return;}
-  if(target && target.id==='plEdit'){document.getElementById('plResult').classList.remove('show');plShowStep(0);return;}
-  if(target && target.id==='plRestart'){document.getElementById('plResult').classList.remove('show');plShowStep(0);return;}
-  var next=target && target.getAttribute ? target.getAttribute('data-pl-next') : null;
-  var prev=target && target.getAttribute ? target.getAttribute('data-pl-prev') : null;
+  var control=target && target.closest ? target.closest('#plReveal,#plEdit,#plRestart,[data-pl-next],[data-pl-prev]') : target;
+  if(control && control.id==='plReveal'){plDashboard();return;}
+  if(control && control.id==='plEdit'){document.getElementById('plResult').classList.remove('show');plShowStep(0);return;}
+  if(control && control.id==='plRestart'){document.getElementById('plResult').classList.remove('show');plShowStep(0);return;}
+  var next=control && control.getAttribute ? control.getAttribute('data-pl-next') : null;
+  var prev=control && control.getAttribute ? control.getAttribute('data-pl-prev') : null;
   if(next!==null && next!==undefined){plShowStep(Number(next));return;}
   if(prev!==null && prev!==undefined){plShowStep(Number(prev));return;}
   var head = e.target.closest ? e.target.closest('.thead') : null;
