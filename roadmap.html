@@ -13,10 +13,14 @@
   .row { display: flex; align-items: center; gap: 12px; }
   .row input[type=range] { flex: 1; height: 28px; }
   .row input[type=number] { width: 130px; padding: 8px; font-size: 1rem; border-radius: 8px; border: none; }
-  .path { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
-  .dot { width: 26px; height: 26px; border-radius: 50%; background: #3a4a70; font-size: 0.65rem; display: flex; align-items: center; justify-content: center; color: #8fa0c8; }
-  .dot.done { background: #2ecc71; color: #fff; }
-  .dot.now { background: #ffd54a; color: #222; box-shadow: 0 0 10px #ffd54a; font-weight: bold; }
+  .path { display:flex; flex-wrap:wrap; gap:6px; margin-top:10px; }
+  .milestone-path { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:8px; margin-top:12px; }
+  .milestone { min-width:0; text-align:center; color:#9fb0d5; font-size:.7rem; }
+  .milestone .dot { width:30px; height:30px; margin:0 auto 5px; border-radius:50%; background:#3a4a70; font-size:.8rem; display:flex; align-items:center; justify-content:center; color:#b8c7e8; }
+  .milestone.done .dot { background:#2ecc71; color:#fff; }
+  .milestone.now .dot { background:#ffd54a; color:#222; box-shadow:0 0 10px #ffd54a; font-weight:bold; }
+  .milestone b { display:block; color:#fff; font-size:.72rem; }
+  .milestone span { display:block; margin-top:2px; font-size:.65rem; overflow-wrap:anywhere; }
   a { color: #8fd3ff; }
   .small { font-size: 0.78rem; color: #c9d4ff; }
   .unlock { margin: 10px 0; }
@@ -183,13 +187,13 @@
   <div>Yearly revenue</div>
   <div class="big" id="revText">$10,000</div>
   <div class="row">
-    <input type="range" id="rev_s" min="10000" max="1000000" step="10000" value="10000">
+    <input type="range" id="rev_s" min="5000" max="1000000" step="5000" value="5000">
     <input type="number" id="rev" min="10000" max="1000000" step="10000" value="10000">
   </div>
   <div class="small">Important: the slider does not calculate how much a lender will approve. Some programs have no minimum revenue threshold; others publish specific revenue, time-in-business, credit and profitability requirements.</div>
-  <div id="level" style="margin-top:10px"></div>
+  <div class="path milestone-path" id="path" aria-label="Four category-specific revenue milestones"></div>
+  <div id="level" style="margin-top:8px"></div>
   <div id="sectorGuide" style="margin-top:12px"></div>
-  <div class="path" id="path"></div>
 </div>
 
 <div class="card">
@@ -208,22 +212,17 @@ var businesses = [];
 var businessProfiles = {};
 var franchiseBrands = [];
 var openTiers = {};
-var lastRev = 10000;
+var lastRev = 5000;
 
 var TIERS = [
-  { id: 'copper', glyph: '★', name: 'Copper tier',
-    achieve: 'Small wins that get your business started: starter credit, a credit file, and small hiring incentives. Each one is a stepping stone toward bigger funding.',
-    how: 'Open a business bank account, register with the business credit bureaus, and pay everything on time. For each reward, open the official page and read the requirements before you apply.' },
-  { id: 'silver', glyph: '★', name: 'Silver tier',
-    achieve: 'Start-up and growth funding in the tens of thousands of dollars, enough for equipment, a vehicle, or your first hires.',
-    how: 'Lenders look at your revenue history, your personal credit and your cash flow. Gather your financial statements and tax filings, then check each program requirements on its official page.' },
-  { id: 'gold', glyph: '★', name: 'Gold tier',
-    achieve: 'Serious growth funding, from $100,000 up. This is the range where a second crew, a bigger shop or major equipment becomes possible.',
-    how: 'Lenders often ask for profit history, around 24 months in business, and sometimes collateral or a personal guarantee. Talk to a bank or a BDC advisor, and use the loan calculator first to test whether borrowing pays.' },
-  { id: 'diamond', glyph: '◆', name: 'Diamond tier',
-    achieve: 'The biggest programs on the map, with maximums above $500,000. These are for businesses planning a major expansion.',
-    how: 'The amount shown is the program maximum, not what you will be offered. Big loans are decided case by case on profit, cash flow and collateral, so talk to a lender and bring a clear plan for the money.' }
+  { id:"copper",glyph:"★",name:"Copper tier",achieve:"Early-stage business foundations and starter funding routes.",how:"Build clean records, verify program criteria and keep a cash reserve." },
+  { id:"silver",glyph:"★",name:"Silver tier",achieve:"Established operations and more substantial financing routes.",how:"Prepare financial statements, quotes and cash-flow forecasts." },
+  { id:"gold",glyph:"★",name:"Gold tier",achieve:"Growth-stage funding and expansion planning.",how:"Compare repayment capacity, profitability, collateral and lender requirements." },
+  { id:"diamond",glyph:"◆",name:"Diamond tier",achieve:"Major expansion and larger financing opportunities.",how:"Use a detailed business plan and confirm all terms directly with lenders." }
 ];
+function categoryTiers(){var p=businessProfiles[document.getElementById("biz").value];return p&&p.roadmap&&p.roadmap.tiers?p.roadmap.tiers.map(function(t,i){return {id:["copper","silver","gold","diamond"][i],glyph:i===3?"◆":"★",name:t.name,threshold:t.threshold,achieve:t.achieve,how:t.how};}):TIERS;}
+function programAt(p){var b=document.getElementById("biz").value;return p.atByBusiness&&p.atByBusiness[b]!==undefined?Number(p.atByBusiness[b]):Number(p.at||0);}
+function tierForRevenue(rev){var ts=categoryTiers(),active=ts[0];for(var i=0;i<ts.length;i++)if(rev>=ts[i].threshold)active=ts[i];return active;}
 
 function money(n) { return '$' + Math.round(n).toLocaleString('en-CA'); }
 
@@ -236,13 +235,7 @@ function fits(p) {
   return p.businesses.indexOf('all') !== -1 || p.businesses.indexOf(b) !== -1;
 }
 
-function tierOf(p) {
-  if (p.tier) return p.tier;
-  if (p.max >= 500000) return 'diamond';
-  if (p.max >= 100000) return 'gold';
-  if (p.max >= 20000) return 'silver';
-  return 'copper';
-}
+function tierOf(p){var ts=categoryTiers(),at=programAt(p);for(var i=ts.length-1;i>=0;i--)if(at>=ts[i].threshold)return ts[i].id;return ts[0].id;}
 
 function typeLabel(p) {
   if (p.type === 'asset-finance') return 'ASSET FINANCING';
@@ -260,19 +253,7 @@ function amountText(p) {
   return 'Program maximum ' + money(p.max) + ' · terms apply';
 }
 
-function focus(rev) {
-  var b=document.getElementById('biz').value;
-  var p=businessProfiles[b];
-  if(p && p.focus && p.focus.length){
-    if(rev<50000) return 'Focus for this stage: '+p.focus[0];
-    if(rev<100000) return 'Focus for this stage: '+p.focus[1];
-    return 'Focus for this stage: '+p.focus[2];
-  }
-  if (rev < 50000) return 'Focus: keep clean books, open a business bank account, pay everything on time, and build your credit file.';
-  if (rev < 100000) return 'Focus: show steady monthly deposits and keep your personal credit score at 600 or higher. Lenders look for stable revenue.';
-  if (rev < 300000) return 'Focus: show profit and 24 months of history. Prepare tax filings and financial statements before you apply.';
-  return 'Focus: plan what the money is for. Compare the loan payment against what the new venture can earn, using the calculator.';
-}
+function focus(rev){var p=businessProfiles[document.getElementById("biz").value],ts=categoryTiers(),active=tierForRevenue(rev),idx=ts.findIndex(function(t){return t.id===active.id;});if(p&&p.focus&&p.focus.length)return "Focus for "+active.name+": "+p.focus[Math.min(idx,p.focus.length-1)];return "Focus for "+active.name+": keep clean records, track cash flow and compare financing against the actual project cost."; }
 
 function privateLenderToolHtml() {
   var sectorId=document.getElementById('biz').value;
@@ -470,45 +451,7 @@ function cardHtml(p) {
     '</div>';
 }
 
-function tierHtml(t, shown, rev) {
-  var list = shown.filter(function (p) { return tierOf(p) === t.id; });
-  list.sort(function (a, b) { return a.at - b.at; });
-  var unlocked = list.filter(function (p) { return rev >= p.at; });
-  var locked = list.filter(function (p) { return rev < p.at; });
-
-  if (list.length === 0) {
-    return '<div class="tier ' + t.id + ' lockedtier"><div class="thead"><div class="medal">' + t.glyph + '</div><div class="ttext"><div class="tname">' + t.name + '</div><div class="tsub">No programs here yet for this business type.</div></div></div></div>';
-  }
-  if (unlocked.length === 0) {
-    return '<div class="tier ' + t.id + ' lockedtier"><div class="thead"><div class="medal">' + t.glyph + '</div><div class="ttext"><div class="tname">' + t.name + '</div><div class="tsub">Locked. First reward unlocks at ' + money(list[0].at) + ' in yearly revenue.</div></div></div></div>';
-  }
-
-  var open = !!openTiers[t.id];
-  var html = '<div class="tier ' + t.id + '">' +
-    '<button class="thead" data-tier="' + t.id + '">' +
-    '<div class="medal">' + t.glyph + '</div>' +
-    '<div class="ttext"><div class="tname">' + t.name + '</div><div class="tsub">' + unlocked.length + ' of ' + list.length + ' unlocked. Tap to ' + (open ? 'close' : 'open') + '.</div></div>' +
-    '<div class="chev">' + (open ? '▴' : '▾') + '</div>' +
-    '</button>';
-
-  if (open) {
-    html += '<div class="tbody">' +
-      '<div class="bigmedal">' + t.glyph + '</div>' +
-      '<div class="bigname">' + t.name + '</div>' +
-      '<div class="tlabel">What you can achieve</div>' +
-      '<div class="tdesc">' + t.achieve + '</div>' +
-      '<div class="tlabel">Your unlocked rewards</div>';
-    for (var i = 0; i < unlocked.length; i++) { html += cardHtml(unlocked[i]); }
-    if (locked.length > 0) {
-      html += '<div class="more">' + locked.length + ' more in this tier unlock as your revenue grows. Next at ' + money(locked[0].at) + '.</div>';
-    }
-    html += '<div class="tlabel">How to get it</div>' +
-      '<div class="tdesc">' + t.how + '</div>' +
-      '</div>';
-  }
-  html += '</div>';
-  return html;
-}
+function tierHtml(t,shown,rev){var list=shown.filter(function(p){return tierOf(p)===t.id;});list.sort(function(a,b){return programAt(a)-programAt(b);});var unlocked=list.filter(function(p){return rev>=programAt(p);}),locked=list.filter(function(p){return rev<programAt(p);});if(!list.length)return '<div class="tier '+t.id+' lockedtier"><div class="thead"><div class="medal">'+t.glyph+'</div><div class="ttext"><div class="tname">'+esc(t.name)+'</div><div class="tsub">No listed programs in this stage yet.</div></div></div></div>';if(!unlocked.length)return '<div class="tier '+t.id+' lockedtier"><div class="thead"><div class="medal">'+t.glyph+'</div><div class="ttext"><div class="tname">'+esc(t.name)+'</div><div class="tsub">Locked. First route unlocks at '+money(Math.min.apply(null,list.map(programAt)))+' yearly revenue.</div></div></div></div>';var open=!!openTiers[t.id],out='<div class="tier '+t.id+'"><button class="thead" data-tier="'+t.id+'"><div class="medal">'+t.glyph+'</div><div class="ttext"><div class="tname">'+esc(t.name)+'</div><div class="tsub">'+unlocked.length+' of '+list.length+' routes unlocked. Tap to '+(open?"close":"open")+'.</div></div><div class="chev">'+(open?"▴":"▾")+'</div></button>';if(open){out+='<div class="tbody"><div class="bigmedal">'+t.glyph+'</div><div class="bigname">'+esc(t.name)+'</div><div class="tlabel">What this stage means</div><div class="tdesc">'+esc(t.achieve)+'</div><div class="tlabel">Your unlocked rewards</div>';for(var i=0;i<unlocked.length;i++)out+=cardHtml(unlocked[i]);if(locked.length)out+='<div class="more">'+locked.length+' more routes unlock later. Next at '+money(Math.min.apply(null,locked.map(programAt)))+'.</div>';out+='<div class="tlabel">How to progress</div><div class="tdesc">'+esc(t.how)+'</div></div>';}return out+'</div>';}
 
 var fx = document.getElementById('fx');
 var ctx = fx.getContext('2d');
@@ -676,56 +619,7 @@ document.getElementById('sectorGuide').addEventListener('change',function(){
   updateSectorAssetCalc();updateFranchiseCalc();
 });
 
-function render(rev, celebrate) {
-  var level = Math.max(1, Math.min(50, Math.round(rev / 20000)));
-  document.getElementById('revText').textContent = money(rev);
-  document.getElementById('level').innerHTML = '<b>Level ' + level + ' of 50</b>';
-  renderSectorGuide(rev);
-
-  var dots = '';
-  for (var i = 1; i <= 50; i++) {
-    var cls = i < level ? 'dot done' : (i === level ? 'dot now' : 'dot');
-    dots += '<div class="' + cls + '">' + i + '</div>';
-  }
-  document.getElementById('path').innerHTML = dots;
-
-  var shown = programs.filter(fits);
-
-  // find what newly unlocked while moving up
-  var newly = [];
-  if (celebrate && rev > lastRev) {
-    for (var n = 0; n < shown.length; n++) {
-      if (shown[n].at > lastRev && shown[n].at <= rev) { newly.push(shown[n]); }
-    }
-  }
-  if (newly.length > 0) { openTiers[tierOf(newly[0])] = true; }
-
-  var html = '';
-  for (var t = 0; t < TIERS.length; t++) { html += tierHtml(TIERS[t], shown, rev); }
-  document.getElementById('chest').innerHTML = html;
-
-  var nextAt = null;
-  for (var k = 0; k < shown.length; k++) {
-    if (rev < shown[k].at && (nextAt === null || shown[k].at < nextAt.at)) { nextAt = shown[k]; }
-  }
-
-  var extra = '<div class="unlock"><b>Published financing milestones (common across many sectors)</b><br>BDC publishes screening benchmarks of $100,000 annual revenue for its loan up to $100,000, and $250,000 annual revenue for the larger $100,000–$350,000 range. Driven and Journey Capital publish $120,000 annual revenue minimums; Merchant Growth publishes $10,000 monthly revenue and 6+ months in business. CSBFP has no $30,000 revenue trigger: eligible start-ups and existing businesses up to $10M gross revenue may apply. These are different products with different conditions—not automatic approvals or a formula for your loan amount.</div>';
-  extra += '<div class="unlock">' + focus(rev) + '</div>';
-  if (nextAt) {
-    extra += '<div class="unlock next"><b>Next unlock at ' + money(nextAt.at) + ':</b> ' + esc(nextAt.name) + '. That is ' + money(nextAt.at - rev) + ' more in yearly revenue.</div>';
-  } else {
-    extra += '<div class="unlock next"><b>You have reached the top of this map.</b> Next, use the loan calculator to test whether borrowing to grow would actually pay.</div>';
-  }
-  document.getElementById('extra').innerHTML = extra;
-
-  if (newly.length > 0) {
-    var names = [];
-    for (var m = 0; m < newly.length; m++) { names.push(esc(newly[m].name)); }
-    burst();
-    showPop('Unlocked! ' + names.join(' and '));
-  }
-  lastRev = rev;
-}
+function render(rev,celebrate){var ts=categoryTiers(),active=tierForRevenue(rev),idx=ts.findIndex(function(t){return t.id===active.id;});document.getElementById("revText").textContent=money(rev);document.getElementById("level").innerHTML="<b>"+esc(active.name)+"</b> · Milestone "+(idx+1)+" of 4";var dots="";ts.forEach(function(t,i){var cls=rev>=t.threshold?"done":(i===idx+1?"now":"");dots+='<div class="milestone '+cls+'"><div class="dot">'+(i+1)+'</div><b>'+esc(t.name)+'</b><span>'+money(t.threshold)+'</span></div>';});document.getElementById("path").innerHTML=dots;renderSectorGuide(rev);var shown=programs.filter(fits),newly=[];if(celebrate&&rev>lastRev){for(var n=0;n<shown.length;n++){var at=programAt(shown[n]);if(at>lastRev&&at<=rev)newly.push(shown[n]);}}if(newly.length)openTiers[tierOf(newly[0])]=true;var out="";for(var t=0;t<ts.length;t++)out+=tierHtml(ts[t],shown,rev);document.getElementById("chest").innerHTML=out;var nextAt=null;for(var k=0;k<shown.length;k++){var a=programAt(shown[k]);if(rev<a&&(nextAt===null||a<nextAt.at))nextAt={at:a,name:shown[k].name};}var extra='<div class="unlock"><b>Published financing criteria</b><br>BDC’s published annual-revenue screening benchmarks are $100,000 for its up-to-$100,000 product and $250,000 for its larger $100,000–$350,000 product. Driven and Journey Capital publish $120,000 annual revenue minimums; Merchant Growth publishes $10,000 monthly revenue and 6+ months in business. CSBFP does not use a $30,000 revenue trigger: eligible start-ups and existing businesses up to $10M gross revenue may apply. These are screening criteria, not approval promises.</div>';extra+='<div class="unlock">'+focus(rev)+'</div>';if(nextAt)extra+='<div class="unlock next"><b>Next funding route at '+money(nextAt.at)+':</b> '+esc(nextAt.name)+'. '+money(nextAt.at-rev)+' more in yearly revenue.</div>';else extra+='<div class="unlock next"><b>You have reached the top of this map.</b> Use the loan calculator to test the repayment cost of your next investment.</div>';document.getElementById("extra").innerHTML=extra;if(newly.length){var names=[];for(var m=0;m<newly.length;m++)names.push(esc(newly[m].name));burst();showPop("Unlocked! "+names.join(" and "));}lastRev=rev;}
 
 var bar = document.getElementById('rev_s');
 var box = document.getElementById('rev');
@@ -737,7 +631,7 @@ bar.addEventListener('input', function () {
   render(parseFloat(bar.value), true);
 });
 box.addEventListener('change', function () {
-  var v = Math.max(10000, Math.min(1000000, Math.round((parseFloat(box.value) || 10000) / 10000) * 10000));
+  var v = Math.max(5000, Math.min(1000000, Math.round((parseFloat(box.value) || 5000) / 5000) * 5000));
   box.value = v;
   bar.value = v;
   render(v, true);
@@ -804,7 +698,7 @@ fetch('programs.json')
       o.textContent = businesses[i].label;
       sel.appendChild(o);
     }
-    render(10000, false);
+    render(5000, false);
   })
   .catch(function () {
     document.getElementById('chest').innerHTML = '<div class="unlock">Could not load the program list. If you opened this file straight from your computer, open it through the live website instead.</div>';
