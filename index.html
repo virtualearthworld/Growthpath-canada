@@ -35,6 +35,23 @@
 <h1>GrowthPath Canada</h1><p><a href="roadmap.html" style="display:inline-block;padding:12px 18px;background:#0b6b3a;color:#fff;text-decoration:none;border-radius:8px;font-weight:bold;">Open the Roadmap</a></p>
 <p>Test whether borrowing to expand actually pays, before you borrow.</p>
 
+<div class="card readiness">
+  <h2>Business financing readiness check</h2>
+  <p class="intro">Build a clearer picture of your business before approaching a lender. Enter actual figures from your books. This is a preparation tool—not a loan approval or a prediction of how much a bank will lend.</p>
+  <div class="grid2">
+    <div class="field"><label for="r2023">Revenue — 2023 ($)</label><input id="r2023" type="number" min="0" value="100000"></div>
+    <div class="field"><label for="r2024">Revenue — 2024 ($)</label><input id="r2024" type="number" min="0" value="150000"></div>
+    <div class="field"><label for="r2025">Revenue — 2025 ($)</label><input id="r2025" type="number" min="0" value="200000"></div>
+    <div class="field"><label for="r2026">Revenue — 2026 ($)</label><input id="r2026" type="number" min="0" value="300000"></div>
+    <div class="field"><label for="expenses">Latest-year operating expenses ($)</label><input id="expenses" type="number" min="0" value="240000"></div>
+    <div class="field"><label for="yearsBusiness">Years in operation</label><input id="yearsBusiness" type="number" min="0" step="0.5" value="3"></div>
+    <div class="field"><label for="credit">Owner's approximate credit score</label><input id="credit" type="number" min="300" max="900" value="720"></div>
+    <div class="field"><label for="debt">Existing monthly business debt payments ($)</label><input id="debt" type="number" min="0" value="1000"></div>
+  </div>
+  <div id="readinessResults" aria-live="polite"><div class="metric">Revenue trend<strong>Enter your figures</strong></div></div>
+  <p class="note">Revenue is not profit, and neither alone determines borrowing capacity. Lenders may review tax returns, financial statements, cash flow, debt-service coverage, credit, collateral, guarantees, industry and use of funds. Grants have separate rules and are not unlocked by revenue targets.</p>
+</div>
+
 <div class="card">
   <label>Loan type</label>
   <select id="type" onchange="setType()">
