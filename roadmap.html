@@ -187,6 +187,7 @@
     <input type="number" id="rev" min="10000" max="500000" step="10000" value="10000">
   </div>
   <div id="level" style="margin-top:10px"></div>
+  <div id="sectorGuide" style="margin-top:12px"></div>
   <div class="path" id="path"></div>
 </div>
 
@@ -203,6 +204,7 @@
 <script>
 var programs = [];
 var businesses = [];
+var businessProfiles = {};
 var openTiers = {};
 var lastRev = 10000;
 
@@ -233,6 +235,7 @@ function fits(p) {
 }
 
 function tierOf(p) {
+  if (p.tier) return p.tier;
   if (p.max >= 500000) return 'diamond';
   if (p.max >= 100000) return 'gold';
   if (p.max >= 20000) return 'silver';
@@ -240,6 +243,7 @@ function tierOf(p) {
 }
 
 function typeLabel(p) {
+  if (p.type === 'asset-finance') return 'ASSET FINANCING';
   if (p.type === 'grant') return 'GRANT';
   if (p.type === 'tax-credit') return 'TAX CREDIT';
   if (p.type === 'tip') return 'TIP';
@@ -247,12 +251,20 @@ function typeLabel(p) {
 }
 
 function amountText(p) {
+  if (p.type === 'asset-finance') return 'Quote-based · asset secured';
   if (p.type === 'tip' || !(p.max > 0)) return 'Free tip';
   if (p.type === 'tax-credit') return 'Tax credit up to ' + money(p.max);
   return 'Up to ' + money(p.max);
 }
 
 function focus(rev) {
+  var b=document.getElementById('biz').value;
+  var p=businessProfiles[b];
+  if(p && p.focus && p.focus.length){
+    if(rev<50000) return 'Focus for this stage: '+p.focus[0];
+    if(rev<100000) return 'Focus for this stage: '+p.focus[1];
+    return 'Focus for this stage: '+p.focus[2];
+  }
   if (rev < 50000) return 'Focus: keep clean books, open a business bank account, pay everything on time, and build your credit file.';
   if (rev < 100000) return 'Focus: show steady monthly deposits and keep your personal credit score at 600 or higher. Lenders look for stable revenue.';
   if (rev < 300000) return 'Focus: show profit and 24 months of history. Prepare tax filings and financial statements before you apply.';
@@ -519,10 +531,25 @@ function showPop(text) {
   setTimeout(function () { p.className = ''; }, 2600);
 }
 
+function renderSectorGuide(rev) {
+  var id=document.getElementById('biz').value;
+  var p=businessProfiles[id];
+  var host=document.getElementById('sectorGuide');
+  if(!host) return;
+  if(!p){host.innerHTML='';return;}
+  var cards=p.opportunities.map(function(item){
+    return '<div class="unlock"><b>'+esc(item[0])+'</b><br>'+esc(item[1])+'</div>';
+  }).join('');
+  host.innerHTML='<div class="unlock next"><b>'+esc(p.title)+'</b><br>'+esc(p.summary)+
+    '<div style="margin-top:10px"><b>Sector-specific funding routes</b></div>'+cards+
+    '<div class="small" style="margin-top:8px">Your revenue level unlocks research and planning milestones only. It does not mean you qualify for a loan, grant or asset purchase. Confirm eligible costs, down payment, repayment terms and approval with the lender.</div></div>';
+}
+
 function render(rev, celebrate) {
   var level = Math.round(rev / 10000);
   document.getElementById('revText').textContent = money(rev);
   document.getElementById('level').innerHTML = '<b>Level ' + level + ' of 50</b>';
+  renderSectorGuide(rev);
 
   var dots = '';
   for (var i = 1; i <= 50; i++) {
@@ -637,6 +664,7 @@ fetch('programs.json')
   .then(function (d) {
     programs = d.programs;
     businesses = d.businesses;
+    businessProfiles = d.businessProfiles || {};
     var sel = document.getElementById('biz');
     for (var i = 0; i < businesses.length; i++) {
       var o = document.createElement('option');
