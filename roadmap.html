@@ -540,10 +540,53 @@ function renderSectorGuide(rev) {
   var cards=p.opportunities.map(function(item){
     return '<div class="unlock"><b>'+esc(item[0])+'</b><br>'+esc(item[1])+'</div>';
   }).join('');
+  var assetPrice=p.assetExample||25000;
   host.innerHTML='<div class="unlock next"><b>'+esc(p.title)+'</b><br>'+esc(p.summary)+
     '<div style="margin-top:10px"><b>Sector-specific funding routes</b></div>'+cards+
+    '<div class="unlock" style="margin-top:10px"><b>Plan a '+esc(p.assetLabel||'business asset')+' purchase</b><br><span class="small">Try different purchase prices and down payments to see an estimated monthly payment.</span>'+
+    '<div class="pl-grid" style="margin-top:10px">'+
+    '<div class="pl-field"><label for="sectorAssetPrice">Purchase price</label><div class="pl-value" id="sectorAssetPriceDisplay">'+money(assetPrice)+'</div><input class="pl-range-input" id="sectorAssetPrice" type="range" min="5000" max="500000" step="5000" value="'+assetPrice+'"><div class="pl-number-row"><span class="pl-hint">Exact amount</span><input id="sectorAssetPriceExact" type="number" min="5000" max="500000" step="1000" value="'+assetPrice+'"></div></div>'+
+    '<div class="pl-field"><label for="sectorDownPct">Down payment</label><div class="pl-value" id="sectorDownDisplay">20% · '+money(assetPrice*0.2)+'</div><input class="pl-range-input" id="sectorDownPct" type="range" min="0" max="50" step="5" value="20"><div class="pl-range-labels"><span>0%</span><span>50%</span></div></div>'+
+    '<div class="pl-field"><label for="sectorRate">Illustrative annual interest rate (%)</label><input id="sectorRate" type="number" min="0" max="30" step="0.25" value="10"></div>'+
+    '<div class="pl-field"><label for="sectorTerm">Repayment term</label><select id="sectorTerm"><option value="36">36 months</option><option value="48">48 months</option><option value="60" selected>60 months</option><option value="72">72 months</option><option value="84">84 months</option><option value="96">96 months</option><option value="120">120 months</option></select></div></div>'+
+    '<div class="pl-metrics" style="margin-top:10px"><div class="pl-metric"><b id="sectorDownAmount">'+money(assetPrice*0.2)+'</b><span>Down payment</span></div><div class="pl-metric"><b id="sectorFinanced">'+money(assetPrice*0.8)+'</b><span>Amount financed</span></div><div class="pl-metric"><b id="sectorMonthly">'+money(0)+'</b><span>Estimated monthly payment</span></div></div>'+
+    '<div class="small" style="margin-top:8px">Illustration only. The interest rate is an editable assumption, not a lender quote. Taxes, fees, insurance, maintenance, asset condition, security and lender approval are not included.</div></div>'+
     '<div class="small" style="margin-top:8px">Your revenue level unlocks research and planning milestones only. It does not mean you qualify for a loan, grant or asset purchase. Confirm eligible costs, down payment, repayment terms and approval with the lender.</div></div>';
+  updateSectorAssetCalc();
 }
+
+function updateSectorAssetCalc() {
+  var priceEl=document.getElementById('sectorAssetPrice');
+  var downEl=document.getElementById('sectorDownPct');
+  var rateEl=document.getElementById('sectorRate');
+  var termEl=document.getElementById('sectorTerm');
+  if(!priceEl||!downEl||!rateEl||!termEl) return;
+  var price=Math.max(0,Number(priceEl.value)||0);
+  var pct=Math.max(0,Math.min(50,Number(downEl.value)||0));
+  var rate=Math.max(0,Math.min(30,Number(rateEl.value)||0));
+  var months=Math.max(1,Number(termEl.value)||60);
+  var down=price*pct/100;
+  var principal=Math.max(0,price-down);
+  var monthlyRate=rate/1200;
+  var payment=monthlyRate===0?principal/months:principal*monthlyRate/(1-Math.pow(1+monthlyRate,-months));
+  document.getElementById('sectorAssetPriceDisplay').textContent=money(price);
+  document.getElementById('sectorDownDisplay').textContent=pct+'% · '+money(down);
+  document.getElementById('sectorDownAmount').textContent=money(down);
+  document.getElementById('sectorFinanced').textContent=money(principal);
+  document.getElementById('sectorMonthly').textContent=money(payment);
+  var exact=document.getElementById('sectorAssetPriceExact');
+  if(exact && document.activeElement!==exact) exact.value=price;
+}
+document.getElementById('sectorGuide').addEventListener('input',function(e){
+  if(e.target.id==='sectorAssetPrice'){
+    var exact=document.getElementById('sectorAssetPriceExact'); if(exact) exact.value=e.target.value;
+  } else if(e.target.id==='sectorAssetPriceExact'){
+    var range=document.getElementById('sectorAssetPrice');
+    if(range) range.value=Math.max(Number(range.min),Math.min(Number(range.max),Number(e.target.value)||Number(range.min)));
+  }
+  updateSectorAssetCalc();
+});
+document.getElementById('sectorGuide').addEventListener('change',updateSectorAssetCalc);
 
 function render(rev, celebrate) {
   var level = Math.round(rev / 10000);
