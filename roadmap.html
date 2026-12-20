@@ -252,10 +252,11 @@ function typeLabel(p) {
 }
 
 function amountText(p) {
+  if (p.amountLabel) return p.amountLabel;
   if (p.type === 'asset-finance') return 'Quote-based · lender terms vary';
-  if (p.type === 'tip' || !(p.max > 0)) return 'Free tip';
+  if (p.type === 'tip' || !(p.max > 0)) return 'No fixed amount published';
   if (p.type === 'tax-credit') return 'Tax credit up to ' + money(p.max);
-  return 'Up to ' + money(p.max);
+  return 'Program maximum ' + money(p.max) + ' · terms apply';
 }
 
 function focus(rev) {
@@ -318,7 +319,7 @@ function privateLenderToolHtml() {
     '</div><div class="pl-actions"><button class="pl-btn secondary" type="button" data-pl-prev="1">← Back</button><button class="pl-btn" type="button" data-pl-next="3">Next mission →</button></div></div>' +
     '<div class="pl-step" data-pl-step="3"><div class="pl-stephead"><div class="pl-stepnum">04</div><div><div class="pl-stepname">Your funding mission</div><div class="pl-hint">Tell the dashboard what you want to achieve.</div></div></div>' +
     '<div class="pl-grid">' +
-    '<div class="pl-field wide"><label>How much funding are you exploring?</label><div class="pl-value" id="plAskValue">$25,000</div><input id="plAsk" type="range" min="5000" max="250000" step="5000" value="25000"><div class="pl-hint">This is your target—not an approval amount.</div></div>' +
+    '<div class="pl-field wide"><label>How much funding are you exploring?</label><div class="pl-value" id="plAskValue">$25,000</div><input id="plAsk" type="range" min="5000" max="1000000" step="5000" value="25000"><div class="pl-hint">This is your target—not an approval amount.</div></div>' +
     '<div class="pl-field wide"><label>What will the money help you do in this business?</label><select id="plPurpose">'+purposeOptions+'</select></div>' +
     '</div><div class="pl-actions"><button class="pl-btn secondary" type="button" data-pl-prev="2">← Back</button><button class="pl-btn" type="button" id="plReveal">Reveal my funding dashboard ✦</button></div></div>' +
     '<div class="pl-result" id="plResult" aria-live="polite"></div>' +
@@ -405,22 +406,10 @@ function plDashboard() {
     {label:'Monthly revenue',current:money(monthly),target:'$10,000+',ok:monthly>=10000},
     {label:'Business location',current:registered?'Canadian business':'Not confirmed',target:'Operating in Canada',ok:registered}
   ],'Its published criteria emphasize operating in Canada, more than 6 months in business and at least $10K monthly revenue.');
-  lenders+=lender('Advance Funds Network','https://advancefundsnetwork.ca/business-financing-faqs/',[
-    {label:'Time operating',current:years.toFixed(1)+' years',target:'1+ year',ok:years>=1},
-    {label:'Average monthly revenue',current:money(monthly),target:'$15,000+',ok:monthly>=15000},
-    {label:'Owner credit',current:String(credit),target:'500+',ok:credit>=500},
-    {label:'Business registration',current:registered?'Registered':'Not confirmed',target:'Canadian registered business',ok:registered}
-  ],'Its FAQ has published examples of one year in business, $15K average monthly revenue and 500+ credit. Verify directly.');
-  lenders+=lender('Spring Financial','https://springfinancial.ca/business-financing/',[
-    {label:'Monthly revenue',current:money(monthly),target:'$10,000+',ok:monthly>=10000},
-    {label:'Owner credit',current:String(credit),target:'600+',ok:credit>=600},
-    {label:'Business registration',current:registered?'Registered':'Not confirmed',target:'Canadian business',ok:registered},
-    {label:'Bank statements',current:statements+' months',target:'6 months',ok:statements>=6}
-  ],'Its public business-financing information has referenced $10K monthly revenue, 600+ credit and six months of business bank statements.');
   var result=document.getElementById('plResult');
   result.innerHTML='<div class="pl-unlockhero"><div class="pl-chesticon">🏆✨</div><div class="pl-kicker">QUEST COMPLETE · '+sectorLabel.toUpperCase()+' FUNDING ACTION PLAN</div><div class="pl-unlocktitle">See what you have—and what to improve</div><div class="pl-unlocksub">Your actual figures are shown beside practical benchmarks and financing routes relevant to '+sectorLabel.toLowerCase()+'.</div><div class="pl-bigband">'+points+' / 100</div><div class="pl-unlocksub">'+level+' · Progress against the improvement checklist</div></div>'+
   '<div class="pl-scorebox" style="margin-top:12px"><div class="pl-kicker">Your current position</div><div class="pl-metrics"><div class="pl-metric"><b>'+money(revenue)+'</b><span>Latest annual revenue</span></div><div class="pl-metric"><b>'+money(profit)+'</b><span>Annual operating profit</span></div><div class="pl-metric"><b>'+money(monthly)+'</b><span>Average monthly deposits</span></div><div class="pl-metric"><b>'+credit+'</b><span>Owner credit score</span></div><div class="pl-metric"><b>'+years.toFixed(1)+' yrs</b><span>Time in business</span></div><div class="pl-metric"><b>'+money(ask)+'</b><span>Funding amount you want to explore</span></div></div></div>'+
-  '<div class="pl-scorebox" id="plFundingTargetBox" style="margin-top:12px"><div class="pl-kicker">Your indicative funding range</div><div class="pl-range" id="plIndicativeRange"></div><div class="pl-sub">A rough planning guide based on 10%–20% of the latest annual revenue—not an eligibility decision, lender quote or promise. Actual offers can be lower, higher or unavailable.</div><div class="pl-field wide" style="margin-top:12px"><label for="plResultAsk">How much funding are you expecting?</label><div class="pl-value" id="plResultAskValue">'+money(ask)+'</div><input class="pl-range-input" id="plResultAsk" type="range" min="5000" max="250000" step="5000" value="'+ask+'"><div class="pl-range-labels"><span>$5,000</span><span>$250,000</span></div><div class="pl-hint" id="plFundingFit"></div></div><div class="pl-amountnote" id="plTargetGapAdvice"></div></div>'+
+  '<div class="pl-scorebox" id="plFundingTargetBox" style="margin-top:12px"><div class="pl-kicker">No standard revenue-to-loan formula</div><div class="pl-range" id="plIndicativeRange"></div><div class="pl-sub">Lenders do not all lend a fixed percentage of annual sales. Provider cards below show published minimum criteria and advertised product ranges. Actual offers depend on cash flow, debt, time in business, credit, industry and underwriting.</div><div class="pl-field wide" style="margin-top:12px"><label for="plResultAsk">How much funding are you expecting?</label><div class="pl-value" id="plResultAskValue">'+money(ask)+'</div><input class="pl-range-input" id="plResultAsk" type="range" min="5000" max="1000000" step="5000" value="'+ask+'"><div class="pl-range-labels"><span>$5,000</span><span>$1,000,000</span></div><div class="pl-hint" id="plFundingFit"></div></div><div class="pl-amountnote" id="plTargetGapAdvice"></div></div>'+
   '<div class="pl-kicker">Your improvement plan · Current vs target</div><div class="pl-sub">Each item tells you where you stand now, what benchmark to work toward, and what action can close the gap. Targets are screening examples—not guaranteed approval requirements. The funding-target note above updates when you move the expected-amount slider.</div><div class="pl-gapgrid">'+checks.map(progressCard).join('')+'</div>'+
   '<div class="pl-kicker">Compare your profile with each lender</div><div class="pl-sub">These are provider-specific published screening examples. A lender may assess other factors and can change its criteria. “Checks met” does not mean approved or eligible for a particular amount.</div><div class="pl-lendergrid">'+lenders+'</div>'+
   '<div class="pl-amountnote"><b>Important:</b> There is no reliable way to calculate an exact personal loan amount from these few inputs. The lender must review cash flow, debts, statements, financials, industry, use of funds, collateral and any personal guarantee. The funding amount you entered is your goal, not money you have qualified for. Improving credit toward 700+, growing documented revenue and maintaining positive profit can strengthen your profile, but none guarantees approval.</div>'+
@@ -433,41 +422,34 @@ function plDashboard() {
 }
 
 function updateFundingTarget(revenue,ask,cash) {
-  var minRange=Math.max(0,Math.round((revenue*0.10)/5000)*5000);
-  var maxRange=Math.max(0,Math.round((revenue*0.20)/5000)*5000);
-  minRange=Math.min(minRange,250000);
-  maxRange=Math.min(Math.max(maxRange,minRange),250000);
   var rangeEl=document.getElementById('plIndicativeRange');
   var valueEl=document.getElementById('plResultAskValue');
   var fitEl=document.getElementById('plFundingFit');
   var adviceEl=document.getElementById('plTargetGapAdvice');
   if(!rangeEl||!valueEl||!fitEl||!adviceEl) return;
-  rangeEl.textContent=revenue>0?money(minRange)+' – '+money(maxRange):'Not enough revenue information yet';
+  rangeEl.textContent='No reliable amount can be calculated from revenue alone';
   valueEl.textContent=money(ask);
-  if(revenue<=0) {
-    fitEl.textContent='Enter your latest annual revenue to create an illustrative planning range.';
-    adviceEl.innerHTML='<b>What to improve for this funding goal:</b> Start by documenting sales, deposits and operating history. Without revenue information, a meaningful range cannot be estimated.';
-  } else if(ask<minRange) {
-    fitEl.textContent='Your expected amount is below this illustrative range. This does not mean approval is likely.';
-    adviceEl.innerHTML='<b>Funding goal check:</b> Your target of '+money(ask)+' is below the rough revenue-based range. The key gaps to address are still the profile items below—especially credit, documented deposits, positive cash flow and complete statements. A smaller request does not guarantee approval.';
-  } else if(ask<=maxRange) {
-    fitEl.textContent='Your expected amount falls inside this illustrative range. It is not a pre-qualification.';
-    adviceEl.innerHTML='<b>Funding goal check:</b> Your target of '+money(ask)+' falls within the rough planning range. Focus on closing any profile gaps below and proving that monthly cash flow can comfortably support the repayments. Being inside this range does not mean a lender will offer it.';
+  var cashNote=cash>0?'Your entered monthly cash after operating costs and existing debt is '+money(cash)+'.':'Your entered monthly cash after operating costs and existing debt is not positive.';
+  fitEl.textContent='Your selected amount is a funding goal only. Compare it with the published lender criteria below; this tool cannot pre-qualify you.';
+  if(revenue<100000) {
+    adviceEl.innerHTML='<b>Funding goal check:</b> Your latest annual revenue is '+money(revenue)+'. The BDC Small Business Loan screening benchmark starts at $100,000 annual revenue for its up-to-$100,000 product; several alternative lenders publish around $120,000 annual revenue plus operating-history requirements. '+cashNote+' At this stage, focus on documenting deposits, positive cash flow, business history and the asset quote or project budget. A government-backed CSBFP route may be available earlier to eligible start-ups and small businesses, subject to lender approval.';
+  } else if(revenue<120000) {
+    adviceEl.innerHTML='<b>Funding goal check:</b> Your revenue meets the published $100,000 benchmark for BDC’s up-to-$100,000 product, but BDC also looks for 24 months in business, profitability and 600+ personal credit. '+cashNote+' Driven, Journey Capital and Merchant Growth publish higher or additional operating-history criteria; compare their cards below. None of these thresholds guarantees approval.';
+  } else if(revenue<250000) {
+    adviceEl.innerHTML='<b>Funding goal check:</b> Your revenue reaches the published $120,000 annual benchmark used by Driven and Journey Capital; Merchant Growth asks for at least $10,000 monthly revenue and 6+ months operating. BDC’s larger $100,000–$350,000 product publishes a $250,000 annual revenue benchmark. '+cashNote+' Lenders still assess cash flow, credit, debt and business history.';
   } else {
-    fitEl.textContent='Your expected amount is above this illustrative range. A lender may still assess other factors, but the target may be ambitious against current revenue.';
-    var cashNote=cash>0?'Your entered monthly cash after costs and debt is '+money(cash)+'.':'Your entered monthly cash after costs and debt is not positive.';
-    adviceEl.innerHTML='<b>Funding goal check:</b> Your target of '+money(ask)+' is above the rough revenue-based range of '+money(minRange)+'–'+money(maxRange)+'. '+cashNote+' To support a larger request, work on increasing documented revenue, maintaining stronger positive cash flow, reducing existing debt where possible, and building a longer, consistent banking history. Do not borrow more than the business can repay.';
+    adviceEl.innerHTML='<b>Funding goal check:</b> Your revenue reaches the published $250,000 benchmark for BDC’s larger up-to-$350,000 small-business loan product, and exceeds the stated revenue thresholds shown for several alternative lenders. '+cashNote+' Your selected '+money(ask)+' target is not a predicted offer. Approval and amount depend on full underwriting, repayment capacity, use of funds and lender terms.';
   }
 }
-
 function cardHtml(p) {
   var isMoney = p.max > 0 && p.type !== 'tip';
   return '<div class="pcard">' +
     '<div class="ptop"><span class="ptype">' + typeLabel(p) + '</span><span class="pamt">' + amountText(p) + '</span></div>' +
     '<div class="pname">' + esc(p.name) + '</div>' +
     '<div class="pnote">' + esc(p.note) + '</div>' +
-    (isMoney ? '<div class="pmax">Program maximum, not an offer.</div>' : '') +
-    (p.id === 'online-lines' ? privateLenderToolHtml() : '') +
+    (p.milestoneNote ? '<div class="pmax">Revenue milestone / eligibility: ' + esc(p.milestoneNote) + '</div>' : '') +
+    (isMoney ? '<div class="pmax">Advertised or statutory maximum/range only; not an offer or expected approval.</div>' : '') +
+    (p.id === 'driven-business-loan' ? privateLenderToolHtml() : '') +
     '<a href="' + esc(p.url) + '" target="_blank" rel="noopener">Check the official page</a>' +
     '<div class="checked">Last checked ' + esc(p.checked) + '. Confirm on the official page, details change.</div>' +
     '</div>';
@@ -712,7 +694,7 @@ function render(rev, celebrate) {
     if (rev < shown[k].at && (nextAt === null || shown[k].at < nextAt.at)) { nextAt = shown[k]; }
   }
 
-  var extra = '<div class="unlock"><b>Rule of thumb for a credit line</b><br>Lenders often size a line at about 10 to 20 percent of yearly revenue, which at your level is roughly ' + money(rev * 0.1) + ' to ' + money(rev * 0.2) + '. Real offers vary by lender, credit and cash flow.</div>';
+  var extra = '<div class="unlock"><b>Published financing milestones (common across many sectors)</b><br>BDC publishes screening benchmarks of $100,000 annual revenue for its loan up to $100,000, and $250,000 annual revenue for the larger $100,000–$350,000 range. Driven and Journey Capital publish $120,000 annual revenue minimums; Merchant Growth publishes $10,000 monthly revenue and 6+ months in business. CSBFP has no $30,000 revenue trigger: eligible start-ups and existing businesses up to $10M gross revenue may apply. These are different products with different conditions—not automatic approvals or a formula for your loan amount.</div>';
   extra += '<div class="unlock">' + focus(rev) + '</div>';
   if (nextAt) {
     extra += '<div class="unlock next"><b>Next unlock at ' + money(nextAt.at) + ':</b> ' + esc(nextAt.name) + '. That is ' + money(nextAt.at - rev) + ' more in yearly revenue.</div>';
