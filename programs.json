@@ -18,6 +18,10 @@
       "label": "Restaurant or food business"
     },
     {
+      "id": "franchise",
+      "label": "Buy a franchise (Canadian franchise directory)"
+    },
+    {
       "id": "construction",
       "label": "Construction or skilled trades"
     },
@@ -360,6 +364,48 @@
       "note": "At the $1M annual-revenue milestone, review federal, provincial and local supports for your specific sector, project and location. This is a research reward, not a grant or automatic eligibility. The CSBFP itself is available to qualifying small businesses with gross annual revenue up to $10M; lender approval and eligible-use rules still apply.",
       "url": "https://innovation.canada.ca/",
       "checked": "2026-12-20"
+    },
+    {
+      "id": "franchise-planning-guide",
+      "name": "Canadian franchise directory & investment planner",
+      "type": "tip",
+      "tier": "copper",
+      "at": 10000,
+      "max": 0,
+      "businesses": [
+        "franchise"
+      ],
+      "note": "Compare Canadian franchise brands, published investment ranges, minimum liquid capital and franchise fees. Figures are indicative and must be confirmed in the franchisor’s current Franchise Disclosure Document.",
+      "url": "https://www.cfa.ca/lookforafranchise/",
+      "checked": "2026-12-20"
+    },
+    {
+      "id": "franchise-startup-finance",
+      "name": "BDC start-up financing for franchise purchases",
+      "type": "loan",
+      "tier": "silver",
+      "at": 50000,
+      "max": 150000,
+      "businesses": [
+        "franchise"
+      ],
+      "note": "BDC's start-up financing page says the loan can help buy a franchise and offers up to $150,000. General requirements include a Canadian business, 12+ months in business, revenue generation and a good credit track record. Approval is not guaranteed.",
+      "url": "https://www.bdc.ca/en/financing/starting-business-loan",
+      "checked": "2026-12-20"
+    },
+    {
+      "id": "franchise-acquisition-finance",
+      "name": "BDC business purchase financing (existing franchise)",
+      "type": "loan",
+      "tier": "gold",
+      "at": 100000,
+      "max": 0,
+      "businesses": [
+        "franchise"
+      ],
+      "note": "For an existing, revenue-generating franchise business with an agreed purchase price, BDC may assess a business acquisition loan. Expect to provide a letter of intent, financial statements or tax returns, down-payment details and transaction structure. Not intended as a pre-approval.",
+      "url": "https://www.bdc.ca/en/financing/buy-transfer-a-business-loan",
+      "checked": "2026-12-20"
     }
   ],
   "businessProfiles": {
@@ -537,6 +583,229 @@
       ],
       "assetLabel": "Professional equipment or technology",
       "assetExample": 25000
+    },
+    "franchise": {
+      "title": "Buy a franchise — Canadian franchise marketplace",
+      "summary": "Compare established brands, startup investment, cash requirements and franchise fees. Choose a brand below to estimate your capital gap and a possible loan payment.",
+      "opportunities": [
+        [
+          "New franchise vs resale",
+          "A new location has build-out, equipment and opening costs. Buying an existing franchise may include goodwill, equipment and operating history—review the actual financials."
+        ],
+        [
+          "Funding routes",
+          "Explore BDC start-up financing for eligible franchise purchases, bank financing, franchisor-supported lender introductions and seller financing where available. Every lender makes its own decision."
+        ],
+        [
+          "Cash reserve & due diligence",
+          "Budget for working capital, rent deposits, payroll, inventory, insurance, legal/accounting fees and overruns—not just the franchise fee or down payment."
+        ]
+      ],
+      "focus": [
+        "Shortlist brands by your available liquid cash, preferred industry and willingness to operate hands-on.",
+        "Request the current Franchise Disclosure Document and validate the total project cost, royalty, advertising fees, territory and lease obligations.",
+        "Build conservative monthly projections and prove the business can cover rent, payroll, royalties, debt payments and owner compensation."
+      ],
+      "assetLabel": "Franchise investment",
+      "assetExample": 0
     }
-  }
+  },
+  "franchiseBrands": [
+    {
+      "id": "pizza-pizza",
+      "name": "Pizza Pizza",
+      "segment": "Pizza / quick service",
+      "investmentLow": 380000,
+      "investmentHigh": 550000,
+      "cashLow": 150000,
+      "cashHigh": null,
+      "fee": 35000,
+      "capitalNote": "At least $150,000 unencumbered cash and 30% of total investment; published credit and net-worth criteria also apply.",
+      "url": "https://www.pizzapizza.ca/franchising/basics/",
+      "source": "Pizza Pizza official franchising basics",
+      "checked": "2026-12-20"
+    },
+    {
+      "id": "pizza-nova",
+      "name": "Pizza Nova",
+      "segment": "Pizza / quick service",
+      "investmentLow": 550000,
+      "investmentHigh": 650000,
+      "cashLow": 200000,
+      "cashHigh": 200000,
+      "fee": 20000,
+      "capitalNote": "Published franchise brochure lists $200,000 unencumbered cash.",
+      "url": "https://assets.ctfassets.net/721r5zsckzl2/4yGpaFSBEVgsg3Etiyx9bS/58e3a16acec01e24456551dad95ae05b/PN_FRANCHISE_BROCHURE_OCT_2024_8.5x11-85-.pdf",
+      "source": "Pizza Nova franchise brochure",
+      "checked": "2026-12-20"
+    },
+    {
+      "id": "mcdonalds",
+      "name": "McDonald’s",
+      "segment": "Quick service",
+      "investmentLow": null,
+      "investmentHigh": null,
+      "cashLow": 1000000,
+      "cashHigh": 1000000,
+      "fee": 45000,
+      "capitalNote": "Typically requires at least $1M in non-borrowed personal resources; down payment is 40% for a new restaurant or 25% for an existing restaurant. Purchase price varies.",
+      "url": "https://www.mcdonalds.com/ca/en-ca/about-us/franchising/the-financials.html",
+      "source": "McDonald’s Canada financial requirements",
+      "checked": "2026-12-20"
+    },
+    {
+      "id": "swiss-chalet",
+      "name": "Swiss Chalet",
+      "segment": "Full-service restaurant",
+      "investmentLow": 1600000,
+      "investmentHigh": 3000000,
+      "cashLow": 450000,
+      "cashHigh": 900000,
+      "fee": null,
+      "capitalNote": "Recipe Brands publishes a $450,000–$900,000 minimum cash contribution depending on concept and format.",
+      "url": "https://www.swisschalet.com/en/franchising/franchise-investments.html",
+      "source": "Swiss Chalet / Recipe franchise investments",
+      "checked": "2026-12-20"
+    },
+    {
+      "id": "harveys",
+      "name": "Harvey’s",
+      "segment": "Quick service",
+      "investmentLow": 700000,
+      "investmentHigh": 1800000,
+      "cashLow": 250000,
+      "cashHigh": 500000,
+      "fee": null,
+      "capitalNote": "Recipe Brands published range; cash contribution varies by format and location.",
+      "url": "https://www.swisschalet.com/en/franchising/franchise-investments.html",
+      "source": "Recipe Brands franchise investments",
+      "checked": "2026-12-20"
+    },
+    {
+      "id": "new-york-fries",
+      "name": "New York Fries",
+      "segment": "Quick service / food court",
+      "investmentLow": 500000,
+      "investmentHigh": 900000,
+      "cashLow": 200000,
+      "cashHigh": 300000,
+      "fee": null,
+      "capitalNote": "Recipe Brands published range; format and location affect investment.",
+      "url": "https://www.swisschalet.com/en/franchising/franchise-investments.html",
+      "source": "Recipe Brands franchise investments",
+      "checked": "2026-12-20"
+    },
+    {
+      "id": "the-burgers-priest",
+      "name": "The Burger’s Priest",
+      "segment": "Quick service",
+      "investmentLow": 500000,
+      "investmentHigh": 900000,
+      "cashLow": 200000,
+      "cashHigh": 300000,
+      "fee": null,
+      "capitalNote": "Recipe Brands published range; format and location affect investment.",
+      "url": "https://www.swisschalet.com/en/franchising/franchise-investments.html",
+      "source": "Recipe Brands franchise investments",
+      "checked": "2026-12-20"
+    },
+    {
+      "id": "booster-juice",
+      "name": "Booster Juice",
+      "segment": "Juice / smoothie",
+      "investmentLow": 399000,
+      "investmentHigh": 455000,
+      "cashLow": 125000,
+      "cashHigh": 125000,
+      "fee": 30000,
+      "capitalNote": "Official turnkey package includes franchise fee, leasehold improvements, equipment, signage, opening inventory and grand-opening contribution; $350,000 minimum net worth also stated.",
+      "url": "https://boosterjuice.com/en-ca/pages/franchising-ca",
+      "source": "Booster Juice Canada franchising",
+      "checked": "2026-12-20"
+    },
+    {
+      "id": "mary-browns",
+      "name": "Mary Brown’s Chicken",
+      "segment": "Quick service / chicken",
+      "investmentLow": 850000,
+      "investmentHigh": 1200000,
+      "cashLow": 300000,
+      "cashHigh": 300000,
+      "fee": 30000,
+      "capitalNote": "Official brochure lists $300,000 liquid capital and approximately $100,000 additional working capital; total net worth requirement also applies.",
+      "url": "https://marybrowns.com/franchising/what-you-need/",
+      "source": "Mary Brown’s franchising requirements",
+      "checked": "2026-12-20"
+    },
+    {
+      "id": "mr-sub",
+      "name": "MR. SUB",
+      "segment": "Sandwich / quick service",
+      "investmentLow": 350000,
+      "investmentHigh": 400000,
+      "cashLow": 140000,
+      "cashHigh": 140000,
+      "fee": 30000,
+      "capitalNote": "MTY franchising lists 35% cash requirement; bank loans up to $350,000 may be available subject to approval.",
+      "url": "https://mtyfranchising.com/brands/mr-sub/",
+      "source": "MTY MR. SUB franchise page",
+      "checked": "2026-12-20"
+    },
+    {
+      "id": "cobs-bread",
+      "name": "COBS Bread",
+      "segment": "Bakery",
+      "investmentLow": 800000,
+      "investmentHigh": null,
+      "cashLow": 250000,
+      "cashHigh": null,
+      "fee": 0,
+      "capitalNote": "New bakery cost approximately $800,000+ and around $250,000+ liquid capital; existing bakery purchases are separately priced and may be $400,000–$1,000,000+.",
+      "url": "https://www.cobsbread.com/pages/franchising",
+      "source": "COBS Bread franchising FAQ",
+      "checked": "2026-12-20"
+    },
+    {
+      "id": "boston-pizza",
+      "name": "Boston Pizza",
+      "segment": "Full-service restaurant",
+      "investmentLow": 2000000,
+      "investmentHigh": 2800000,
+      "cashLow": 700000,
+      "cashHigh": 980000,
+      "fee": 60000,
+      "capitalNote": "Traditional restaurant model; published liquid capital requirement is $700,000–$980,000 and net worth generally $1.5M–$2M.",
+      "url": "https://www.bostonpizzafranchise.com/traditional/",
+      "source": "Boston Pizza franchise requirements",
+      "checked": "2026-12-20"
+    },
+    {
+      "id": "tim-hortons",
+      "name": "Tim Hortons",
+      "segment": "Coffee / quick service",
+      "investmentLow": null,
+      "investmentHigh": null,
+      "cashLow": 150000,
+      "cashHigh": 150000,
+      "fee": null,
+      "capitalNote": "Published qualification requirements include $150,000 liquid assets and $500,000 net worth. Total purchase price varies by available restaurant; qualification does not guarantee a purchase opportunity.",
+      "url": "https://franchising.timhortons.ca/",
+      "source": "Tim Hortons Canada franchising",
+      "checked": "2026-12-20"
+    },
+    {
+      "id": "a-and-w",
+      "name": "A&W Canada",
+      "segment": "Quick service",
+      "investmentLow": null,
+      "investmentHigh": null,
+      "cashLow": 575000,
+      "cashHigh": 700000,
+      "fee": 55000,
+      "capitalNote": "Canadian Franchise Association listing and A&W franchise site indicate approximately $575,000–$700,000+ unencumbered cash, around 35% of total investment; total project cost varies.",
+      "url": "https://awfranchise.ca/",
+      "source": "A&W Canada franchising",
+      "checked": "2026-12-20"
+    }
+  ]
 }
