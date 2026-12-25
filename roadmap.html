@@ -246,6 +246,9 @@
     <option value="startup">Start or buy a business / franchise</option>
     <option value="unsure">I’m not sure yet — show me what’s possible</option>
   </select>
+  <label for="fundingTarget" class="small" style="display:block;margin-top:12px">How much funding are you looking for? (optional)</label>
+  <input id="fundingTarget" type="number" min="0" max="10000000" step="1000" value="50000" style="width:100%;box-sizing:border-box;padding:12px;border-radius:9px;border:1px solid #6c83aa;background:#101d38;color:#fff;font-size:1rem">
+  <div class="small">This helps sort possible routes by scale. It does not determine eligibility or approval.</div>
   <div class="journey-actions"><button class="journey-secondary" id="journeyNeedBack" type="button">← Back</button><button class="journey-btn" id="journeyNeedNext" type="button">Next: my revenue →</button></div>
 </section>
 
@@ -265,11 +268,21 @@
 <section class="journey-results" id="journeyResults">
   <div class="journey-summary" id="journeySummary"></div>
   <div class="card">
-    <h2>Your business-specific next steps</h2>
+    <h2>Your Funding Matchmaker</h2>
+    <p class="small">A ranked starting shortlist based on your business type, funding purpose, revenue and target amount. Every option still has its own rules.</p>
+    <div id="fundingMatches"></div>
+  </div>
+  <div class="card">
+    <h2>Your Business Growth Action Plan</h2>
+    <p class="small">A practical checklist to prepare before you contact a lender, grant administrator or franchisor. Tick off each step as you complete it.</p>
+    <div id="growthActionPlan"></div>
+  </div>
+  <div class="card">
+    <h2>Your business-specific guide</h2>
     <div id="sectorGuide" style="margin-top:12px"></div>
   </div>
   <div class="card">
-    <h2>Funding opportunities to explore</h2>
+    <h2>All funding opportunities to explore</h2>
     <div id="chest"></div>
     <div id="extra"></div>
   </div>
@@ -737,7 +750,73 @@ expand:'Build a project budget with quotes, lease details, permits and a forecas
 startup:'Prepare a business plan, startup budget and cash contribution estimate. For a franchise, request current disclosure and total project costs.',
 unsure:'Start with the no-minimum-revenue options and your industry guide, then compare what documents each program asks for.'
 };return map[journeyPurpose]||map.unsure;}
-function updateJourneySummary(rev){var host=document.getElementById('journeySummary');if(!host)return;var biz=document.getElementById('biz'),label=biz.options[biz.selectedIndex]?biz.options[biz.selectedIndex].text:'your business';var active=tierForRevenue(rev);host.innerHTML='<div class="journey-stephead"><div class="journey-num">✓</div><div><h3>Your funding map is ready</h3><p>'+esc(label)+' · '+esc(journeyPurposeLabel())+'</p></div></div><strong>First practical move:</strong> '+esc(journeyPurposeAdvice())+'<div class="journey-nudge">At '+money(rev)+' annual revenue, the map below separates routes available to explore now from published revenue benchmarks you have not reached yet. Reaching a benchmark does not guarantee approval.</div>';}
+function fundingPurposeTerms(){
+  var map={
+    equipment:['equipment','vehicle','truck','trailer','tool','machinery','computer','software','asset','chair','station','kitchen','refrigeration'],
+    working:['working capital','cash flow','operating','payroll','inventory','line of credit','bills','materials','fuel'],
+    materials:['materials','inventory','stock','supplies','working capital','purchase'],
+    hire:['hire','staff','employee','apprentice','payroll','wage','training'],
+    expand:['leasehold','renovation','renovate','expansion','location','property','fit-out','construction'],
+    startup:['startup','start-up','franchise','buy a business','new business','entrepreneur']
+  };
+  return map[journeyPurpose]||[];
+}
+function matchFundingPrograms(rev){
+  var target=Math.max(0,Number(document.getElementById('fundingTarget').value)||0);
+  var terms=fundingPurposeTerms();
+  var candidates=programs.filter(fits).map(function(p){
+    var text=(p.name+' '+p.note+' '+(p.milestoneNote||'')).toLowerCase();
+    var hits=terms.filter(function(term){return text.indexOf(term)>=0;}).length;
+    var exact=p.businesses.indexOf(document.getElementById('biz').value)>=0?5:0;
+    var always=isAlwaysAvailable(p);
+    var at=programAt(p);
+    var reached=always||rev>=at;
+    var amount=p.max>0?p.max:null;
+    var score=exact+hits*2+(always?3:0)+(reached?3:0);
+    if(target>0&&amount!==null) score+=amount>=target?2:-1;
+    if(p.type==='tip') score-=2;
+    return {program:p,score:score,reached:reached,at:at,hits:hits};
+  });
+  candidates.sort(function(a,b){return b.score-a.score;});
+  var selected=candidates.slice(0,4);
+  if(!selected.length)return '<div class="unlock">No matching records are loaded yet. Please try again in a moment.</div>';
+  return selected.map(function(item){
+    var p=item.program;
+    var status=item.reached?'Available to explore now':'Published revenue marker: '+money(item.at)+' annual revenue';
+    return '<div class="pcard"><div class="ptop"><span class="ptype">'+typeLabel(p)+'</span><span class="pamt">'+amountText(p)+'</span></div>'+
+      '<div class="pname">'+esc(p.name)+'</div><div class="pnote">'+esc(p.note)+'</div>'+
+      '<div class="pmax">'+esc(status)+' · Match strength is a relevance sort, not an eligibility result.</div>'+
+      '<a href="'+esc(p.url)+'" target="_blank" rel="noopener">Review official requirements</a>'+
+      '<div class="checked">Last checked '+esc(p.checked||'date not listed')+'. Verify current terms with the provider.</div></div>';
+  }).join('');
+}
+function growthPlanHtml(rev){
+  var id=document.getElementById('biz').value;
+  var profile=businessProfiles[id]||{};
+  var amount=Math.max(0,Number(document.getElementById('fundingTarget').value)||0);
+  var purpose=journeyPurposeLabel();
+  var steps=[
+    ['Define the project and amount','Write down exactly what the money will pay for: '+purpose.toLowerCase()+'. Target amount: '+(amount?money(amount):'not entered')+'. Separate one-time costs from ongoing expenses.'],
+    ['Collect proof of the cost','Get current supplier quotes, contractor estimates, franchise disclosure information or a written project budget. Confirm which costs the program or lender will finance.'],
+    ['Prepare business financial records','Gather recent business bank statements, year-to-date profit and loss, balance sheet, tax filings and a monthly cash-flow forecast. Use the documents the provider actually requests.'],
+    ['Check your repayment capacity','List existing loan and lease payments, taxes, payroll and operating costs. Stress-test the plan if sales are lower or costs rise. Do not rely on gross revenue alone.'],
+    ['Compare providers before applying','Check eligibility, minimum time in business, credit requirements, collateral, fees, repayment frequency, total repayment and any personal guarantee. Confirm terms directly before signing.']
+  ];
+  if(profile.focus&&profile.focus.length){
+    steps.push(['Sector-specific preparation',profile.focus[0]]);
+  }
+  if(id==='franchise')steps.push(['Review the franchise disclosure','Request the current provincial Franchise Disclosure Document and have it reviewed independently before paying a deposit or signing.']);
+  return '<div class="unlock next"><b>Suggested plan for '+esc(document.getElementById('biz').options[document.getElementById('biz').selectedIndex].text)+'</b><br><span class="small">Revenue entered: '+money(rev)+' · Funding purpose: '+esc(purpose)+'. This plan organizes preparation; it does not confirm eligibility.</span></div>'+
+    steps.map(function(step,i){return '<label class="cj-mission" style="display:flex;gap:10px;align-items:flex-start;margin-top:8px"><input type="checkbox" style="margin-top:3px;accent-color:#59dfc2;flex:none"><span><b>Step '+(i+1)+': '+esc(step[0])+'</b><br><span class="small">'+esc(step[1])+'</span></span></label>';}).join('')+
+    '<div class="small" style="margin-top:10px">Your checkmarks stay on this page only and may reset if you reload.</div>';
+}
+function renderDecisionTools(rev){
+  var matches=document.getElementById('fundingMatches');
+  var plan=document.getElementById('growthActionPlan');
+  if(matches)matches.innerHTML=matchFundingPrograms(rev);
+  if(plan)plan.innerHTML=growthPlanHtml(rev);
+}
+function updateJourneySummary(rev){var host=document.getElementById('journeySummary');if(!host)return;var biz=document.getElementById('biz'),label=biz.options[biz.selectedIndex]?biz.options[biz.selectedIndex].text:'your business';var active=tierForRevenue(rev);host.innerHTML='<div class="journey-stephead"><div class="journey-num">✓</div><div><h3>Your funding map is ready</h3><p>'+esc(label)+' · '+esc(journeyPurposeLabel())+'</p></div></div><strong>First practical move:</strong> '+esc(journeyPurposeAdvice())+'<div class="journey-nudge">At '+money(rev)+' annual revenue, the map below separates routes available to explore now from published revenue benchmarks you have not reached yet. Reaching a benchmark does not guarantee approval.</div>';renderDecisionTools(rev);}
 function render(rev,celebrate){var ts=categoryTiers(),active=tierForRevenue(rev),idx=ts.findIndex(function(t){return t.id===active.id;});document.getElementById("revText").textContent=money(rev);document.getElementById("level").innerHTML="<b>"+esc(active.name)+"</b> · Planning marker "+(idx+1)+" of 4";var dots="";ts.forEach(function(t,i){var cls=rev>=t.threshold?"done":(i===idx+1?"now":"");dots+='<div class="milestone '+cls+'"><div class="dot">'+(i+1)+'</div><b>'+esc(t.name)+'</b><span>'+(t.threshold<=0?'No minimum':money(t.threshold))+'</span></div>';});document.getElementById("path").innerHTML=dots;renderSectorGuide(rev);var shown=programs.filter(fits),always=shown.filter(isAlwaysAvailable),milestonePrograms=shown.filter(function(p){return !isAlwaysAvailable(p);}),newly=[],crossed=[];if(celebrate&&rev>lastRev){for(var n=0;n<milestonePrograms.length;n++){var at=programAt(milestonePrograms[n]);if(at>lastRev&&at<=rev)newly.push(milestonePrograms[n]);}for(var q=0;q<ts.length;q++){if(ts[q].threshold>lastRev&&ts[q].threshold<=rev)crossed.push(ts[q]);}}if(newly.length)openTiers[tierOf(newly[0])]=true;var out="";for(var t=0;t<ts.length;t++)out+=tierHtml(ts[t],milestonePrograms,rev);if(always.length){out+='<div class="tier" style="border-color:#8fe6ff;background:rgba(143,230,255,.08)"><div class="tbody"><div class="tlabel">Available to explore at any stage</div><div class="tdesc">These programs and resources do not have a published annual-revenue unlock threshold. Their own eligibility rules still apply.</div>';for(var av=0;av<always.length;av++)out+=cardHtml(always[av]);out+='</div></div>';}document.getElementById("chest").innerHTML=out;var nextAt=null;for(var k=0;k<milestonePrograms.length;k++){var a=programAt(milestonePrograms[k]);if(rev<a&&(nextAt===null||a<nextAt.at))nextAt={at:a,name:milestonePrograms[k].name};}var extra='<div class="unlock"><b>Published financing criteria</b><br>BDC publishes $100,000 annual revenue for its up-to-$100,000 product and $250,000 for its larger $100,000–$350,000 product. BDC also screens for credit, profitability and operating history. Driven and Journey Capital publish $120,000 annual revenue benchmarks; Merchant Growth publishes at least $10,000 monthly revenue and more than 6 months in business. The Canada Small Business Financing Program has no published minimum revenue threshold: most Canadian start-ups and existing small businesses with gross annual revenue up to $10 million may apply, subject to eligible-use rules and lender approval. These are screening criteria, not approval promises.</div>';extra+='<div class="unlock">'+focus(rev)+'</div>';if(nextAt)extra+='<div class="unlock next"><b>Next funding route at '+money(nextAt.at)+':</b> '+esc(nextAt.name)+'. '+money(nextAt.at-rev)+' more in yearly revenue.</div>';else extra+='<div class="unlock next"><b>You have reached the top of this map.</b> Use the loan calculator to test the repayment cost of your next investment.</div>';document.getElementById("extra").innerHTML=extra;if(journeyRevealed)updateJourneySummary(rev);if(crossed.length){burst();showPop('Milestone reached: '+esc(crossed.map(function(t){return t.name;}).join(' and '))+'!');}else if(newly.length){burst();showPop('A published funding benchmark is now within reach!');}lastRev=rev;}
 
 
@@ -756,6 +835,7 @@ document.getElementById('journeyStart').addEventListener('click',function(){setJ
 document.getElementById('journeyBusinessNext').addEventListener('click',function(){setJourneyStep(2);});
 document.getElementById('journeyNeedBack').addEventListener('click',function(){setJourneyStep(1);});
 document.getElementById('journeyNeedNext').addEventListener('click',function(){journeyPurpose=document.getElementById('journeyPurpose').value;setJourneyStep(3);});
+document.getElementById('fundingTarget').addEventListener('input',function(){if(journeyRevealed)renderDecisionTools(currentRev());});
 document.getElementById('journeyRevenueBack').addEventListener('click',function(){setJourneyStep(2);});
 document.getElementById('journeyReveal').addEventListener('click',function(){journeyPurpose=document.getElementById('journeyPurpose').value;setJourneyStep(4);burst();showPop('Your funding map is ready!');});
 document.getElementById('journeyRestart').addEventListener('click',function(){setJourneyStep(1);});
