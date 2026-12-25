@@ -813,14 +813,11 @@ function renderSectorGuide(rev) {
   if(!host) return;
   if(!p){host.innerHTML='';return;}
   if(id==='franchise'){renderFranchiseGuide(p);return;}
-  var fundingGuide=id==='construction'?constructionFundingGuideHtml():'';
-  var cards=p.opportunities.map(function(item){
-    return '<div class="unlock"><b>'+esc(item[0])+'</b><br>'+esc(item[1])+'</div>';
-  }).join('');
   var assetPrice=p.assetExample||25000;
-  host.innerHTML=fundingGuide+'<div class="unlock next"><b>'+esc(p.title)+'</b><br>'+esc(p.summary)+
-    '<div style="margin-top:10px"><b>Sector-specific funding routes</b></div>'+cards+
-    '<div class="unlock" style="margin-top:10px"><b>Plan a '+esc(p.assetLabel||'business asset')+' purchase</b><br><span class="small">Try different purchase prices and down payments to see an estimated monthly payment.</span>'+
+  var focusItems=(p.focus||[]).map(function(item,i){return '<div class="unlock"><b>Growth action '+(i+1)+'</b><br>'+esc(item)+'</div>';}).join('');
+  host.innerHTML='<div class="unlock next"><b>'+esc(p.title)+'</b><br>'+esc(p.summary)+
+    '<div style="margin-top:10px"><b>Business growth priorities</b></div>'+focusItems+
+    '<div class="unlock" style="margin-top:10px"><b>Plan a '+esc(p.assetLabel||'business asset')+' purchase</b><br><span class="small">Try different purchase prices and down payments to plan an investment. Funding providers and requirements are listed in the Government or Private Funding sections.</span>'+
     '<div class="pl-grid" style="margin-top:10px">'+
     '<div class="pl-field"><label for="sectorAssetPrice">Purchase price</label><div class="pl-value" id="sectorAssetPriceDisplay">'+money(assetPrice)+'</div><input class="pl-range-input" id="sectorAssetPrice" type="range" min="5000" max="500000" step="5000" value="'+assetPrice+'"><div class="pl-number-row"><span class="pl-hint">Exact amount</span><input id="sectorAssetPriceExact" type="number" min="5000" max="500000" step="1000" value="'+assetPrice+'"></div></div>'+
     '<div class="pl-field"><label for="sectorDownPct">Down payment</label><div class="pl-value" id="sectorDownDisplay">20% · '+money(assetPrice*0.2)+'</div><input class="pl-range-input" id="sectorDownPct" type="range" min="0" max="50" step="5" value="20"><div class="pl-range-labels"><span>0%</span><span>50%</span></div></div>'+
@@ -1024,6 +1021,33 @@ function showFundingScreen(id){
 function fundingCardHtml(p){
   return '<div class="pcard"><div class="ptop"><span class="ptype">'+esc(typeLabel(p))+'</span><span class="pamt">'+esc(amountText(p))+'</span></div><div class="pname">'+esc(p.name)+'</div><div class="pnote">'+esc(p.note)+'</div><div class="pmax">Explore the official criteria. Revenue markers are planning references only and do not confirm eligibility.</div><a href="'+esc(p.url)+'" target="_blank" rel="noopener">Review official requirements ↗</a><div class="checked">Last checked '+esc(p.checked||'date not listed')+'. Verify current terms with the provider.</div></div>';
 }
+function sectorFundingRouteHtml(route){
+  var id=document.getElementById('biz').value;
+  var profile=businessProfiles[id]||{};
+  var opportunities=profile.opportunities||[];
+  var government=/government|csbfp|apprentice|tax credit|public program|eligible leasehold/i;
+  var private=/equipment|truck|trailer|vendor|working capital|bank|loan|financing|asset/i;
+  var chosen=opportunities.filter(function(item){
+    var text=item[0]+' '+item[1];
+    return route==='government'?government.test(text):private.test(text)&&!government.test(text);
+  });
+  var html='';
+  if(chosen.length){
+    html+='<section class="pcard"><div class="pname">'+esc(profile.title||'Sector funding routes')+' · sector-specific options</div><div class="pnote">These are routes to investigate, not confirmed offers. Confirm eligible costs, current criteria and approval with the provider.</div>';
+    html+=chosen.map(function(item){return '<div class="tdesc" style="margin-top:9px"><b>'+esc(item[0])+'</b><br>'+esc(item[1])+'</div>';}).join('');
+    html+='</section>';
+  }
+  if(route==='government'&&id==='construction'){
+    html+='<section class="pcard"><div class="pname">Construction · official public programs</div>'+
+      '<div class="tdesc"><a href="https://ised-isde.canada.ca/site/canada-small-business-financing-program/en/find-loan-your-small-business/helping-small-businesses-get-loans" target="_blank" rel="noopener">Canada Small Business Financing Program</a> — ask a participating bank or credit union about eligible equipment, commercial vehicles, leasehold improvements and working capital. Lender approval and program limits apply.</div>'+
+      '<div class="tdesc" style="margin-top:8px"><a href="https://www.canada.ca/en/employment-social-development/programs/canadian-apprenticeship-strategy/build-service.html" target="_blank" rel="noopener">Build Canada Apprenticeship Service</a> — announced employer incentive; confirm whether the service has launched and applications are being accepted.</div>'+
+      '<div class="tdesc" style="margin-top:8px"><a href="https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/deductions-credits-expenses/line-41200-investment-tax-credit/apprenticeship-job-creation-tax-credit.html" target="_blank" rel="noopener">CRA Apprenticeship Job Creation Tax Credit</a> — a non-refundable tax credit for eligible apprentice wages, subject to CRA rules.</div></section>';
+  }
+  if(route==='private'&&id==='construction'){
+    html+='<section class="pcard"><div class="pname">Construction · equipment financing</div><div class="tdesc"><a href="https://www.bdc.ca/en/financing/equipment-loan" target="_blank" rel="noopener">BDC Equipment Loan</a> — explore financing for eligible work vehicles, tools and machinery. Confirm current requirements and compare written terms.</div></section>';
+  }
+  return html;
+}
 function renderFundingRoute(route){
   var rev=currentRev(), selected=[];
   var title='',intro='',kicker='';
@@ -1041,13 +1065,13 @@ function renderFundingRoute(route){
       {name:'Journey Capital',url:'https://www.journeycapital.ca/',note:'Canadian small-business financing. Confirm current product types, pricing, eligibility and repayment frequency directly.'},
       {name:'Merchant Growth',url:'https://www.merchantgrowth.com/term-financing/',note:'Business term financing. Review current monthly revenue, time-in-business and other underwriting requirements.'}
     ];
-    document.getElementById('fundingDetailList').innerHTML=providers.map(function(p){return '<div class="pcard"><div class="pname">'+esc(p.name)+'</div><div class="pnote">'+esc(p.note)+'</div><a href="'+esc(p.url)+'" target="_blank" rel="noopener">Visit provider website ↗</a></div>';}).join('');
+    document.getElementById('fundingDetailList').innerHTML=providers.map(function(p){return '<div class="pcard"><div class="pname">'+esc(p.name)+'</div><div class="pnote">'+esc(p.note)+'</div><a href="'+esc(p.url)+'" target="_blank" rel="noopener">Visit provider website ↗</a></div>';}).join('')+sectorFundingRouteHtml('private');
   }
   document.getElementById('fundingDetailKicker').textContent=kicker;
   document.getElementById('fundingDetailTitle').textContent=title;
   document.getElementById('fundingDetailIntro').textContent=intro;
   if(route==='government'){
-    document.getElementById('fundingDetailList').innerHTML=selected.length?selected.map(fundingCardHtml).join(''):'<div class="pcard">No public program records currently match this business category. Check the official Innovation Canada finder and your provincial program listings.</div>';
+    document.getElementById('fundingDetailList').innerHTML=(selected.length?selected.map(fundingCardHtml).join(''):'<div class="pcard">No public program records currently match this business category. Check the official Innovation Canada finder and your provincial program listings.</div>')+sectorFundingRouteHtml('government');
   }
   showFundingScreen('fundingDetailScreen');
 }
