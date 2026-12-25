@@ -216,7 +216,7 @@
   .funding-screen-head{padding:22px 18px;margin:12px 0 16px;border-radius:18px;background:linear-gradient(135deg,rgba(42,66,111,.9),rgba(24,35,75,.94));border:1px solid #5873a6}
   .funding-screen-head p{font-size:.98rem;line-height:1.55;color:#d8e5ff;margin:0}
   .funding-kicker{font-size:.76rem;letter-spacing:2px;font-weight:900;color:#8fe6ff}
-  .stage-grid,.route-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+  .stage-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}\n  .route-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
   .stage-card,.route-card{min-width:0;min-height:235px;padding:20px 14px;border-radius:19px;text-align:center;color:#fff;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;transition:transform .18s,box-shadow .18s,border-color .18s}
   .stage-card{background:linear-gradient(155deg,#27364e,#17233b);border:2px solid #8294ad}
   .stage-card.gold-stage{background:linear-gradient(155deg,#55451e,#302447);border-color:#e4bd52}
@@ -226,6 +226,10 @@
   .stage-card strong{font-size:1.05rem;line-height:1.2}
   .stage-card small,.route-card small{font-size:.82rem;line-height:1.45;color:#d8e5ff}
   .route-card{min-height:275px;padding:22px 16px;background:linear-gradient(155deg,#173f50,#152849);border:2px solid #58c7d5}
+  .route-card.guidance-route{background:linear-gradient(155deg,#28533f,#173448);border-color:#79d6a5}
+  .funding-top-back{display:inline-flex;align-items:center;gap:8px;margin:0 0 16px;padding:10px 15px;border:1px solid #8ca6cc;border-radius:10px;background:rgba(17,34,62,.85);color:#fff;font-weight:800;cursor:pointer}
+  .funding-top-back:hover{border-color:#9fffe5;background:rgba(36,67,96,.95)}
+  .funding-library[hidden]{display:none!important}
   .route-card.private-route{background:linear-gradient(155deg,#3b315f,#1c294c);border-color:#9c8cf2}
   .route-card:hover,.stage-card:hover{transform:translateY(-3px);box-shadow:0 14px 30px #0005}
   .route-icon{font-size:clamp(5rem,15vw,7.5rem);line-height:1.05;filter:drop-shadow(0 8px 14px #0006)}
@@ -330,10 +334,12 @@
 <section class="journey-results" id="journeyResults">
   <div class="journey-summary" id="journeySummary"></div>
   <section class="funding-screen active" id="fundingRouteScreen">
-    <div class="funding-screen-head"><div class="funding-kicker">YOUR FINANCIAL MAP</div><h2>Choose where to find funding</h2><p>Explore government and public support, or compare private lenders and banks. Select a card to see the available options and requirements.</p></div>
+    <button class="funding-top-back" id="fundingPreviousStage" type="button">← Back to previous stage</button>
+    <div class="funding-screen-head"><div class="funding-kicker">YOUR FINANCIAL MAP</div><h2>Choose where to find funding</h2><p>Explore government and public support, private financing, or guidance from GrowthPath Canada. Select a card to continue.</p></div>
     <div class="route-grid">
       <button class="route-card government-route" type="button" data-route="government"><span class="route-icon">🏛️</span><strong>GOVERNMENT & PUBLIC FUNDING</strong><small>Government-backed loans, grants, tax credits and public financing programs.</small><span class="route-cta">Explore government funding →</span></button>
       <button class="route-card private-route" type="button" data-route="private"><span class="route-icon">🏦</span><strong>PRIVATE LENDERS & BANKS</strong><small>Business loans, lines of credit, equipment financing and alternative lenders.</small><span class="route-cta">Explore private financing →</span></button>
+      <button class="route-card guidance-route" type="button" data-route="guidance"><span class="route-icon">🧭</span><strong>HELP & GUIDANCE</strong><small>Get a funding match, a practical growth action plan and guidance for your business sector.</small><span class="route-cta">Explore guidance →</span></button>
     </div>
   </section>
   <section class="funding-screen" id="fundingDetailScreen">
@@ -341,13 +347,16 @@
     <div id="fundingDetailList"></div>
     <div class="journey-actions"><button class="journey-secondary" id="fundingDetailBack" type="button">← Choose another funding source</button></div>
   </section>
-  <section class="funding-more-tools" aria-labelledby="guidanceHeading">
-    <h2 id="guidanceHeading">Help and guidance from us</h2>
-    <div class="card"><h2>Funding Matchmaker</h2><p class="small">A ranked shortlist based on your business type, funding purpose, revenue and target amount. A match is not an eligibility or approval result.</p><div id="fundingMatches"></div></div>
-    <div class="card"><h2>Your Business Growth Action Plan</h2><p class="small">Practical steps to prepare before contacting a lender or program administrator.</p><div id="growthActionPlan"></div></div>
-    <div class="card"><h2>Your business-specific guide</h2><div id="sectorGuide" style="margin-top:12px"></div></div>
+  <section class="funding-screen" id="fundingGuidanceScreen">
+    <button class="funding-top-back" id="fundingGuidanceBack" type="button">← Back to funding choices</button>
+    <div class="funding-screen-head"><div class="funding-kicker">GROWTHPATH SUPPORT</div><h2 id="guidanceHeading">Help and guidance from us</h2><p>Use these tools to understand your options and prepare your next steps. A match is a research shortlist, not an eligibility decision or funding approval.</p></div>
+    <div class="funding-more-tools">
+      <div class="card"><h2>Funding Matchmaker</h2><p class="small">A ranked shortlist based on your business type, funding purpose, revenue and target amount. A match is not an eligibility or approval result.</p><div id="fundingMatches"></div></div>
+      <div class="card"><h2>Your Business Growth Action Plan</h2><p class="small">Practical steps to prepare before contacting a lender or program administrator.</p><div id="growthActionPlan"></div></div>
+      <div class="card"><h2>Your business-specific guide</h2><div id="sectorGuide" style="margin-top:12px"></div></div>
+    </div>
   </section>
-  <section class="funding-library" aria-labelledby="fundingLibraryHeading">
+  <section class="funding-library" aria-labelledby="fundingLibraryHeading" hidden>
     <h2 id="fundingLibraryHeading">Your funding opportunities</h2>
     <div class="card"><div id="chest"></div><div id="extra"></div></div>
   </section>
@@ -886,7 +895,7 @@ function render(rev,celebrate){var ts=categoryTiers(),active=tierForRevenue(rev)
 
 
 function showFundingScreen(id){
-  ['fundingRouteScreen','fundingDetailScreen'].forEach(function(x){document.getElementById(x).classList.toggle('active',x===id);});
+  ['fundingRouteScreen','fundingDetailScreen','fundingGuidanceScreen'].forEach(function(x){document.getElementById(x).classList.toggle('active',x===id);});
 }
 function fundingCardHtml(p){
   return '<div class="pcard"><div class="ptop"><span class="ptype">'+esc(typeLabel(p))+'</span><span class="pamt">'+esc(amountText(p))+'</span></div><div class="pname">'+esc(p.name)+'</div><div class="pnote">'+esc(p.note)+'</div><div class="pmax">Explore the official criteria. Revenue markers are planning references only and do not confirm eligibility.</div><a href="'+esc(p.url)+'" target="_blank" rel="noopener">Review official requirements ↗</a><div class="checked">Last checked '+esc(p.checked||'date not listed')+'. Verify current terms with the provider.</div></div>';
@@ -920,7 +929,7 @@ function renderFundingRoute(route){
 }
 document.addEventListener('click',function(e){
   var route=e.target.closest('[data-route]');
-  if(route){renderFundingRoute(route.getAttribute('data-route'));return;}
+  if(route){var destination=route.getAttribute('data-route');if(destination==='guidance'){showFundingScreen('fundingGuidanceScreen');}else{renderFundingRoute(destination);}return;}
   if(e.target.closest('#fundingDetailBack')){showFundingScreen('fundingRouteScreen');return;}
 });
 
@@ -943,6 +952,8 @@ document.getElementById('fundingTarget').addEventListener('input',function(){if(
 document.getElementById('journeyRevenueBack').addEventListener('click',function(){setJourneyStep(2);});
 document.getElementById('journeyReveal').addEventListener('click',function(){journeyPurpose=document.getElementById('journeyPurpose').value;setJourneyStep(4);burst();showPop('Your funding map is ready!');});
 document.getElementById('journeyRestart').addEventListener('click',function(){setJourneyStep(1);});
+document.getElementById('fundingPreviousStage').addEventListener('click',function(){setJourneyStep(3);});
+document.getElementById('fundingGuidanceBack').addEventListener('click',function(){showFundingScreen('fundingRouteScreen');});
 
 var bar = document.getElementById('rev_s');
 var box = document.getElementById('rev');
