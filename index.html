@@ -284,6 +284,29 @@
   .revenue-tier-card.current .revenue-tier-status{color:#ffe078}
   .revenue-tier-card.reached .revenue-tier-status{color:#91f2cf}
   @media(max-width:600px){.revenue-layout{grid-template-columns:1fr}.revenue-tier-card{grid-template-columns:38px minmax(0,1fr)}}
+
+  /* Help & Guidance workspace */
+  .guidance-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:14px}
+  .guidance-tool{background:rgba(5,17,39,.48);border:1px solid #536b91;border-radius:14px;padding:14px;min-width:0}
+  .guidance-tool h3{font-size:1.02rem;color:#fff;margin:0 0 7px}
+  .guidance-tool p{font-size:.78rem;line-height:1.45;color:#c9d8f4;margin:0 0 10px}
+  .guidance-tool label{display:block;font-size:.75rem;color:#e4edff;font-weight:750;margin:8px 0 5px}
+  .guidance-tool input,.guidance-tool select,.guidance-tool textarea{width:100%;box-sizing:border-box;padding:9px;border:1px solid #7187ad;border-radius:8px;background:#fff;color:#18233c;font:inherit;font-size:.85rem}
+  .guidance-tool input[type=checkbox]{width:auto;accent-color:#59dfc2}
+  .guidance-tool .tool-result{margin-top:10px;padding:10px;border-radius:10px;background:#102d4b;border:1px solid #52749b;color:#e8f3ff;font-size:.82rem;line-height:1.5}
+  .guidance-tool .tool-btn{border:0;border-radius:9px;padding:9px 12px;margin-top:10px;background:linear-gradient(90deg,#72f0ce,#8fe6ff);color:#10213c;font-weight:900;cursor:pointer}
+  .guidance-checklist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+  .guidance-check{display:flex!important;align-items:flex-start;gap:8px;padding:9px;border-radius:9px;background:#172a48;border:1px solid #465f86;font-size:.76rem!important;line-height:1.35}
+  .guidance-check input{margin-top:2px;flex:none}
+  .guidance-wide{grid-column:1/-1}
+  .guidance-table{width:100%;border-collapse:collapse;font-size:.74rem;margin-top:8px}
+  .guidance-table th,.guidance-table td{padding:7px;border-bottom:1px solid #ffffff25;text-align:left;vertical-align:top}
+  .guidance-muted{font-size:.7rem!important;color:#aebfdf!important}
+  .guidance-tracker-item{padding:10px;margin-top:8px;border-radius:10px;background:#142744;border:1px solid #536b91}
+  .guidance-tracker-item strong{display:block;color:#fff}
+  .guidance-tracker-item small{display:block;color:#c2d2ed;margin:4px 0}
+  @media(max-width:560px){.guidance-grid,.guidance-checklist{grid-template-columns:1fr}.guidance-wide{grid-column:auto}}
+
 </style>
 </head>
 <body>
@@ -379,6 +402,72 @@
       <div class="card"><h2>Funding Matchmaker</h2><p class="small">A ranked shortlist based on your business type, funding purpose, revenue and target amount. A match is not an eligibility or approval result.</p><div id="fundingMatches"></div></div>
       <div class="card"><h2>Your Business Growth Action Plan</h2><p class="small">Practical steps to prepare before contacting a lender or program administrator.</p><div id="growthActionPlan"></div></div>
       <div class="card"><h2>Your business-specific guide</h2><div id="sectorGuide" style="margin-top:12px"></div></div>
+    </div>
+
+    <div class="guidance-grid" aria-label="GrowthPath business guidance tools">
+      <div class="guidance-tool guidance-wide">
+        <h3>1. Your funding readiness checklist</h3>
+        <p>Tick off documents and preparation steps as you complete them. This is a preparation checklist, not a lender approval checklist.</p>
+        <div id="guidanceReadiness" class="guidance-checklist">
+          <label class="guidance-check"><input type="checkbox" data-ready="registration"> Business registration and ownership details</label>
+          <label class="guidance-check"><input type="checkbox" data-ready="bank"> Recent business bank statements</label>
+          <label class="guidance-check"><input type="checkbox" data-ready="financials"> Profit & loss and balance sheet</label>
+          <label class="guidance-check"><input type="checkbox" data-ready="tax"> Business tax returns / CRA records requested by provider</label>
+          <label class="guidance-check"><input type="checkbox" data-ready="revenue"> Revenue history and year-to-date figures</label>
+          <label class="guidance-check"><input type="checkbox" data-ready="debt"> Existing loans, leases and monthly debt payments</label>
+          <label class="guidance-check"><input type="checkbox" data-ready="cashflow"> Monthly cash-flow forecast</label>
+          <label class="guidance-check"><input type="checkbox" data-ready="quotes"> Supplier quotes or project budget</label>
+          <label class="guidance-check"><input type="checkbox" data-ready="plan"> Business plan and use-of-funds explanation</label>
+          <label class="guidance-check"><input type="checkbox" data-ready="credit"> Owner credit report reviewed for errors</label>
+        </div>
+        <div class="tool-result" id="guidanceReadinessProgress">0 of 10 preparation items completed.</div>
+      </div>
+      <div class="guidance-tool">
+        <h3>2. Funding gap calculator</h3>
+        <p>Estimate how much external funding may be needed after your own contribution. Enter the full project cost, not only the purchase price.</p>
+        <label for="guidanceProjectCost">Total project cost ($)</label><input id="guidanceProjectCost" type="number" min="0" step="500" value="50000">
+        <label for="guidanceOwnFunds">Your available contribution ($)</label><input id="guidanceOwnFunds" type="number" min="0" step="500" value="5000">
+        <div class="tool-result" id="guidanceGapResult">Estimated funding gap: $45,000</div>
+      </div>
+      <div class="guidance-tool">
+        <h3>3. Loan affordability checker</h3>
+        <p>Estimate a monthly payment and compare it with monthly cash available for debt repayment. This is a calculator, not an offer or affordability approval.</p>
+        <label for="guidanceLoanAmount">Loan amount ($)</label><input id="guidanceLoanAmount" type="number" min="0" step="500" value="50000">
+        <label for="guidanceRate">Annual interest rate (%)</label><input id="guidanceRate" type="number" min="0" max="60" step=".25" value="10">
+        <label for="guidanceTerm">Repayment term (months)</label><input id="guidanceTerm" type="number" min="1" max="360" step="1" value="60">
+        <label for="guidanceCashAvailable">Monthly cash available for loan payments ($)</label><input id="guidanceCashAvailable" type="number" min="0" step="100" value="1500">
+        <div class="tool-result" id="guidancePaymentResult">Estimated monthly payment: —</div>
+        <p class="guidance-muted">Estimate excludes lender fees, taxes, insurance, security costs and variable-rate changes. Use the actual lender quote before deciding.</p>
+      </div>
+      <div class="guidance-tool guidance-wide">
+        <h3>4. Compare funding offers side by side</h3>
+        <p>Enter details from actual written quotes. Do not compare advertised rates alone—include fees, payment frequency, total repayment, collateral and personal guarantees.</p>
+        <div style="overflow-x:auto">
+          <table class="guidance-table"><thead><tr><th>Details</th><th>Offer A</th><th>Offer B</th></tr></thead><tbody>
+            <tr><td>Provider / product</td><td><input id="compareNameA" placeholder="Provider A"></td><td><input id="compareNameB" placeholder="Provider B"></td></tr>
+            <tr><td>Annual rate (%)</td><td><input id="compareRateA" type="number" min="0" step=".1" placeholder="e.g. 11"></td><td><input id="compareRateB" type="number" min="0" step=".1" placeholder="e.g. 14"></td></tr>
+            <tr><td>Fees ($)</td><td><input id="compareFeesA" type="number" min="0" step="1" placeholder="0"></td><td><input id="compareFeesB" type="number" min="0" step="1" placeholder="0"></td></tr>
+            <tr><td>Term (months)</td><td><input id="compareTermA" type="number" min="1" placeholder="60"></td><td><input id="compareTermB" type="number" min="1" placeholder="60"></td></tr>
+            <tr><td>Payment frequency</td><td><input id="compareFrequencyA" placeholder="Monthly / weekly"></td><td><input id="compareFrequencyB" placeholder="Monthly / weekly"></td></tr>
+            <tr><td>Security / guarantee</td><td><input id="compareSecurityA" placeholder="Collateral / PG / none"></td><td><input id="compareSecurityB" placeholder="Collateral / PG / none"></td></tr>
+          </tbody></table>
+        </div>
+        <div class="tool-result" id="guidanceCompareNote">Enter both written offers. GrowthPath will help you organize the terms; confirm the total cost and legal obligations directly with each provider.</div>
+      </div>
+      <div class="guidance-tool guidance-wide">
+        <h3>5. Your 30 / 60 / 90-day business growth plan</h3>
+        <p>Use the plan below as a starting point. Adapt it to your sector, funding purpose and actual operating priorities.</p>
+        <div id="guidance90DayPlan"></div>
+      </div>
+      <div class="guidance-tool guidance-wide">
+        <h3>6. My funding application tracker</h3>
+        <p>Save opportunities and track your own progress on this device. Your entries are not sent to GrowthPath or to any lender. Avoid storing sensitive information here.</p>
+        <label for="trackerProvider">Program / lender / opportunity</label><input id="trackerProvider" maxlength="100" placeholder="e.g. Equipment financing quote">
+        <label for="trackerStatus">Current status</label><select id="trackerStatus"><option>Interested</option><option>Checking requirements</option><option>Preparing documents</option><option>Ready to apply</option><option>Submitted</option><option>Waiting for response</option><option>Approved</option><option>Declined</option><option>Not proceeding</option></select>
+        <label for="trackerNextStep">Next action (optional)</label><input id="trackerNextStep" maxlength="180" placeholder="e.g. Request updated equipment quote">
+        <button type="button" class="tool-btn" id="trackerAdd">Save to my tracker</button>
+        <div id="guidanceTrackerList"></div>
+      </div>
     </div>
   </section>
   <section class="funding-library" aria-labelledby="fundingLibraryHeading" hidden>
@@ -1107,6 +1196,83 @@ fetch('programs.json')
   .catch(function () {
     document.getElementById('chest').innerHTML = '<div class="unlock">Could not load the program list. If you opened this file straight from your computer, open it through the live website instead.</div>';
   });
+
+/* Help & Guidance tools: local-only planning utilities */
+(function(){
+  var storagePrefix='growthpath_guidance_v1_';
+  function readStore(key,fallback){try{var v=localStorage.getItem(storagePrefix+key);return v?JSON.parse(v):fallback;}catch(e){return fallback;}}
+  function writeStore(key,value){try{localStorage.setItem(storagePrefix+key,JSON.stringify(value));}catch(e){}}
+  function num(id){var el=document.getElementById(id);return el?Math.max(0,Number(el.value)||0):0;}
+  function fmt(n){return '$'+Math.round(n).toLocaleString('en-CA');}
+  function refreshReadiness(){
+    var checks=[].slice.call(document.querySelectorAll('[data-ready]'));
+    var saved=readStore('readiness',{});
+    checks.forEach(function(c){c.checked=!!saved[c.getAttribute('data-ready')];});
+    var count=checks.filter(function(c){return c.checked;}).length;
+    var host=document.getElementById('guidanceReadinessProgress');
+    if(host)host.textContent=count+' of '+checks.length+' preparation items completed.';
+  }
+  function updateGap(){
+    var cost=num('guidanceProjectCost'),own=num('guidanceOwnFunds'),gap=Math.max(0,cost-own);
+    var host=document.getElementById('guidanceGapResult');
+    if(host)host.innerHTML='<b>Estimated funding gap: '+fmt(gap)+'</b><br>'+(own>cost?'Your contribution is higher than the project cost entered. Check whether all project expenses are included.':'This is a planning estimate only. Add fees, taxes, contingency and working capital where relevant.');
+  }
+  function updatePayment(){
+    var principal=num('guidanceLoanAmount'),rate=num('guidanceRate')/1200,months=Math.max(1,Math.round(num('guidanceTerm'))),cash=num('guidanceCashAvailable');
+    var payment=rate===0?principal/months:(principal*rate)/(1-Math.pow(1+rate,-months));
+    var host=document.getElementById('guidancePaymentResult');
+    if(!host)return;
+    if(!principal){host.textContent='Enter a loan amount to estimate a payment.';return;}
+    var coverage=payment>0?cash/payment:0;
+    host.innerHTML='<b>Estimated monthly payment: '+fmt(payment)+'</b><br>Cash entered for debt payments: '+fmt(cash)+'. '+(cash>=payment?'The entered amount covers this estimated payment before other obligations and unexpected costs.':'The entered cash amount is below this estimated payment. Revisit the amount, term or project budget.')+'<br><span class="guidance-muted">Payment coverage: '+coverage.toFixed(2)+'×. This simple ratio is not a lender debt-service calculation.</span>';
+  }
+  function updateCompare(){
+    var host=document.getElementById('guidanceCompareNote');if(!host)return;
+    var a=document.getElementById('compareNameA').value||'Offer A',b=document.getElementById('compareNameB').value||'Offer B';
+    host.innerHTML='<b>Comparison worksheet:</b> '+a+' vs '+b+'. Compare the written total repayment, all fees, payment timing, prepayment rules, security, personal guarantees and default terms. GrowthPath does not rank or endorse either offer.';
+  }
+  function renderTracker(){
+    var host=document.getElementById('guidanceTrackerList');if(!host)return;
+    var items=readStore('tracker',[]);
+    if(!items.length){host.innerHTML='<p class="guidance-muted">No opportunities saved yet.</p>';return;}
+    host.innerHTML=items.map(function(item,i){return '<div class="guidance-tracker-item"><strong>'+safe(item.name)+'</strong><small>Status: '+safe(item.status)+'</small>'+(item.next?'<small>Next action: '+safe(item.next)+'</small>':'')+'<button type="button" class="tool-btn" data-tracker-delete="'+i+'">Remove</button></div>';}).join('');
+  }
+  function safe(value){return String(value||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');}
+  function init(){
+    if(!document.getElementById('fundingGuidanceScreen'))return;
+    refreshReadiness();updateGap();updatePayment();updateCompare();renderTracker();
+    var checks=[].slice.call(document.querySelectorAll('[data-ready]'));
+    checks.forEach(function(c){c.addEventListener('change',function(){var saved=readStore('readiness',{});saved[c.getAttribute('data-ready')]=c.checked;writeStore('readiness',saved);refreshReadiness();});});
+    ['guidanceProjectCost','guidanceOwnFunds'].forEach(function(id){document.getElementById(id).addEventListener('input',updateGap);});
+    ['guidanceLoanAmount','guidanceRate','guidanceTerm','guidanceCashAvailable'].forEach(function(id){document.getElementById(id).addEventListener('input',updatePayment);});
+    ['compareNameA','compareNameB','compareRateA','compareRateB','compareFeesA','compareFeesB','compareTermA','compareTermB','compareFrequencyA','compareFrequencyB','compareSecurityA','compareSecurityB'].forEach(function(id){document.getElementById(id).addEventListener('input',updateCompare);});
+    document.getElementById('trackerAdd').addEventListener('click',function(){
+      var name=document.getElementById('trackerProvider').value.trim();if(!name){document.getElementById('trackerProvider').focus();return;}
+      var items=readStore('tracker',[]);items.push({name:name,status:document.getElementById('trackerStatus').value,next:document.getElementById('trackerNextStep').value.trim(),created:new Date().toISOString()});writeStore('tracker',items);
+      document.getElementById('trackerProvider').value='';document.getElementById('trackerNextStep').value='';renderTracker();
+    });
+    document.getElementById('guidanceTrackerList').addEventListener('click',function(e){
+      var button=e.target.closest('[data-tracker-delete]');if(!button)return;
+      var items=readStore('tracker',[]);items.splice(Number(button.getAttribute('data-tracker-delete')),1);writeStore('tracker',items);renderTracker();
+    });
+    var plan=document.getElementById('guidance90DayPlan');
+    if(plan){
+      var purpose=typeof journeyPurposeLabel==='function'?journeyPurposeLabel():'your current business goal';
+      var sector=document.getElementById('biz'),sectorName=sector&&sector.options[sector.selectedIndex]?sector.options[sector.selectedIndex].text:'your business';
+      plan.innerHTML=[
+        ['Days 1–30 · Get organized','Confirm the project cost and funding gap for '+purpose.toLowerCase()+'. Gather current quotes, financial statements, bank records and existing debt details.'],
+        ['Days 31–60 · Strengthen the plan','Build a conservative cash-flow forecast, review repayment capacity and address missing documents or credit-report errors. Compare public programs and private offers in their separate sections.'],
+        ['Days 61–90 · Take informed next steps','Shortlist relevant opportunities for '+sectorName+', confirm current requirements directly, request written terms and submit only when the application is complete and affordable.']
+      ].map(function(x){return '<div class="guidance-tracker-item"><strong>'+x[0]+'</strong><small>'+safe(x[1])+'</small></div>';}).join('');
+    }
+  }
+  document.addEventListener('click',function(e){
+    var route=e.target.closest('[data-route="guidance"]');
+    if(route){setTimeout(function(){renderDecisionTools(currentRev());if(typeof renderSectorGuide==='function')renderSectorGuide(currentRev());},0);}
+  });
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
+})();
+
 </script>
 
 </body>
