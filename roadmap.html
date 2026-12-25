@@ -34,6 +34,21 @@
   .tier.gold { background: rgba(255,213,74,0.16); border-color: #ffd54a; box-shadow: 0 0 12px rgba(255,213,74,0.35); }
   .tier.diamond { background: linear-gradient(135deg, rgba(120,220,255,0.22), rgba(200,160,255,0.22)); border-color: #8fe6ff; box-shadow: 0 0 18px rgba(143,230,255,0.5); }
   .tier.lockedtier { opacity: 0.5; filter: grayscale(0.8); }
+  .construction-journey{margin:14px 0;padding:14px;border:1px solid #65d9d0;border-radius:15px;background:linear-gradient(145deg,rgba(19,65,82,.8),rgba(22,39,73,.9))}
+  .cj-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+  .cj-kicker{font-size:.68rem;letter-spacing:1px;text-transform:uppercase;color:#8fe6ff;font-weight:800}
+  .cj-title{font-size:1.12rem;font-weight:900;margin:4px 0}
+  .cj-trade{width:100%;padding:10px;border-radius:9px;border:1px solid #6c83aa;background:#101d38;color:#fff;margin-top:8px;font-size:.95rem}
+  .cj-progress{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:12px 0}
+  .cj-step{padding:8px 4px;border-radius:9px;text-align:center;background:#293a5a;color:#aebfdf;font-size:.68rem;border:1px solid #526587}
+  .cj-step.done{background:#145b50;color:#b8ffeb;border-color:#61e7c6}
+  .cj-step.active{background:#59471c;color:#fff0b4;border-color:#ffd56a;box-shadow:0 0 10px #ffd54a44}
+  .cj-mission{padding:12px;border-radius:11px;background:#0d1b34;border:1px solid #526b99;margin-top:8px}
+  .cj-mission label{display:flex;gap:9px;align-items:flex-start;line-height:1.4;font-size:.84rem;cursor:pointer}
+  .cj-mission input{margin-top:3px;accent-color:#59dfc2;flex:none}
+  .cj-locked{padding:10px;border-radius:10px;background:#172642;color:#b9cbea;font-size:.8rem;margin-top:9px}
+  .cj-done{padding:10px;border-radius:10px;background:#145b50;color:#b8ffeb;font-size:.82rem;margin-top:9px}
+  .cj-reset{border:1px solid #6c83aa;border-radius:8px;background:#26395e;color:#e7efff;padding:7px 10px;font-size:.72rem;cursor:pointer}
 
   .thead { display: flex; align-items: center; gap: 14px; width: 100%; padding: 14px; background: none; border: none; color: #fff; text-align: left; font-family: inherit; cursor: pointer; }
   .lockedtier .thead { cursor: default; }
@@ -491,6 +506,91 @@ function showPop(text) {
   setTimeout(function () { p.className = ''; }, 2600);
 }
 
+var constructionJourneyKey='growthpath-construction-journey-v1';
+var constructionTrades={
+  framing:{label:'Framing',asset:'work truck, trailer, compressor and framing tools',costs:'lumber, fasteners, labour and subcontractors'},
+  drywall:{label:'Drywall and mudding',asset:'drywall lift, panel cart, sprayer and work vehicle',costs:'board, compound, tape, delivery and finishing labour'},
+  electrical:{label:'Electrical',asset:'service vehicle, ladders, testing equipment and tools',costs:'wire, panels, devices, permits and licensed labour'},
+  plumbing:{label:'Plumbing',asset:'service vehicle, pipe tools, drain equipment and inventory',costs:'pipe, fixtures, fittings, permits and labour'},
+  flooring:{label:'Flooring and tiling',asset:'van, tile saw, floor-prep and installation equipment',costs:'flooring, tile, adhesives, underlay and installation labour'},
+  hvac:{label:'HVAC',asset:'service vehicle, diagnostic tools and installation equipment',costs:'units, ductwork, parts, permits and technician labour'},
+  general:{label:'General contracting',asset:'work trucks, trailers, site equipment and project-management systems',costs:'subtrades, materials, deposits, insurance and project overhead'},
+  renovation:{label:'Renovations and extensions',asset:'work vehicle, scaffolding, demolition and renovation equipment',costs:'materials, permits, subcontractors and progress-payment timing'},
+  other:{label:'Other construction trade',asset:'trade-specific tools, equipment and work vehicle',costs:'materials, subcontractors and job labour'}
+};
+var constructionStages=[
+  {name:'Independent Trade',threshold:5000,tag:'Build your foundation'},
+  {name:'Established Contractor',threshold:50000,tag:'Prove reliable operations'},
+  {name:'Growing Construction Firm',threshold:150000,tag:'Prepare to expand'},
+  {name:'Major Contractor',threshold:400000,tag:'Scale with control'}
+];
+function readConstructionJourney(){
+  try{return JSON.parse(localStorage.getItem(constructionJourneyKey)||'{}')||{};}catch(e){return {};}
+}
+function writeConstructionJourney(state){
+  try{localStorage.setItem(constructionJourneyKey,JSON.stringify(state));}catch(e){}
+}
+function constructionJourneyHtml(){
+  var state=readConstructionJourney();
+  var trade=state.trade||'general';
+  if(!constructionTrades[trade])trade='general';
+  var done=state.completed&&state.completed[trade]?state.completed[trade]:[];
+  var current=0;
+  while(current<constructionStages.length&&done[current])current++;
+  var tradeOptions=Object.keys(constructionTrades).map(function(k){return '<option value="'+k+'" '+(k===trade?'selected':'')+'>'+esc(constructionTrades[k].label)+'</option>';}).join('');
+  var t=constructionTrades[trade];
+  var tasks=[
+    ['Separate business and personal banking, and keep invoices and deposits traceable.','Track the true profit on each job, including '+t.costs+'.','Collect a written quote for your next '+t.asset+'.'],
+    ['Keep at least six months of business bank statements and bring tax filings up to date.','Organize signed contracts, customer deposits, receivables and any holdbacks.','Prepare a cash-flow plan that covers '+t.costs+' before customer payments arrive.'],
+    ['Collect equipment or vehicle quotes for '+t.asset+'.','Show consistent job-level profit and enough cash to support repayments.','Prepare a realistic crew or capacity plan for taking on more '+t.label.toLowerCase()+' work.'],
+    ['Prepare current financial statements and a twelve-to-twenty-four-month forecast.','Document project controls, insurance, safety practices and subcontractor management.','Build a project pipeline and budget for a larger '+t.label.toLowerCase()+' operation.']
+  ];
+  var out='<section class="construction-journey"><div class="cj-head"><div><div class="cj-kicker">Construction quest · Step-by-step progression</div><div class="cj-title">Your Construction Growth Journey</div><div class="small">Complete the current stage missions to open the next stage. Changing your trade customizes the missions and funding focus.</div></div><button type="button" class="cj-reset" id="cjReset">Reset progress</button></div>';
+  out+='<label for="constructionTrade" class="small" style="display:block;margin-top:10px">What kind of contractor are you?</label><select id="constructionTrade" class="cj-trade">'+tradeOptions+'</select>';
+  out+='<div class="cj-progress">';
+  constructionStages.forEach(function(s,i){out+='<div class="cj-step '+(done[i]?'done':(i===current?'active':''))+'">'+(done[i]?'✓':(i+1))+'<br>'+esc(s.name)+'</div>';});
+  out+='</div>';
+  if(current>=constructionStages.length){
+    out+='<div class="cj-done"><b>All four stages completed!</b><br>Your construction growth checklist is complete. Keep your records current and revisit your funding plan as the business changes.</div>';
+  }else{
+    var stage=constructionStages[current];
+    out+='<div class="cj-mission"><div class="cj-kicker">Stage '+(current+1)+' of 4 · '+esc(stage.tag)+'</div><div class="cj-title">'+esc(stage.name)+'</div><div class="small">Revenue planning milestone: '+money(stage.threshold)+' per year. This is a GrowthPath milestone, not a lender qualification rule.</div>';
+    tasks[current].forEach(function(task,i){out+='<div class="cj-mission"><label><input type="checkbox" data-cj-stage="'+current+'" data-cj-task="'+i+'" '+((done[current+'-'+i])?'checked':'')+'><span>'+esc(task)+'</span></label></div>';});
+    out+='<div class="small" style="margin-top:10px">Tick each mission as you complete it. The next stage opens automatically when all three are checked.</div></div>';
+    if(current<3)out+='<div class="cj-locked">Next stage locked: '+esc(constructionStages[current+1].name)+'. Complete all three missions above to open it.</div>';
+  }
+  out+='<div class="small" style="margin-top:9px">Your progress is saved in this browser on this device. It does not affect a lender decision.</div></section>';
+  return out;
+}
+function handleConstructionJourneyChange(target){
+  if(!target)return;
+  var state=readConstructionJourney();
+  if(target.id==='constructionTrade'){
+    state.trade=target.value;
+    writeConstructionJourney(state);
+    renderSectorGuide(currentRev());
+    return;
+  }
+  if(target.hasAttribute&&target.hasAttribute('data-cj-stage')){
+    var trade=state.trade||'general';
+    state.completed=state.completed||{};
+    state.completed[trade]=state.completed[trade]||[];
+    var stage=Number(target.getAttribute('data-cj-stage'));
+    var task=Number(target.getAttribute('data-cj-task'));
+    var tasksDone=state.completed[trade];
+    var checked=Array.prototype.slice.call(document.querySelectorAll('#sectorGuide [data-cj-stage="'+stage+'"]:checked')).length;
+    if(target.checked&&checked===3){
+      tasksDone[stage]=true;
+      burst();
+      showPop('Stage '+(stage+1)+' completed! Next stage opened.');
+    }else if(!target.checked){
+      tasksDone[stage]=false;
+    }
+    state.completed[trade]=tasksDone;
+    writeConstructionJourney(state);
+    renderSectorGuide(currentRev());
+  }
+}
 function renderSectorGuide(rev) {
   var id=document.getElementById('biz').value;
   var p=businessProfiles[id];
@@ -498,11 +598,12 @@ function renderSectorGuide(rev) {
   if(!host) return;
   if(!p){host.innerHTML='';return;}
   if(id==='franchise'){renderFranchiseGuide(p);return;}
+  var journey=id==='construction'?constructionJourneyHtml():'';
   var cards=p.opportunities.map(function(item){
     return '<div class="unlock"><b>'+esc(item[0])+'</b><br>'+esc(item[1])+'</div>';
   }).join('');
   var assetPrice=p.assetExample||25000;
-  host.innerHTML='<div class="unlock next"><b>'+esc(p.title)+'</b><br>'+esc(p.summary)+
+  host.innerHTML=journey+'<div class="unlock next"><b>'+esc(p.title)+'</b><br>'+esc(p.summary)+
     '<div style="margin-top:10px"><b>Sector-specific funding routes</b></div>'+cards+
     '<div class="unlock" style="margin-top:10px"><b>Plan a '+esc(p.assetLabel||'business asset')+' purchase</b><br><span class="small">Try different purchase prices and down payments to see an estimated monthly payment.</span>'+
     '<div class="pl-grid" style="margin-top:10px">'+
@@ -616,7 +717,11 @@ document.getElementById('sectorGuide').addEventListener('input',function(e){
   if(e.target.id && e.target.id.indexOf('franchise')===0) updateFranchiseCalc();
   updateSectorAssetCalc();
 });
-document.getElementById('sectorGuide').addEventListener('change',function(){
+document.getElementById('sectorGuide').addEventListener('change',function(e){
+  if(e.target && (e.target.id==='constructionTrade' || e.target.hasAttribute('data-cj-stage'))){handleConstructionJourneyChange(e.target);return;}
+  if(e.target && e.target.id==='cjReset'){
+    var state=readConstructionJourney();var trade=state.trade||'general';state.completed=state.completed||{};state.completed[trade]=[];writeConstructionJourney(state);renderSectorGuide(currentRev());return;
+  }
   updateSectorAssetCalc();updateFranchiseCalc();
 });
 
