@@ -882,8 +882,7 @@ function renderFundingRoute(route){
     var providers=[
       {name:'Driven',url:'https://www.driven.ca/canadian-small-business-loans',note:'Alternative business financing. Review its current revenue, time-in-business, credit and documentation requirements.'},
       {name:'Journey Capital',url:'https://www.journeycapital.ca/',note:'Canadian small-business financing. Confirm current product types, pricing, eligibility and repayment frequency directly.'},
-      {name:'Merchant Growth',url:'https://www.merchantgrowth.com/term-financing/',note:'Business term financing. Review current monthly revenue, time-in-business and other underwriting requirements.'},
-      {name:'Advance Funds Network',url:'https://advancefundsnetwork.com/',note:'Alternative business financing provider. Confirm current Canadian availability, products, fees and eligibility directly.'}
+      {name:'Merchant Growth',url:'https://www.merchantgrowth.com/term-financing/',note:'Business term financing. Review current monthly revenue, time-in-business and other underwriting requirements.'}
     ];
     document.getElementById('fundingDetailList').innerHTML=providers.map(function(p){return '<div class="pcard"><div class="pname">'+esc(p.name)+'</div><div class="pnote">'+esc(p.note)+'</div><a href="'+esc(p.url)+'" target="_blank" rel="noopener">Visit provider website ↗</a></div>';}).join('');
   }
