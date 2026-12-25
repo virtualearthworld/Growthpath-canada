@@ -445,7 +445,7 @@
         <p>Enter details from actual written quotes. Do not compare advertised rates alone—include fees, payment frequency, total repayment, collateral and personal guarantees.</p>
         <div style="overflow-x:auto">
           <table class="guidance-table"><thead><tr><th>Details</th><th>Offer A</th><th>Offer B</th></tr></thead><tbody>
-            <tr><td>Provider / product</td><td><input id="compareNameA" placeholder="Provider A"></td><td><input id="compareNameB" placeholder="Provider B"></td></tr>
+            <tr><td>Loan amount ($)</td><td><input id="comparePrincipalA" type="number" min="0" step="500" placeholder="50000"></td><td><input id="comparePrincipalB" type="number" min="0" step="500" placeholder="50000"></td></tr><tr><td>Provider / product</td><td><input id="compareNameA" placeholder="Provider A"></td><td><input id="compareNameB" placeholder="Provider B"></td></tr>
             <tr><td>Annual rate (%)</td><td><input id="compareRateA" type="number" min="0" step=".1" placeholder="e.g. 11"></td><td><input id="compareRateB" type="number" min="0" step=".1" placeholder="e.g. 14"></td></tr>
             <tr><td>Fees ($)</td><td><input id="compareFeesA" type="number" min="0" step="1" placeholder="0"></td><td><input id="compareFeesB" type="number" min="0" step="1" placeholder="0"></td></tr>
             <tr><td>Term (months)</td><td><input id="compareTermA" type="number" min="1" placeholder="60"></td><td><input id="compareTermB" type="number" min="1" placeholder="60"></td></tr>
@@ -459,6 +459,14 @@
         <h3>5. Your 30 / 60 / 90-day business growth plan</h3>
         <p>Use the plan below as a starting point. Adapt it to your sector, funding purpose and actual operating priorities.</p>
         <div id="guidance90DayPlan"></div>
+      </div>
+      <div class="guidance-tool guidance-wide">
+        <h3>7. Prepare a request for funding guidance</h3>
+        <p>Create a concise summary of your business and funding goal that you can review and share with a qualified advisor or service provider. This tool does not submit or transmit your information.</p>
+        <button type="button" class="tool-btn" id="guidanceBuildBrief">Build my guidance summary</button>
+        <label for="guidanceRequestBrief">Your draft summary</label>
+        <textarea id="guidanceRequestBrief" rows="6" placeholder="Your summary will appear here. Review it and remove anything you do not want to share."></textarea>
+        <p class="guidance-muted">Do not include SIN, account numbers, passwords or other sensitive information.</p>
       </div>
       <div class="guidance-tool guidance-wide">
         <h3>6. My funding application tracker</h3>
@@ -1231,7 +1239,11 @@ fetch('programs.json')
   function updateCompare(){
     var host=document.getElementById('guidanceCompareNote');if(!host)return;
     var a=document.getElementById('compareNameA').value||'Offer A',b=document.getElementById('compareNameB').value||'Offer B';
-    host.innerHTML='<b>Comparison worksheet:</b> '+a+' vs '+b+'. Compare the written total repayment, all fees, payment timing, prepayment rules, security, personal guarantees and default terms. GrowthPath does not rank or endorse either offer.';
+    var principalA=num('comparePrincipalA'),principalB=num('comparePrincipalB'),rateA=num('compareRateA')/1200,rateB=num('compareRateB')/1200,termA=Math.max(1,num('compareTermA')),termB=Math.max(1,num('compareTermB')),feesA=num('compareFeesA'),feesB=num('compareFeesB');
+    function payment(p,r,n){return !p?0:(r===0?p/n:(p*r)/(1-Math.pow(1+r,-n)));}
+    var payA=payment(principalA,rateA,termA),payB=payment(principalB,rateB,termB);
+    var totalA=payA*termA+feesA,totalB=payB*termB+feesB;
+    host.innerHTML='<b>Comparison worksheet:</b> '+a+' vs '+b+'.'+(principalA&&termA?'<br>Offer A estimated monthly payment: '+fmt(payA)+' · estimated total including entered fees: '+fmt(totalA):'')+(principalB&&termB?'<br>Offer B estimated monthly payment: '+fmt(payB)+' · estimated total including entered fees: '+fmt(totalB):'')+'<br>Compare written total repayment, all fees, payment timing, prepayment rules, security, personal guarantees and default terms. Estimates assume fixed-rate monthly amortization and exclude costs not entered. GrowthPath does not rank or endorse either offer.';
   }
   function renderTracker(){
     var host=document.getElementById('guidanceTrackerList');if(!host)return;
@@ -1247,7 +1259,13 @@ fetch('programs.json')
     checks.forEach(function(c){c.addEventListener('change',function(){var saved=readStore('readiness',{});saved[c.getAttribute('data-ready')]=c.checked;writeStore('readiness',saved);refreshReadiness();});});
     ['guidanceProjectCost','guidanceOwnFunds'].forEach(function(id){document.getElementById(id).addEventListener('input',updateGap);});
     ['guidanceLoanAmount','guidanceRate','guidanceTerm','guidanceCashAvailable'].forEach(function(id){document.getElementById(id).addEventListener('input',updatePayment);});
-    ['compareNameA','compareNameB','compareRateA','compareRateB','compareFeesA','compareFeesB','compareTermA','compareTermB','compareFrequencyA','compareFrequencyB','compareSecurityA','compareSecurityB'].forEach(function(id){document.getElementById(id).addEventListener('input',updateCompare);});
+    ['compareNameA','compareNameB','comparePrincipalA','comparePrincipalB','compareRateA','compareRateB','compareFeesA','compareFeesB','compareTermA','compareTermB','compareFrequencyA','compareFrequencyB','compareSecurityA','compareSecurityB'].forEach(function(id){document.getElementById(id).addEventListener('input',updateCompare);});
+    document.getElementById('guidanceBuildBrief').addEventListener('click',function(){
+      var business=document.getElementById('biz'),businessName=business&&business.options[business.selectedIndex]?business.options[business.selectedIndex].text:'Business not selected';
+      var credit=document.getElementById('businessCreditUnknown').checked?'Not provided':document.getElementById('businessCreditScore').value;
+      var brief='GrowthPath funding guidance summary\\nBusiness type: '+businessName+'\\nFunding purpose: '+journeyPurposeLabel()+'\\nFunding target: '+fmt(num('fundingTarget'))+'\\nRevenue two years ago: '+fmt(num('rev_two_years'))+'\\nRevenue last year: '+fmt(num('rev_last_year'))+'\\nRevenue year-to-date: '+fmt(num('rev_ytd'))+'\\nExpected full-year revenue: '+fmt(num('rev_projected'))+'\\nOwner personal credit score: '+credit+'\\n\\nQuestions / support needed: [Add your questions here]';
+      document.getElementById('guidanceRequestBrief').value=brief;
+    });
     document.getElementById('trackerAdd').addEventListener('click',function(){
       var name=document.getElementById('trackerProvider').value.trim();if(!name){document.getElementById('trackerProvider').focus();return;}
       var items=readStore('tracker',[]);items.push({name:name,status:document.getElementById('trackerStatus').value,next:document.getElementById('trackerNextStep').value.trim(),created:new Date().toISOString()});writeStore('tracker',items);
