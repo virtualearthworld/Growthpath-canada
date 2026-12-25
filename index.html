@@ -295,6 +295,23 @@
   @media(max-width:600px){.revenue-layout{grid-template-columns:1fr}.revenue-tier-card{grid-template-columns:38px minmax(0,1fr)}}
 
   /* Help & Guidance workspace */
+  .guidance-launch-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px;margin:18px 0 16px}
+  .guidance-launch-tile{position:relative;min-width:0;min-height:205px;padding:16px 12px 14px;border-radius:18px;border:1px solid rgba(143,211,255,.48);background:radial-gradient(circle at 50% 0%,rgba(143,230,255,.18),transparent 48%),linear-gradient(155deg,#263d62,#111d38);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:8px;text-align:center;cursor:pointer;box-shadow:0 8px 20px #0003;transition:transform .18s,border-color .18s,box-shadow .18s}
+  .guidance-launch-tile:hover,.guidance-launch-tile[aria-expanded="true"]{transform:translateY(-3px);border-color:#8fffe0;box-shadow:0 0 0 2px #8fffe033,0 13px 25px #0005}
+  .guidance-launch-number{position:absolute;top:9px;left:10px;font-size:.68rem;font-weight:900;letter-spacing:1px;color:#a9c5ed}
+  .guidance-launch-icon{width:82px;height:82px;border-radius:24px;display:grid;place-items:center;font-size:3.1rem;line-height:1;background:linear-gradient(145deg,rgba(143,230,255,.23),rgba(89,223,194,.12));border:1px solid rgba(143,230,255,.42);box-shadow:inset 0 1px 10px #ffffff12,0 7px 16px #0003;margin:8px auto 2px}
+  .guidance-launch-tile strong{font-size:.9rem;line-height:1.2;font-weight:900}
+  .guidance-launch-tile small{font-size:.7rem;line-height:1.35;color:#c5d7f2}
+  .guidance-launch-hint{margin-top:auto;font-size:.66rem;font-weight:850;letter-spacing:.5px;color:#8fffe0}
+  .guidance-launch-hint b{font-size:.9rem;margin-left:3px}
+  .guidance-panel{margin:14px 0 20px;padding:16px;border-radius:18px;border:1px solid #6b8bb7;background:linear-gradient(145deg,rgba(22,42,72,.98),rgba(12,25,49,.98));box-shadow:0 12px 28px #0004;animation:guidancePanelIn .22s ease}
+  .guidance-panel[hidden]{display:none!important}
+  @keyframes guidancePanelIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+  .guidance-panel-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:12px}
+  .guidance-panel-head h3{font-size:1.2rem;color:#fff;margin:5px 0}
+  .guidance-panel-head p{font-size:.78rem;line-height:1.4;color:#c9d8f4;margin:0}
+  .guidance-panel-close{flex:none;width:36px;height:36px;border-radius:50%;border:1px solid #8295b9;background:#293d60;color:#fff;font-size:1rem;cursor:pointer}
+  .guidance-panel .guidance-grid{margin-top:0}
   .guidance-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:14px}
   .guidance-tool{background:rgba(5,17,39,.48);border:1px solid #536b91;border-radius:14px;padding:14px;min-width:0}
   .guidance-tool h3{font-size:1.02rem;color:#fff;margin:0 0 7px}
@@ -314,7 +331,8 @@
   .guidance-tracker-item{padding:10px;margin-top:8px;border-radius:10px;background:#142744;border:1px solid #536b91}
   .guidance-tracker-item strong{display:block;color:#fff}
   .guidance-tracker-item small{display:block;color:#c2d2ed;margin:4px 0}
-  @media(max-width:560px){.guidance-grid,.guidance-checklist{grid-template-columns:1fr}.guidance-wide{grid-column:auto}}
+  @media(max-width:760px){.guidance-launch-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.guidance-launch-tile{min-height:190px}}
+  @media(max-width:560px){.guidance-grid,.guidance-checklist{grid-template-columns:1fr}.guidance-wide{grid-column:auto}.guidance-launch-icon{width:72px;height:72px;font-size:2.7rem}}
 
 </style>
 </head>
@@ -396,7 +414,7 @@
     <div class="route-grid">
       <button class="route-card government-route" type="button" data-route="government"><span class="route-icon">🏛️</span><strong>GOVERNMENT & PUBLIC FUNDING</strong><small>Government-backed loans, grants, tax credits and public financing programs.</small><span class="route-cta">Explore government funding →</span></button>
       <button class="route-card private-route" type="button" data-route="private"><span class="route-icon">🏦</span><strong>PRIVATE LENDERS & BANKS</strong><small>Business loans, lines of credit, equipment financing and alternative lenders.</small><span class="route-cta">Explore private financing →</span></button>
-      <button class="route-card guidance-route" type="button" data-route="guidance"><span class="route-icon">🧭</span><strong>HELP & GUIDANCE</strong><small>Get a funding match, a practical growth action plan and guidance for your business sector.</small><span class="route-cta">Explore guidance →</span></button>
+      <button class="route-card guidance-route" type="button" data-route="guidance"><span class="route-icon">🧭</span><strong>HELP & GUIDANCE</strong><small>Explore practical growth tools, business planning and funding preparation.</small><span class="route-cta">Explore guidance →</span></button>
     </div>
   </section>
   <section class="funding-screen" id="fundingDetailScreen">
@@ -406,14 +424,9 @@
   </section>
   <section class="funding-screen" id="fundingGuidanceScreen">
     <button class="funding-top-back" id="fundingGuidanceBack" type="button">← Back to funding choices</button>
-    <div class="funding-screen-head"><div class="funding-kicker">GROWTHPATH SUPPORT</div><h2 id="guidanceHeading">Help and guidance from us</h2><p>Practical tools to find relevant funding, prepare your business, plan growth and track your next steps. Funding matches are research shortlists—not eligibility decisions or approvals.</p></div>
-    <section class="guidance-section" aria-labelledby="guidance-match-title">
-      <div class="guidance-section-head"><span class="funding-kicker">01 · FIND FUNDING</span><h2 id="guidance-match-title">Funding Matchmaker</h2><p>Explore a ranked shortlist based on your business type, funding purpose, revenue and target amount. Review each provider's official requirements before applying.</p></div>
-      <div class="guidance-tool guidance-wide"><div id="fundingMatches"></div></div>
-    </section>
-    <section class="guidance-section" aria-labelledby="guidance-ready-title">
-      <div class="guidance-section-head"><span class="funding-kicker">02 · GET PREPARED</span><h2 id="guidance-ready-title">Funding Readiness</h2><p>Build your document and preparation checklist before contacting a lender or program administrator. This is not an approval checklist.</p></div>
-      <div class="guidance-tool guidance-wide">
+    <div class="funding-screen-head"><div class="funding-kicker">GROWTHPATH SUPPORT</div><h2 id="guidanceHeading">Help and guidance from us</h2><p>Practical tools to prepare your business, plan growth, compare financing and track your next steps.</p></div>
+    <div class="guidance-launch-grid" aria-label="Choose a GrowthPath guidance tool"><button type="button" class="guidance-launch-tile" data-guidance-open="readiness" aria-controls="guidance-panel-readiness" aria-expanded="false"><span class="guidance-launch-number">01</span><span class="guidance-launch-icon" aria-hidden="true">📋</span><strong>Funding Readiness</strong><small>Prepare your documents and application details.</small><span class="guidance-launch-hint">Open tool <b>↗</b></span></button><button type="button" class="guidance-launch-tile" data-guidance-open="gap" aria-controls="guidance-panel-gap" aria-expanded="false"><span class="guidance-launch-number">02</span><span class="guidance-launch-icon" aria-hidden="true">🧮</span><strong>Funding Gap Calculator</strong><small>Estimate how much outside funding your project needs.</small><span class="guidance-launch-hint">Open tool <b>↗</b></span></button><button type="button" class="guidance-launch-tile" data-guidance-open="affordability" aria-controls="guidance-panel-affordability" aria-expanded="false"><span class="guidance-launch-number">03</span><span class="guidance-launch-icon" aria-hidden="true">💳</span><strong>Loan Affordability Checker</strong><small>Estimate payments against available monthly cash.</small><span class="guidance-launch-hint">Open tool <b>↗</b></span></button><button type="button" class="guidance-launch-tile" data-guidance-open="compare" aria-controls="guidance-panel-compare" aria-expanded="false"><span class="guidance-launch-number">04</span><span class="guidance-launch-icon" aria-hidden="true">⚖️</span><strong>Compare Funding Offers</strong><small>Review rates, fees, repayment and guarantees.</small><span class="guidance-launch-hint">Open tool <b>↗</b></span></button><button type="button" class="guidance-launch-tile" data-guidance-open="action" aria-controls="guidance-panel-action" aria-expanded="false"><span class="guidance-launch-number">05</span><span class="guidance-launch-icon" aria-hidden="true">🚀</span><strong>Business Growth Action Plan</strong><small>Get practical steps to strengthen and grow.</small><span class="guidance-launch-hint">Open tool <b>↗</b></span></button><button type="button" class="guidance-launch-tile" data-guidance-open="sector" aria-controls="guidance-panel-sector" aria-expanded="false"><span class="guidance-launch-number">06</span><span class="guidance-launch-icon" aria-hidden="true">🏢</span><strong>Business-Specific Guide</strong><small>Explore priorities for your business sector.</small><span class="guidance-launch-hint">Open tool <b>↗</b></span></button><button type="button" class="guidance-launch-tile" data-guidance-open="plan" aria-controls="guidance-panel-plan" aria-expanded="false"><span class="guidance-launch-number">07</span><span class="guidance-launch-icon" aria-hidden="true">🗓️</span><strong>30 / 60 / 90-Day Plan</strong><small>Organize your next three months of action.</small><span class="guidance-launch-hint">Open tool <b>↗</b></span></button><button type="button" class="guidance-launch-tile" data-guidance-open="dashboard" aria-controls="guidance-panel-dashboard" aria-expanded="false"><span class="guidance-launch-number">08</span><span class="guidance-launch-icon" aria-hidden="true">📊</span><strong>My Funding & Growth Dashboard</strong><small>Track opportunities and prepare a guidance summary.</small><span class="guidance-launch-hint">Open tool <b>↗</b></span></button></div>
+    <div class="guidance-panels"><section class="guidance-panel" id="guidance-panel-readiness" hidden><div class="guidance-panel-head"><div><span class="funding-kicker">GROWTHPATH TOOL</span><h3>Funding Readiness</h3><p>Build your document and preparation checklist before contacting a lender or program administrator. This is not an approval checklist.</p></div><button type="button" class="guidance-panel-close" data-guidance-close aria-label="Close Funding Readiness">✕</button></div><div class="guidance-tool guidance-wide">
         <h3>Your funding readiness checklist</h3>
         <div id="guidanceReadiness" class="guidance-checklist">
           <label class="guidance-check"><input type="checkbox" data-ready="registration"> Business registration and ownership details</label>
@@ -428,23 +441,16 @@
           <label class="guidance-check"><input type="checkbox" data-ready="credit"> Owner credit report reviewed for errors</label>
         </div>
         <div class="tool-result" id="guidanceReadinessProgress">0 of 10 preparation items completed.</div>
-      </div>
-    </section>
-    <section class="guidance-section" aria-labelledby="guidance-finance-title">
-      <div class="guidance-section-head"><span class="funding-kicker">03 · PLAN THE NUMBERS</span><h2 id="guidance-finance-title">Financial Planning</h2><p>Estimate your funding gap, test repayment affordability and compare actual written financing offers.</p></div>
-      <div class="guidance-grid">
-        <div class="guidance-tool"><h3>Funding gap calculator</h3><p>Estimate external funding needed after your own contribution. Include the full project cost.</p>
+      </div></section><section class="guidance-panel" id="guidance-panel-gap" hidden><div class="guidance-panel-head"><div><span class="funding-kicker">GROWTHPATH TOOL</span><h3>Funding Gap Calculator</h3><p>Estimate external funding needed after your own contribution. Include the full project cost.</p></div><button type="button" class="guidance-panel-close" data-guidance-close aria-label="Close Funding Gap Calculator">✕</button></div><div class="guidance-tool"><h3>Funding gap calculator</h3><p>Estimate external funding needed after your own contribution. Include the full project cost.</p>
           <label for="guidanceProjectCost">Total project cost ($)</label><input id="guidanceProjectCost" type="number" min="0" step="500" value="50000">
           <label for="guidanceOwnFunds">Your available contribution ($)</label><input id="guidanceOwnFunds" type="number" min="0" step="500" value="5000"><div class="tool-result" id="guidanceGapResult">Estimated funding gap: $45,000</div>
-        </div>
-        <div class="guidance-tool"><h3>Loan affordability checker</h3><p>Estimate a monthly payment and compare it with monthly cash available for debt repayment. This is not an affordability approval.</p>
+        </div></section><section class="guidance-panel" id="guidance-panel-affordability" hidden><div class="guidance-panel-head"><div><span class="funding-kicker">GROWTHPATH TOOL</span><h3>Loan Affordability Checker</h3><p>Estimate a monthly payment and compare it with monthly cash available for debt repayment.</p></div><button type="button" class="guidance-panel-close" data-guidance-close aria-label="Close Loan Affordability Checker">✕</button></div><div class="guidance-tool"><h3>Loan affordability checker</h3><p>Estimate a monthly payment and compare it with monthly cash available for debt repayment. This is not an affordability approval.</p>
           <label for="guidanceLoanAmount">Loan amount ($)</label><input id="guidanceLoanAmount" type="number" min="0" step="500" value="50000">
           <label for="guidanceRate">Annual interest rate (%)</label><input id="guidanceRate" type="number" min="0" max="60" step=".25" value="10">
           <label for="guidanceTerm">Repayment term (months)</label><input id="guidanceTerm" type="number" min="1" max="360" step="1" value="60">
           <label for="guidanceCashAvailable">Monthly cash available for loan payments ($)</label><input id="guidanceCashAvailable" type="number" min="0" step="100" value="1500"><div class="tool-result" id="guidancePaymentResult">Estimated monthly payment: —</div>
           <p class="guidance-muted">Estimate excludes lender fees, taxes, insurance, security costs and variable-rate changes. Use the actual lender quote before deciding.</p>
-        </div>
-        <div class="guidance-tool guidance-wide"><h3>Compare funding offers side by side</h3><p>Enter details from actual written quotes. Compare fees, payment frequency, total repayment, collateral and personal guarantees—not advertised rates alone.</p>
+        </div></section><section class="guidance-panel" id="guidance-panel-compare" hidden><div class="guidance-panel-head"><div><span class="funding-kicker">GROWTHPATH TOOL</span><h3>Compare Funding Offers</h3><p>Compare actual written quotes, including fees, payment frequency, security and guarantees.</p></div><button type="button" class="guidance-panel-close" data-guidance-close aria-label="Close Compare Funding Offers">✕</button></div><div class="guidance-tool guidance-wide"><h3>Compare funding offers side by side</h3><p>Enter details from actual written quotes. Compare fees, payment frequency, total repayment, collateral and personal guarantees—not advertised rates alone.</p>
           <div style="overflow-x:auto"><table class="guidance-table"><thead><tr><th>Details</th><th>Offer A</th><th>Offer B</th></tr></thead><tbody>
             <tr><td>Loan amount ($)</td><td><input id="comparePrincipalA" type="number" min="0" step="500" placeholder="50000"></td><td><input id="comparePrincipalB" type="number" min="0" step="500" placeholder="50000"></td></tr><tr><td>Provider / product</td><td><input id="compareNameA" placeholder="Provider A"></td><td><input id="compareNameB" placeholder="Provider B"></td></tr>
             <tr><td>Annual rate (%)</td><td><input id="compareRateA" type="number" min="0" step=".1" placeholder="e.g. 11"></td><td><input id="compareRateB" type="number" min="0" step=".1" placeholder="e.g. 14"></td></tr>
@@ -453,30 +459,13 @@
             <tr><td>Payment frequency</td><td><input id="compareFrequencyA" placeholder="Monthly / weekly"></td><td><input id="compareFrequencyB" placeholder="Monthly / weekly"></td></tr>
             <tr><td>Security / guarantee</td><td><input id="compareSecurityA" placeholder="Collateral / PG / none"></td><td><input id="compareSecurityB" placeholder="Collateral / PG / none"></td></tr>
           </tbody></table></div><div class="tool-result" id="guidanceCompareNote">Enter both written offers. GrowthPath helps organize the terms; confirm total cost and legal obligations directly with each provider.</div>
-        </div>
-      </div>
-    </section>
-    <section class="guidance-section" aria-labelledby="guidance-growth-title">
-      <div class="guidance-section-head"><span class="funding-kicker">04 · GROW THE BUSINESS</span><h2 id="guidance-growth-title">Business Growth Advisor</h2><p>Get practical actions for your business sector, a 30 / 60 / 90-day plan and guidance for your next growth project.</p></div>
-      <div class="guidance-grid">
-        <div class="guidance-tool guidance-wide"><h3>Your Business Growth Action Plan</h3><div id="growthActionPlan"></div></div>
-        <div class="guidance-tool guidance-wide"><h3>Your business-specific guide</h3><div id="sectorGuide" style="margin-top:12px"></div></div>
-        <div class="guidance-tool guidance-wide"><h3>Your 30 / 60 / 90-day business growth plan</h3><p>Use this as a starting point and adapt it to your sector, funding purpose and actual operating priorities.</p><div id="guidance90DayPlan"></div></div>
-      </div>
-    </section>
-    <section class="guidance-section" aria-labelledby="guidance-dashboard-title">
-      <div class="guidance-section-head"><span class="funding-kicker">05 · KEEP MOVING</span><h2 id="guidance-dashboard-title">My Funding & Growth Dashboard</h2><p>Prepare a shareable summary and keep track of funding opportunities and your next actions on this device.</p></div>
-      <div class="guidance-grid">
-        <div class="guidance-tool guidance-wide"><h3>My funding application tracker</h3><p>Entries are saved only in this browser on this device. They are not sent to GrowthPath or any lender. Avoid storing sensitive information here.</p>
+        </div></section><section class="guidance-panel" id="guidance-panel-action" hidden><div class="guidance-panel-head"><div><span class="funding-kicker">GROWTHPATH TOOL</span><h3>Business Growth Action Plan</h3><p>Get practical actions for your business and its current growth priorities.</p></div><button type="button" class="guidance-panel-close" data-guidance-close aria-label="Close Business Growth Action Plan">✕</button></div><div class="guidance-tool guidance-wide"><h3>Your Business Growth Action Plan</h3><div id="growthActionPlan"></div></div></section><section class="guidance-panel" id="guidance-panel-sector" hidden><div class="guidance-panel-head"><div><span class="funding-kicker">GROWTHPATH TOOL</span><h3>Business-Specific Guide</h3><p>Review growth and operating priorities relevant to your business sector.</p></div><button type="button" class="guidance-panel-close" data-guidance-close aria-label="Close Business-Specific Guide">✕</button></div><div class="guidance-tool guidance-wide"><h3>Your business-specific guide</h3><div id="sectorGuide" style="margin-top:12px"></div></div></section><section class="guidance-panel" id="guidance-panel-plan" hidden><div class="guidance-panel-head"><div><span class="funding-kicker">GROWTHPATH TOOL</span><h3>30 / 60 / 90-Day Plan</h3><p>Turn your business goal into a practical three-month action plan.</p></div><button type="button" class="guidance-panel-close" data-guidance-close aria-label="Close 30 / 60 / 90-Day Plan">✕</button></div><div class="guidance-tool guidance-wide"><h3>Your 30 / 60 / 90-day business growth plan</h3><p>Use this as a starting point and adapt it to your sector, funding purpose and actual operating priorities.</p><div id="guidance90DayPlan"></div></div></section><section class="guidance-panel" id="guidance-panel-dashboard" hidden><div class="guidance-panel-head"><div><span class="funding-kicker">GROWTHPATH TOOL</span><h3>My Funding & Growth Dashboard</h3><p>Track opportunities on this device and prepare a summary for an advisor.</p></div><button type="button" class="guidance-panel-close" data-guidance-close aria-label="Close My Funding & Growth Dashboard">✕</button></div><div class="guidance-grid"><div class="guidance-tool guidance-wide"><h3>My funding application tracker</h3><p>Entries are saved only in this browser on this device. They are not sent to GrowthPath or any lender. Avoid storing sensitive information here.</p>
           <label for="trackerProvider">Program / lender / opportunity</label><input id="trackerProvider" maxlength="100" placeholder="e.g. Equipment financing quote">
           <label for="trackerStatus">Current status</label><select id="trackerStatus"><option>Interested</option><option>Checking requirements</option><option>Preparing documents</option><option>Ready to apply</option><option>Submitted</option><option>Waiting for response</option><option>Approved</option><option>Declined</option><option>Not proceeding</option></select>
           <label for="trackerNextStep">Next action (optional)</label><input id="trackerNextStep" maxlength="180" placeholder="e.g. Request updated equipment quote"><button type="button" class="tool-btn" id="trackerAdd">Save to my tracker</button><div id="guidanceTrackerList"></div>
-        </div>
-        <div class="guidance-tool guidance-wide"><h3>Prepare a request for funding guidance</h3><p>Create a concise summary of your business and funding goal to review and share with an advisor or service provider. This tool does not submit or transmit your information.</p>
+        </div><div class="guidance-tool guidance-wide"><h3>Prepare a request for funding guidance</h3><p>Create a concise summary of your business and funding goal to review and share with an advisor or service provider. This tool does not submit or transmit your information.</p>
           <button type="button" class="tool-btn" id="guidanceBuildBrief">Build my guidance summary</button><label for="guidanceRequestBrief">Your draft summary</label><textarea id="guidanceRequestBrief" rows="6" placeholder="Your summary will appear here. Review it and remove anything you do not want to share."></textarea><p class="guidance-muted">Do not include SIN, account numbers, passwords or other sensitive information.</p>
-        </div>
-      </div>
-    </section>
+        </div></div></section></div>
   </section>
   <section class="funding-library" aria-labelledby="fundingLibraryHeading" hidden>
     <h2 id="fundingLibraryHeading">Your funding opportunities</h2>
@@ -1002,9 +991,7 @@ function growthPlanHtml(rev){
     '<div class="small" style="margin-top:10px">Your checkmarks stay on this page only and may reset if you reload.</div>';
 }
 function renderDecisionTools(rev){
-  var matches=document.getElementById('fundingMatches');
   var plan=document.getElementById('growthActionPlan');
-  if(matches)matches.innerHTML=matchFundingPrograms(rev);
   if(plan)plan.innerHTML=growthPlanHtml(rev);
 }
 function updateJourneySummary(rev){var host=document.getElementById('journeySummary');if(!host)return;var biz=document.getElementById('biz'),label=biz.options[biz.selectedIndex]?biz.options[biz.selectedIndex].text:'your business';var active=tierForRevenue(profileTierRevenue());host.innerHTML='<div class="journey-stephead"><div class="journey-num">✓</div><div><h3>Your funding map is ready</h3><p>'+esc(label)+' · '+esc(journeyPurposeLabel())+'</p></div></div><strong>First practical move:</strong> '+esc(journeyPurposeAdvice())+'<div class="journey-nudge">Your projected full-year revenue is '+money(rev)+'. The funding map uses that projection to sort published screening markers; the profile tier also considers your two completed revenue years. Credit and year-to-date figures provide context, not an approval score.</div>';renderDecisionTools(rev);}
@@ -1227,6 +1214,7 @@ fetch('programs.json')
     document.getElementById('chest').innerHTML = '<div class="unlock">Could not load the program list. If you opened this file straight from your computer, open it through the live website instead.</div>';
   });
 
+(function(){var root=document.getElementById('fundingGuidanceScreen');if(!root)return;root.addEventListener('click',function(e){var close=e.target.closest('[data-guidance-close]');if(close){root.querySelectorAll('.guidance-panel').forEach(function(p){p.hidden=true;});root.querySelectorAll('[data-guidance-open]').forEach(function(b){b.setAttribute('aria-expanded','false');});return;}var tile=e.target.closest('[data-guidance-open]');if(!tile)return;var id=tile.getAttribute('data-guidance-open'),panel=document.getElementById('guidance-panel-'+id);if(!panel)return;var wasOpen=!panel.hidden;root.querySelectorAll('.guidance-panel').forEach(function(p){p.hidden=true;});root.querySelectorAll('[data-guidance-open]').forEach(function(b){b.setAttribute('aria-expanded','false');});if(!wasOpen){panel.hidden=false;tile.setAttribute('aria-expanded','true');}});})();
 /* Help & Guidance tools: local-only planning utilities */
 (function(){
   var storagePrefix='growthpath_guidance_v1_';
