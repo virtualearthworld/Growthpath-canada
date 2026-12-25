@@ -710,6 +710,12 @@ function updateSectorAssetCalc() {
   var exact=document.getElementById('sectorAssetPriceExact');
   if(exact && document.activeElement!==exact) exact.value=price;
 }
+document.getElementById('sectorGuide').addEventListener('click',function(e){
+  var reset=e.target && e.target.closest ? e.target.closest('#cjReset') : null;
+  if(!reset)return;
+  var state=readConstructionJourney();var trade=state.trade||'general';state.completed=state.completed||{};state.completed[trade]=[];writeConstructionJourney(state);renderSectorGuide(currentRev());
+});
+
 document.getElementById('sectorGuide').addEventListener('input',function(e){
   if(e.target.id==='sectorAssetPrice'){
     var exact=document.getElementById('sectorAssetPriceExact'); if(exact) exact.value=e.target.value;
