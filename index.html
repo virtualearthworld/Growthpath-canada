@@ -1274,6 +1274,7 @@ fetch('programs.json')
         ['Days 61–90 · Take informed next steps','Shortlist relevant opportunities for '+sectorName+', confirm current requirements directly, request written terms and submit only when the application is complete and affordable.']
       ].map(function(x){return '<div class="guidance-tracker-item"><strong>'+x[0]+'</strong><small>'+safe(x[1])+'</small></div>';}).join('');
   }
+  }
   function init(){
     if(!document.getElementById('fundingGuidanceScreen'))return;
     refreshReadiness();renderTracker();
