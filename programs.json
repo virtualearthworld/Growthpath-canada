@@ -393,31 +393,31 @@
         "tiers": [
           {
             "id": "copper",
-            "name": "Solo Operator",
-            "threshold": 5000,
-            "achieve": "Build clean records, establish customers and identify realistic first purchases.",
-            "how": "Track deposits, keep business and personal finances separate, and confirm program eligibility."
+            "name": "Explore funding without a revenue minimum",
+            "threshold": 0,
+            "achieve": "Some financing and support routes publish no minimum annual-revenue threshold. Examples include eligible CSBFP financing, equipment-financing enquiries and sector-specific supports; each has separate eligibility and eligible-use rules.",
+            "how": "Start with the purpose of the funding, obtain quotes or project budgets, and ask the lender or program administrator to confirm eligibility."
           },
           {
             "id": "silver",
-            "name": "Established Studio",
-            "threshold": 30000,
-            "achieve": "Support a stable operation with equipment, staff and working-capital planning.",
-            "how": "Prepare statements, supplier quotes, lease details and a cash-flow forecast."
+            "name": "BDC Small Business Loan — up to $100,000",
+            "threshold": 100000,
+            "achieve": "BDC publishes at least $100,000 in annual revenue as a basic screening criterion for its up-to-$100,000 Small Business Loan, alongside credit, profitability and operating-history criteria.",
+            "how": "Check the current BDC criteria: 600 or higher personal credit, current profitability, Canadian operations and generally 24 months of revenue-generating operations. BDC notes different criteria may apply to some businesses with 12 to 24 months."
           },
           {
             "id": "gold",
-            "name": "Multi-Chair Salon",
-            "threshold": 100000,
-            "achieve": "Explore growth financing for larger assets, projects or expansion.",
-            "how": "Compare published lender criteria, profitability, debt service and repayment capacity."
+            "name": "Alternative lender benchmarks — around $120,000 annualized",
+            "threshold": 120000,
+            "achieve": "Driven and Journey Capital publish $120,000 annual-revenue benchmarks. Merchant Growth publishes at least $10,000 in monthly revenue, which is not the same as a guaranteed $120,000 annual qualification.",
+            "how": "Check each provider's current operating-history, credit, incorporation, bank-account and cash-flow criteria. Compare repayment frequency, fees and total repayment—not just the advertised amount."
           },
           {
             "id": "diamond",
-            "name": "Salon Expansion",
-            "threshold": 300000,
-            "achieve": "Plan major expansion with strong financial controls and management capacity.",
-            "how": "Use detailed projections and confirm all terms directly with lenders."
+            "name": "BDC Small Business Loan — up to $350,000",
+            "threshold": 250000,
+            "achieve": "BDC publishes at least $250,000 in annual revenue as a basic screening criterion for its larger $100,000 to $350,000 loan range, with profitability, credit and financial-statement requirements.",
+            "how": "Prepare the last 24 months of financial statements and review the full BDC criteria. The approved amount depends on full underwriting and repayment capacity."
           }
         ]
       }
@@ -450,31 +450,31 @@
         "tiers": [
           {
             "id": "copper",
-            "name": "Owner-Operator",
-            "threshold": 25000,
-            "achieve": "Build clean records, establish customers and identify realistic first purchases.",
-            "how": "Track deposits, keep business and personal finances separate, and confirm program eligibility."
+            "name": "Explore funding without a revenue minimum",
+            "threshold": 0,
+            "achieve": "Some financing and support routes publish no minimum annual-revenue threshold. Examples include eligible CSBFP financing, equipment-financing enquiries and sector-specific supports; each has separate eligibility and eligible-use rules.",
+            "how": "Start with the purpose of the funding, obtain quotes or project budgets, and ask the lender or program administrator to confirm eligibility."
           },
           {
             "id": "silver",
-            "name": "Working Fleet",
+            "name": "BDC Small Business Loan — up to $100,000",
             "threshold": 100000,
-            "achieve": "Support a stable operation with equipment, staff and working-capital planning.",
-            "how": "Prepare statements, supplier quotes, lease details and a cash-flow forecast."
+            "achieve": "BDC publishes at least $100,000 in annual revenue as a basic screening criterion for its up-to-$100,000 Small Business Loan, alongside credit, profitability and operating-history criteria.",
+            "how": "Check the current BDC criteria: 600 or higher personal credit, current profitability, Canadian operations and generally 24 months of revenue-generating operations. BDC notes different criteria may apply to some businesses with 12 to 24 months."
           },
           {
             "id": "gold",
-            "name": "Fleet Builder",
-            "threshold": 300000,
-            "achieve": "Explore growth financing for larger assets, projects or expansion.",
-            "how": "Compare published lender criteria, profitability, debt service and repayment capacity."
+            "name": "Alternative lender benchmarks — around $120,000 annualized",
+            "threshold": 120000,
+            "achieve": "Driven and Journey Capital publish $120,000 annual-revenue benchmarks. Merchant Growth publishes at least $10,000 in monthly revenue, which is not the same as a guaranteed $120,000 annual qualification.",
+            "how": "Check each provider's current operating-history, credit, incorporation, bank-account and cash-flow criteria. Compare repayment frequency, fees and total repayment—not just the advertised amount."
           },
           {
             "id": "diamond",
-            "name": "Regional Carrier",
-            "threshold": 750000,
-            "achieve": "Plan major expansion with strong financial controls and management capacity.",
-            "how": "Use detailed projections and confirm all terms directly with lenders."
+            "name": "BDC Small Business Loan — up to $350,000",
+            "threshold": 250000,
+            "achieve": "BDC publishes at least $250,000 in annual revenue as a basic screening criterion for its larger $100,000 to $350,000 loan range, with profitability, credit and financial-statement requirements.",
+            "how": "Prepare the last 24 months of financial statements and review the full BDC criteria. The approved amount depends on full underwriting and repayment capacity."
           }
         ]
       }
@@ -507,31 +507,31 @@
         "tiers": [
           {
             "id": "copper",
-            "name": "Food Business Launch",
-            "threshold": 10000,
-            "achieve": "Build clean records, establish customers and identify realistic first purchases.",
-            "how": "Track deposits, keep business and personal finances separate, and confirm program eligibility."
+            "name": "Explore funding without a revenue minimum",
+            "threshold": 0,
+            "achieve": "Some financing and support routes publish no minimum annual-revenue threshold. Examples include eligible CSBFP financing, equipment-financing enquiries and sector-specific supports; each has separate eligibility and eligible-use rules.",
+            "how": "Start with the purpose of the funding, obtain quotes or project budgets, and ask the lender or program administrator to confirm eligibility."
           },
           {
             "id": "silver",
-            "name": "Established Kitchen",
-            "threshold": 75000,
-            "achieve": "Support a stable operation with equipment, staff and working-capital planning.",
-            "how": "Prepare statements, supplier quotes, lease details and a cash-flow forecast."
+            "name": "BDC Small Business Loan — up to $100,000",
+            "threshold": 100000,
+            "achieve": "BDC publishes at least $100,000 in annual revenue as a basic screening criterion for its up-to-$100,000 Small Business Loan, alongside credit, profitability and operating-history criteria.",
+            "how": "Check the current BDC criteria: 600 or higher personal credit, current profitability, Canadian operations and generally 24 months of revenue-generating operations. BDC notes different criteria may apply to some businesses with 12 to 24 months."
           },
           {
             "id": "gold",
-            "name": "Busy Restaurant",
-            "threshold": 250000,
-            "achieve": "Explore growth financing for larger assets, projects or expansion.",
-            "how": "Compare published lender criteria, profitability, debt service and repayment capacity."
+            "name": "Alternative lender benchmarks — around $120,000 annualized",
+            "threshold": 120000,
+            "achieve": "Driven and Journey Capital publish $120,000 annual-revenue benchmarks. Merchant Growth publishes at least $10,000 in monthly revenue, which is not the same as a guaranteed $120,000 annual qualification.",
+            "how": "Check each provider's current operating-history, credit, incorporation, bank-account and cash-flow criteria. Compare repayment frequency, fees and total repayment—not just the advertised amount."
           },
           {
             "id": "diamond",
-            "name": "Restaurant Expansion",
-            "threshold": 600000,
-            "achieve": "Plan major expansion with strong financial controls and management capacity.",
-            "how": "Use detailed projections and confirm all terms directly with lenders."
+            "name": "BDC Small Business Loan — up to $350,000",
+            "threshold": 250000,
+            "achieve": "BDC publishes at least $250,000 in annual revenue as a basic screening criterion for its larger $100,000 to $350,000 loan range, with profitability, credit and financial-statement requirements.",
+            "how": "Prepare the last 24 months of financial statements and review the full BDC criteria. The approved amount depends on full underwriting and repayment capacity."
           }
         ]
       }
@@ -564,31 +564,31 @@
         "tiers": [
           {
             "id": "copper",
-            "name": "Independent Trade",
-            "threshold": 5000,
-            "achieve": "Build clean records, establish customers and identify realistic first purchases.",
-            "how": "Track deposits, keep business and personal finances separate, and confirm program eligibility."
+            "name": "Explore funding without a revenue minimum",
+            "threshold": 0,
+            "achieve": "Some financing and support routes publish no minimum annual-revenue threshold. Examples include eligible CSBFP financing, equipment-financing enquiries and sector-specific supports; each has separate eligibility and eligible-use rules.",
+            "how": "Start with the purpose of the funding, obtain quotes or project budgets, and ask the lender or program administrator to confirm eligibility."
           },
           {
             "id": "silver",
-            "name": "Established Contractor",
-            "threshold": 50000,
-            "achieve": "Support a stable operation with equipment, staff and working-capital planning.",
-            "how": "Prepare statements, supplier quotes, lease details and a cash-flow forecast."
+            "name": "BDC Small Business Loan — up to $100,000",
+            "threshold": 100000,
+            "achieve": "BDC publishes at least $100,000 in annual revenue as a basic screening criterion for its up-to-$100,000 Small Business Loan, alongside credit, profitability and operating-history criteria.",
+            "how": "Check the current BDC criteria: 600 or higher personal credit, current profitability, Canadian operations and generally 24 months of revenue-generating operations. BDC notes different criteria may apply to some businesses with 12 to 24 months."
           },
           {
             "id": "gold",
-            "name": "Growing Construction Firm",
-            "threshold": 150000,
-            "achieve": "Explore growth financing for larger assets, projects or expansion.",
-            "how": "Compare published lender criteria, profitability, debt service and repayment capacity."
+            "name": "Alternative lender benchmarks — around $120,000 annualized",
+            "threshold": 120000,
+            "achieve": "Driven and Journey Capital publish $120,000 annual-revenue benchmarks. Merchant Growth publishes at least $10,000 in monthly revenue, which is not the same as a guaranteed $120,000 annual qualification.",
+            "how": "Check each provider's current operating-history, credit, incorporation, bank-account and cash-flow criteria. Compare repayment frequency, fees and total repayment—not just the advertised amount."
           },
           {
             "id": "diamond",
-            "name": "Major Contractor",
-            "threshold": 400000,
-            "achieve": "Plan major expansion with strong financial controls and management capacity.",
-            "how": "Use detailed projections and confirm all terms directly with lenders."
+            "name": "BDC Small Business Loan — up to $350,000",
+            "threshold": 250000,
+            "achieve": "BDC publishes at least $250,000 in annual revenue as a basic screening criterion for its larger $100,000 to $350,000 loan range, with profitability, credit and financial-statement requirements.",
+            "how": "Prepare the last 24 months of financial statements and review the full BDC criteria. The approved amount depends on full underwriting and repayment capacity."
           }
         ]
       }
@@ -621,31 +621,31 @@
         "tiers": [
           {
             "id": "copper",
-            "name": "Independent Retailer",
-            "threshold": 10000,
-            "achieve": "Build clean records, establish customers and identify realistic first purchases.",
-            "how": "Track deposits, keep business and personal finances separate, and confirm program eligibility."
+            "name": "Explore funding without a revenue minimum",
+            "threshold": 0,
+            "achieve": "Some financing and support routes publish no minimum annual-revenue threshold. Examples include eligible CSBFP financing, equipment-financing enquiries and sector-specific supports; each has separate eligibility and eligible-use rules.",
+            "how": "Start with the purpose of the funding, obtain quotes or project budgets, and ask the lender or program administrator to confirm eligibility."
           },
           {
             "id": "silver",
-            "name": "Established Store",
-            "threshold": 75000,
-            "achieve": "Support a stable operation with equipment, staff and working-capital planning.",
-            "how": "Prepare statements, supplier quotes, lease details and a cash-flow forecast."
+            "name": "BDC Small Business Loan — up to $100,000",
+            "threshold": 100000,
+            "achieve": "BDC publishes at least $100,000 in annual revenue as a basic screening criterion for its up-to-$100,000 Small Business Loan, alongside credit, profitability and operating-history criteria.",
+            "how": "Check the current BDC criteria: 600 or higher personal credit, current profitability, Canadian operations and generally 24 months of revenue-generating operations. BDC notes different criteria may apply to some businesses with 12 to 24 months."
           },
           {
             "id": "gold",
-            "name": "Growing Retail Business",
-            "threshold": 250000,
-            "achieve": "Explore growth financing for larger assets, projects or expansion.",
-            "how": "Compare published lender criteria, profitability, debt service and repayment capacity."
+            "name": "Alternative lender benchmarks — around $120,000 annualized",
+            "threshold": 120000,
+            "achieve": "Driven and Journey Capital publish $120,000 annual-revenue benchmarks. Merchant Growth publishes at least $10,000 in monthly revenue, which is not the same as a guaranteed $120,000 annual qualification.",
+            "how": "Check each provider's current operating-history, credit, incorporation, bank-account and cash-flow criteria. Compare repayment frequency, fees and total repayment—not just the advertised amount."
           },
           {
             "id": "diamond",
-            "name": "Multi-Location Retailer",
-            "threshold": 600000,
-            "achieve": "Plan major expansion with strong financial controls and management capacity.",
-            "how": "Use detailed projections and confirm all terms directly with lenders."
+            "name": "BDC Small Business Loan — up to $350,000",
+            "threshold": 250000,
+            "achieve": "BDC publishes at least $250,000 in annual revenue as a basic screening criterion for its larger $100,000 to $350,000 loan range, with profitability, credit and financial-statement requirements.",
+            "how": "Prepare the last 24 months of financial statements and review the full BDC criteria. The approved amount depends on full underwriting and repayment capacity."
           }
         ]
       }
@@ -678,31 +678,31 @@
         "tiers": [
           {
             "id": "copper",
-            "name": "Independent Digital Business",
-            "threshold": 5000,
-            "achieve": "Build clean records, establish customers and identify realistic first purchases.",
-            "how": "Track deposits, keep business and personal finances separate, and confirm program eligibility."
+            "name": "Explore funding without a revenue minimum",
+            "threshold": 0,
+            "achieve": "Some financing and support routes publish no minimum annual-revenue threshold. Examples include eligible CSBFP financing, equipment-financing enquiries and sector-specific supports; each has separate eligibility and eligible-use rules.",
+            "how": "Start with the purpose of the funding, obtain quotes or project budgets, and ask the lender or program administrator to confirm eligibility."
           },
           {
             "id": "silver",
-            "name": "Growing Online Brand",
-            "threshold": 50000,
-            "achieve": "Support a stable operation with equipment, staff and working-capital planning.",
-            "how": "Prepare statements, supplier quotes, lease details and a cash-flow forecast."
+            "name": "BDC Small Business Loan — up to $100,000",
+            "threshold": 100000,
+            "achieve": "BDC publishes at least $100,000 in annual revenue as a basic screening criterion for its up-to-$100,000 Small Business Loan, alongside credit, profitability and operating-history criteria.",
+            "how": "Check the current BDC criteria: 600 or higher personal credit, current profitability, Canadian operations and generally 24 months of revenue-generating operations. BDC notes different criteria may apply to some businesses with 12 to 24 months."
           },
           {
             "id": "gold",
-            "name": "Established Digital Company",
-            "threshold": 150000,
-            "achieve": "Explore growth financing for larger assets, projects or expansion.",
-            "how": "Compare published lender criteria, profitability, debt service and repayment capacity."
+            "name": "Alternative lender benchmarks — around $120,000 annualized",
+            "threshold": 120000,
+            "achieve": "Driven and Journey Capital publish $120,000 annual-revenue benchmarks. Merchant Growth publishes at least $10,000 in monthly revenue, which is not the same as a guaranteed $120,000 annual qualification.",
+            "how": "Check each provider's current operating-history, credit, incorporation, bank-account and cash-flow criteria. Compare repayment frequency, fees and total repayment—not just the advertised amount."
           },
           {
             "id": "diamond",
-            "name": "Scaled Digital Business",
-            "threshold": 500000,
-            "achieve": "Plan major expansion with strong financial controls and management capacity.",
-            "how": "Use detailed projections and confirm all terms directly with lenders."
+            "name": "BDC Small Business Loan — up to $350,000",
+            "threshold": 250000,
+            "achieve": "BDC publishes at least $250,000 in annual revenue as a basic screening criterion for its larger $100,000 to $350,000 loan range, with profitability, credit and financial-statement requirements.",
+            "how": "Prepare the last 24 months of financial statements and review the full BDC criteria. The approved amount depends on full underwriting and repayment capacity."
           }
         ]
       }
@@ -735,31 +735,31 @@
         "tiers": [
           {
             "id": "copper",
-            "name": "Independent Professional",
-            "threshold": 5000,
-            "achieve": "Build clean records, establish customers and identify realistic first purchases.",
-            "how": "Track deposits, keep business and personal finances separate, and confirm program eligibility."
+            "name": "Explore funding without a revenue minimum",
+            "threshold": 0,
+            "achieve": "Some financing and support routes publish no minimum annual-revenue threshold. Examples include eligible CSBFP financing, equipment-financing enquiries and sector-specific supports; each has separate eligibility and eligible-use rules.",
+            "how": "Start with the purpose of the funding, obtain quotes or project budgets, and ask the lender or program administrator to confirm eligibility."
           },
           {
             "id": "silver",
-            "name": "Established Practice",
-            "threshold": 50000,
-            "achieve": "Support a stable operation with equipment, staff and working-capital planning.",
-            "how": "Prepare statements, supplier quotes, lease details and a cash-flow forecast."
+            "name": "BDC Small Business Loan — up to $100,000",
+            "threshold": 100000,
+            "achieve": "BDC publishes at least $100,000 in annual revenue as a basic screening criterion for its up-to-$100,000 Small Business Loan, alongside credit, profitability and operating-history criteria.",
+            "how": "Check the current BDC criteria: 600 or higher personal credit, current profitability, Canadian operations and generally 24 months of revenue-generating operations. BDC notes different criteria may apply to some businesses with 12 to 24 months."
           },
           {
             "id": "gold",
-            "name": "Growing Practice",
-            "threshold": 150000,
-            "achieve": "Explore growth financing for larger assets, projects or expansion.",
-            "how": "Compare published lender criteria, profitability, debt service and repayment capacity."
+            "name": "Alternative lender benchmarks — around $120,000 annualized",
+            "threshold": 120000,
+            "achieve": "Driven and Journey Capital publish $120,000 annual-revenue benchmarks. Merchant Growth publishes at least $10,000 in monthly revenue, which is not the same as a guaranteed $120,000 annual qualification.",
+            "how": "Check each provider's current operating-history, credit, incorporation, bank-account and cash-flow criteria. Compare repayment frequency, fees and total repayment—not just the advertised amount."
           },
           {
             "id": "diamond",
-            "name": "Multi-Team Practice",
-            "threshold": 400000,
-            "achieve": "Plan major expansion with strong financial controls and management capacity.",
-            "how": "Use detailed projections and confirm all terms directly with lenders."
+            "name": "BDC Small Business Loan — up to $350,000",
+            "threshold": 250000,
+            "achieve": "BDC publishes at least $250,000 in annual revenue as a basic screening criterion for its larger $100,000 to $350,000 loan range, with profitability, credit and financial-statement requirements.",
+            "how": "Prepare the last 24 months of financial statements and review the full BDC criteria. The approved amount depends on full underwriting and repayment capacity."
           }
         ]
       }
@@ -792,31 +792,31 @@
         "tiers": [
           {
             "id": "copper",
-            "name": "Franchise Explorer",
-            "threshold": 10000,
-            "achieve": "Build clean records, establish customers and identify realistic first purchases.",
-            "how": "Track deposits, keep business and personal finances separate, and confirm program eligibility."
+            "name": "Explore funding without a revenue minimum",
+            "threshold": 0,
+            "achieve": "Some financing and support routes publish no minimum annual-revenue threshold. Examples include eligible CSBFP financing, equipment-financing enquiries and sector-specific supports; each has separate eligibility and eligible-use rules.",
+            "how": "Start with the purpose of the funding, obtain quotes or project budgets, and ask the lender or program administrator to confirm eligibility."
           },
           {
             "id": "silver",
-            "name": "First-Location Plan",
+            "name": "BDC Small Business Loan — up to $100,000",
             "threshold": 100000,
-            "achieve": "Support a stable operation with equipment, staff and working-capital planning.",
-            "how": "Prepare statements, supplier quotes, lease details and a cash-flow forecast."
+            "achieve": "BDC publishes at least $100,000 in annual revenue as a basic screening criterion for its up-to-$100,000 Small Business Loan, alongside credit, profitability and operating-history criteria.",
+            "how": "Check the current BDC criteria: 600 or higher personal credit, current profitability, Canadian operations and generally 24 months of revenue-generating operations. BDC notes different criteria may apply to some businesses with 12 to 24 months."
           },
           {
             "id": "gold",
-            "name": "Franchise Operator",
-            "threshold": 300000,
-            "achieve": "Explore growth financing for larger assets, projects or expansion.",
-            "how": "Compare published lender criteria, profitability, debt service and repayment capacity."
+            "name": "Alternative lender benchmarks — around $120,000 annualized",
+            "threshold": 120000,
+            "achieve": "Driven and Journey Capital publish $120,000 annual-revenue benchmarks. Merchant Growth publishes at least $10,000 in monthly revenue, which is not the same as a guaranteed $120,000 annual qualification.",
+            "how": "Check each provider's current operating-history, credit, incorporation, bank-account and cash-flow criteria. Compare repayment frequency, fees and total repayment—not just the advertised amount."
           },
           {
             "id": "diamond",
-            "name": "Multi-Unit Franchise Group",
-            "threshold": 750000,
-            "achieve": "Plan major expansion with strong financial controls and management capacity.",
-            "how": "Use detailed projections and confirm all terms directly with lenders."
+            "name": "BDC Small Business Loan — up to $350,000",
+            "threshold": 250000,
+            "achieve": "BDC publishes at least $250,000 in annual revenue as a basic screening criterion for its larger $100,000 to $350,000 loan range, with profitability, credit and financial-statement requirements.",
+            "how": "Prepare the last 24 months of financial statements and review the full BDC criteria. The approved amount depends on full underwriting and repayment capacity."
           }
         ]
       }
