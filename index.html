@@ -237,6 +237,33 @@
   #fundingDetailList .pname{font-size:1.18rem}
   @media(max-width:520px){.stage-grid,.route-grid{grid-template-columns:1fr}.stage-card{min-height:205px}.route-card{min-height:240px}.funding-screen-head{padding:18px 15px}}
 
+
+  /* Revenue slider beside a clear four-tier progression */
+  .revenue-layout{display:grid;grid-template-columns:minmax(0,.88fr) minmax(0,1.12fr);gap:16px;align-items:stretch;margin-top:10px}
+  .revenue-control,.revenue-tiers{min-width:0;padding:16px;border-radius:16px;background:linear-gradient(155deg,rgba(26,45,78,.96),rgba(15,29,55,.96));border:1px solid #526b99}
+  .revenue-label,.revenue-tier-heading>span{font-size:.7rem;letter-spacing:1.3px;font-weight:900;color:#9fe8df}
+  .revenue-control .big{font-size:clamp(1.8rem,5vw,2.45rem);margin:9px 0 15px;white-space:nowrap}
+  .revenue-slider-label,.revenue-number-wrap label{display:block;font-size:.78rem;color:#dce8ff;font-weight:700;margin:10px 0 7px}
+  #rev_s{width:100%;accent-color:#59dfc2;cursor:pointer;min-height:28px}
+  .revenue-number-wrap{margin-top:8px}
+  .revenue-number-wrap input{width:100%;box-sizing:border-box;padding:10px;border:1px solid #7187ad;border-radius:9px;background:#fff;color:#18233c;font-size:1rem;font-weight:800}
+  .revenue-control .small{line-height:1.45;margin-top:12px}
+  .revenue-tier-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;margin-bottom:10px}
+  .revenue-current{text-align:right;font-size:.82rem;color:#fff}
+  .revenue-current-label{display:block;font-size:.58rem;letter-spacing:1px;color:#a9bedf;font-weight:900}
+  .revenue-current strong{font-size:.95rem;color:#ffe28a}
+  .milestone-path{display:flex;flex-direction:column;gap:8px;margin:0}
+  .revenue-tier-card{display:grid;grid-template-columns:34px minmax(0,1fr);gap:3px 9px;align-items:center;padding:10px;border:1px solid #4b6086;border-radius:11px;background:#1c2e4c;opacity:.72}
+  .revenue-tier-card.reached{opacity:.9;border-color:#58b99d;background:rgba(28,91,79,.42)}
+  .revenue-tier-card.current{opacity:1;border:2px solid #ffe078;background:linear-gradient(110deg,rgba(111,83,27,.6),rgba(35,53,83,.95));box-shadow:0 0 14px #ffd54a30}
+  .revenue-tier-icon{grid-row:1/3;font-size:1.55rem;text-align:center}
+  .revenue-tier-copy b{display:block;font-size:.88rem;color:#fff}
+  .revenue-tier-copy span{display:block;font-size:.68rem;color:#9fe8df;margin-top:2px}
+  .revenue-tier-copy small{display:block;font-size:.64rem;line-height:1.35;color:#c5d4ed;margin-top:3px}
+  .revenue-tier-status{grid-column:2;font-size:.56rem;letter-spacing:1px;font-weight:900;color:#a9bedf;margin-top:2px}
+  .revenue-tier-card.current .revenue-tier-status{color:#ffe078}
+  .revenue-tier-card.reached .revenue-tier-status{color:#91f2cf}
+  @media(max-width:600px){.revenue-layout{grid-template-columns:1fr}.revenue-tier-card{grid-template-columns:38px minmax(0,1fr)}}
 </style>
 </head>
 <body>
@@ -283,34 +310,31 @@
 
 <section class="card journey-panel" id="journeyRevenue">
   <div class="journey-stephead"><div class="journey-num">3</div><div><h3>How much revenue does your business make in a year?</h3><p>Move the slider to see which published screening markers you have reached.</p></div></div>
-  <div class="big" id="revText">$5,000</div>
-  <div class="row">
-    <input type="range" id="rev_s" min="0" max="1000000" step="1000" value="5000" aria-label="Annual business revenue slider">
-    <input type="number" id="rev" min="0" max="1000000" step="1000" value="5000" aria-label="Annual business revenue">
+  <div class="revenue-layout">
+    <div class="revenue-control">
+      <div class="revenue-label">YOUR ANNUAL REVENUE</div>
+      <div class="big" id="revText">$5,000</div>
+      <label class="revenue-slider-label" for="rev_s">Slide to set your yearly business revenue</label>
+      <input type="range" id="rev_s" min="0" max="1000000" step="1000" value="5000" aria-label="Annual business revenue slider">
+      <div class="revenue-number-wrap"><label for="rev">Or enter an exact amount</label><input type="number" id="rev" min="0" max="1000000" step="1000" value="5000" aria-label="Annual business revenue"></div>
+      <p class="small">Enter revenue before expenses. These stages are planning guides—not loan approval or eligibility decisions.</p>
+    </div>
+    <div class="revenue-tiers">
+      <div class="revenue-tier-heading"><span>YOUR BUSINESS TIERS</span><div id="level" class="revenue-current"></div></div>
+      <div class="path milestone-path" id="path" aria-label="Copper, Silver, Gold and Diamond revenue stages"></div>
+    </div>
   </div>
-  <div class="small">Enter annual business revenue before expenses. The slider is a guide—not a loan approval calculator. Some routes have no published minimum revenue; others use specific revenue, time-in-business, credit and profitability criteria.</div>
-  <div class="path milestone-path" id="path" aria-label="Published revenue screening markers"></div>
-  <div id="level" style="margin-top:8px"></div>
   <div class="journey-actions"><button class="journey-secondary" id="journeyRevenueBack" type="button">← Back</button><button class="journey-btn" id="journeyReveal" type="button">Show my funding map ✨</button></div>
 </section>
 
 <section class="journey-results" id="journeyResults">
   <div class="journey-summary" id="journeySummary"></div>
-  <section class="funding-screen active" id="fundingStageScreen">
-    <div class="funding-screen-head"><div class="funding-kicker">YOUR NEXT STEP</div><h2>Choose your funding journey</h2><p>Pick the stage that best describes what you want to do next. These are navigation paths—not lender approval levels.</p></div>
-    <div class="stage-grid">
-      <button class="stage-card silver-stage" type="button" data-stage="silver" aria-pressed="false"><span class="stage-icon">🥈</span><span class="stage-name">SILVER</span><strong>Build your funding foundation</strong><small>Get organized, understand public programs and prepare for your first financing conversation.</small></button>
-      <button class="stage-card gold-stage" type="button" data-stage="gold" aria-pressed="false"><span class="stage-icon">🥇</span><span class="stage-name">GOLD</span><strong>Explore growth funding</strong><small>Compare larger financing routes for equipment, hiring, expansion and working capital.</small></button>
-    </div>
-    <div class="journey-actions"><button class="journey-btn" id="fundingStageNext" type="button" disabled>Continue →</button></div>
-  </section>
-  <section class="funding-screen" id="fundingRouteScreen">
-    <div class="funding-screen-head"><div class="funding-kicker">CHOOSE A FUNDING SOURCE</div><h2>Where would you like to look?</h2><p id="selectedStageIntro">Choose a route to explore real funding sources and their requirements.</p></div>
+  <section class="funding-screen active" id="fundingRouteScreen">
+    <div class="funding-screen-head"><div class="funding-kicker">YOUR FINANCIAL MAP</div><h2>Choose where to find funding</h2><p>Explore government and public support, or compare private lenders and banks. Select a card to see the available options and requirements.</p></div>
     <div class="route-grid">
       <button class="route-card government-route" type="button" data-route="government"><span class="route-icon">🏛️</span><strong>GOVERNMENT & PUBLIC FUNDING</strong><small>Government-backed loans, grants, tax credits and public financing programs.</small><span class="route-cta">Explore government funding →</span></button>
       <button class="route-card private-route" type="button" data-route="private"><span class="route-icon">🏦</span><strong>PRIVATE LENDERS & BANKS</strong><small>Business loans, lines of credit, equipment financing and alternative lenders.</small><span class="route-cta">Explore private financing →</span></button>
     </div>
-    <div class="journey-actions"><button class="journey-secondary" id="fundingRouteBack" type="button">← Back to stages</button></div>
   </section>
   <section class="funding-screen" id="fundingDetailScreen">
     <div class="funding-screen-head"><div class="funding-kicker" id="fundingDetailKicker">FUNDING OPTIONS</div><h2 id="fundingDetailTitle">Explore funding options</h2><p id="fundingDetailIntro"></p></div>
@@ -862,9 +886,8 @@ function render(rev,celebrate){var ts=categoryTiers(),active=tierForRevenue(rev)
 
 
 function showFundingScreen(id){
-  ['fundingStageScreen','fundingRouteScreen','fundingDetailScreen'].forEach(function(x){document.getElementById(x).classList.toggle('active',x===id);});
+  ['fundingRouteScreen','fundingDetailScreen'].forEach(function(x){document.getElementById(x).classList.toggle('active',x===id);});
 }
-var chosenFundingStage='';
 function fundingCardHtml(p){
   return '<div class="pcard"><div class="ptop"><span class="ptype">'+esc(typeLabel(p))+'</span><span class="pamt">'+esc(amountText(p))+'</span></div><div class="pname">'+esc(p.name)+'</div><div class="pnote">'+esc(p.note)+'</div><div class="pmax">Explore the official criteria. Revenue markers are planning references only and do not confirm eligibility.</div><a href="'+esc(p.url)+'" target="_blank" rel="noopener">Review official requirements ↗</a><div class="checked">Last checked '+esc(p.checked||'date not listed')+'. Verify current terms with the provider.</div></div>';
 }
@@ -896,21 +919,8 @@ function renderFundingRoute(route){
   showFundingScreen('fundingDetailScreen');
 }
 document.addEventListener('click',function(e){
-  var stage=e.target.closest('[data-stage]');
-  if(stage){
-    chosenFundingStage=stage.getAttribute('data-stage');
-    document.querySelectorAll('[data-stage]').forEach(function(x){x.classList.toggle('selected',x===stage);x.setAttribute('aria-pressed',x===stage?'true':'false');});
-    document.getElementById('fundingStageNext').disabled=false;
-    return;
-  }
   var route=e.target.closest('[data-route]');
   if(route){renderFundingRoute(route.getAttribute('data-route'));return;}
-  if(e.target.closest('#fundingStageNext')){
-    if(!chosenFundingStage)return;
-    document.getElementById('selectedStageIntro').textContent=chosenFundingStage==='silver'?'Silver path: focus on funding readiness, accessible public programs and the documents lenders commonly request.':'Gold path: focus on growth capital, equipment or expansion financing, and comparing the full cost of borrowing.';
-    showFundingScreen('fundingRouteScreen');return;
-  }
-  if(e.target.closest('#fundingRouteBack')){showFundingScreen('fundingStageScreen');return;}
   if(e.target.closest('#fundingDetailBack')){showFundingScreen('fundingRouteScreen');return;}
 });
 
@@ -922,7 +932,7 @@ function setJourneyStep(step){
   bars.forEach(function(el,i){el.className=i<step?'done':(i===step-1?'active':'');});
   document.getElementById('journeyProgress').style.display=step===0?'none':'flex';
   document.getElementById('journeyResults').classList.toggle('show',step===4);
-  if(step===4){journeyRevealed=true;render(currentRev(),false);updateJourneySummary(currentRev());chosenFundingStage='';document.querySelectorAll('[data-stage]').forEach(function(x){x.classList.remove('selected');x.setAttribute('aria-pressed','false');});document.getElementById('fundingStageNext').disabled=true;showFundingScreen('fundingStageScreen');}
+  if(step===4){journeyRevealed=true;render(currentRev(),false);updateJourneySummary(currentRev());showFundingScreen('fundingRouteScreen');}
   if(step>0&&step<4){journeyRevealed=false;document.getElementById('journeyResults').classList.remove('show');}
 }
 document.getElementById('journeyStart').addEventListener('click',function(){setJourneyStep(1);});
