@@ -3,142 +3,926 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>GrowthPath Canada: Loan Calculator</title>
+<title>GrowthPath Canada: Business Funding Guide</title>
 <style>
-  body { font-family: Arial, sans-serif; max-width: 640px; margin: 0 auto; padding: 16px; color: #222; background: #f7f8fa; }
-  h1 { font-size: 1.5rem; }
-  .card { background: #fff; border-radius: 10px; padding: 16px; margin-bottom: 16px; box-shadow: 0 1px 4px rgba(0,0,0,0.1); }
-  label { display: block; margin-top: 16px; font-weight: bold; font-size: 0.9rem; }
-  select { width: 100%; padding: 10px; margin-top: 4px; font-size: 1rem; box-sizing: border-box; }
-  .row { display: flex; align-items: center; gap: 12px; margin-top: 6px; }
-  .row input[type=range] { flex: 1; }
-  .row input[type=number] { width: 120px; padding: 8px; font-size: 1rem; box-sizing: border-box; }
-  .result { font-size: 1.05rem; margin: 6px 0; }
-  .good { color: #0b6b3a; font-weight: bold; }
-  .bad { color: #b00020; font-weight: bold; }
-  .small { font-size: 0.8rem; color: #555; }
+  body { font-family: Arial, sans-serif; max-width: 720px; margin: 0 auto; padding: 16px; color: #fff; background: linear-gradient(180deg, #14123a, #1f3a5f); min-height: 100vh; }
+  h1 { font-size: 1.6rem; margin-bottom: 4px; }
+  .sub { color: #c9d4ff; margin-top: 0; }
+  .card { background: rgba(255,255,255,0.08); border-radius: 14px; padding: 16px; margin-bottom: 16px; }
+  .big { font-size: 2.2rem; font-weight: bold; color: #ffd54a; }
+  .row { display: flex; align-items: center; gap: 12px; }
+  .row input[type=range] { flex: 1; height: 28px; }
+  .row input[type=number] { width: 130px; padding: 8px; font-size: 1rem; border-radius: 8px; border: none; }
+  .path { display:flex; flex-wrap:wrap; gap:6px; margin-top:10px; }
+  .milestone-path { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:8px; margin-top:12px; }
+  .milestone { min-width:0; text-align:center; color:#9fb0d5; font-size:.7rem; }
+  .milestone .dot { width:30px; height:30px; margin:0 auto 5px; border-radius:50%; background:#3a4a70; font-size:.8rem; display:flex; align-items:center; justify-content:center; color:#b8c7e8; }
+  .milestone.done .dot { background:#2ecc71; color:#fff; }
+  .milestone.now .dot { background:#ffd54a; color:#222; box-shadow:0 0 10px #ffd54a; font-weight:bold; }
+  .milestone b { display:block; color:#fff; font-size:.72rem; }
+  .milestone span { display:block; margin-top:2px; font-size:.65rem; overflow-wrap:anywhere; }
+  a { color: #8fd3ff; }
+  .small { font-size: 0.78rem; color: #c9d4ff; }
+  .unlock { margin: 10px 0; }
+  .next { color: #7dffb0; }
+  select#biz { width: 100%; padding: 12px; font-size: 1rem; border-radius: 8px; border: none; margin-top: 6px; }
+  h2 { font-size: 1.15rem; color: #ffd54a; margin: 0 0 10px 0; }
+
+  .tier { border-radius: 16px; border: 2px solid; margin-bottom: 14px; overflow: hidden; }
+  .tier.copper { background: rgba(184,105,58,0.18); border-color: #b8693a; }
+  .tier.silver { background: rgba(200,210,225,0.16); border-color: #c8cdd7; }
+  .tier.gold { background: rgba(255,213,74,0.16); border-color: #ffd54a; box-shadow: 0 0 12px rgba(255,213,74,0.35); }
+  .tier.diamond { background: linear-gradient(135deg, rgba(120,220,255,0.22), rgba(200,160,255,0.22)); border-color: #8fe6ff; box-shadow: 0 0 18px rgba(143,230,255,0.5); }
+  .tier.lockedtier { opacity: 0.5; filter: grayscale(0.8); }
+  .construction-journey{margin:14px 0;padding:14px;border:1px solid #65d9d0;border-radius:15px;background:linear-gradient(145deg,rgba(19,65,82,.8),rgba(22,39,73,.9))}
+  .cj-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+  .cj-kicker{font-size:.68rem;letter-spacing:1px;text-transform:uppercase;color:#8fe6ff;font-weight:800}
+  .cj-title{font-size:1.12rem;font-weight:900;margin:4px 0}
+  .cj-trade{width:100%;padding:10px;border-radius:9px;border:1px solid #6c83aa;background:#101d38;color:#fff;margin-top:8px;font-size:.95rem}
+  .cj-progress{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:12px 0}
+  .cj-step{padding:8px 4px;border-radius:9px;text-align:center;background:#293a5a;color:#aebfdf;font-size:.68rem;border:1px solid #526587}
+  .cj-step.done{background:#145b50;color:#b8ffeb;border-color:#61e7c6}
+  .cj-step.active{background:#59471c;color:#fff0b4;border-color:#ffd56a;box-shadow:0 0 10px #ffd54a44}
+  .cj-mission{padding:12px;border-radius:11px;background:#0d1b34;border:1px solid #526b99;margin-top:8px}
+  .cj-mission label{display:flex;gap:9px;align-items:flex-start;line-height:1.4;font-size:.84rem;cursor:pointer}
+  .cj-mission input{margin-top:3px;accent-color:#59dfc2;flex:none}
+  .cj-locked{padding:10px;border-radius:10px;background:#172642;color:#b9cbea;font-size:.8rem;margin-top:9px}
+  .cj-done{padding:10px;border-radius:10px;background:#145b50;color:#b8ffeb;font-size:.82rem;margin-top:9px}
+  .cj-reset{border:1px solid #6c83aa;border-radius:8px;background:#26395e;color:#e7efff;padding:7px 10px;font-size:.72rem;cursor:pointer}
+
+  .thead { display: flex; align-items: center; gap: 14px; width: 100%; padding: 14px; background: none; border: none; color: #fff; text-align: left; font-family: inherit; cursor: pointer; }
+  .lockedtier .thead { cursor: default; }
+  .ttext { flex: 1; }
+  .tname { font-size: 1.15rem; font-weight: bold; }
+  .tsub { font-size: 0.85rem; color: #dfe6ff; margin-top: 2px; }
+  .chev { font-size: 1.3rem; }
+
+  .medal { width: 56px; height: 56px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.7rem; flex: none; color: #1b1b1b; }
+  .copper .medal, .copper .bigmedal { background: linear-gradient(135deg, #f0b07a, #b8693a); }
+  .silver .medal, .silver .bigmedal { background: linear-gradient(135deg, #ffffff, #a9b4c4); }
+  .gold .medal, .gold .bigmedal { background: linear-gradient(135deg, #fff0a0, #e0a800); }
+  .diamond .medal, .diamond .bigmedal { background: linear-gradient(135deg, #e6fbff, #7fd6ff, #c9b8ff); }
+
+  .tbody { padding: 4px 14px 16px 14px; }
+  .bigmedal { width: 110px; height: 110px; border-radius: 50%; margin: 6px auto 8px auto; display: flex; align-items: center; justify-content: center; font-size: 3.4rem; color: #1b1b1b; box-shadow: 0 0 22px rgba(255,255,255,0.35); }
+  .bigname { text-align: center; font-size: 1.4rem; font-weight: bold; margin-bottom: 10px; }
+  .tlabel { font-size: 0.8rem; font-weight: bold; letter-spacing: 1px; text-transform: uppercase; color: #ffd54a; margin: 14px 0 4px 0; }
+  .tdesc { font-size: 0.95rem; line-height: 1.4; }
+
+  .pcard { background: rgba(0,0,0,0.28); border-radius: 12px; padding: 12px; margin-top: 10px; }
+  .ptop { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+  .ptype { font-size: 0.7rem; font-weight: bold; letter-spacing: 1px; background: rgba(255,255,255,0.18); padding: 3px 9px; border-radius: 999px; }
+  .pamt { font-weight: bold; }
+  .pname { font-size: 1.05rem; font-weight: bold; margin: 8px 0 4px 0; }
+  .pnote { font-size: 0.92rem; line-height: 1.35; }
+  .pmax { font-size: 0.75rem; color: #c9d4ff; margin-top: 4px; font-style: italic; }
+  .checked { font-size: 0.72rem; color: #c9d4ff; margin-top: 6px; }
+  .more { font-size: 0.85rem; color: #7dffb0; margin-top: 12px; }
+
+  #pop { position: fixed; left: 50%; top: 16%; transform: translateX(-50%) scale(0); background: #ffd54a; color: #222; padding: 14px 22px; border-radius: 14px; font-weight: bold; font-size: 1.05rem; z-index: 20; transition: transform 0.25s; text-align: center; max-width: 85%; }
+  #pop.show { transform: translateX(-50%) scale(1); }
+  canvas { position: fixed; left: 0; top: 0; width: 100%; height: 100%; pointer-events: none; z-index: 10; }
+  /* Private lender quest dashboard */
+  .pl-game { margin-top:14px; padding:16px; border-radius:18px; color:#f4f7ff; background:radial-gradient(circle at 85% 0%,rgba(91,103,255,.38),transparent 34%),linear-gradient(145deg,#10152f,#172b50 65%,#18213d); border:1px solid rgba(143,211,255,.55); box-shadow:0 12px 32px rgba(0,0,0,.28); }
+  .pl-game * { box-sizing:border-box; }
+  .pl-hero { display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap; }
+  .pl-kicker { color:#8fe6ff;font-size:.7rem;font-weight:800;letter-spacing:1.6px;text-transform:uppercase; }
+  .pl-title { font-size:1.35rem;font-weight:900;margin:4px 0; }
+  .pl-sub { color:#c7d7f7;font-size:.86rem;line-height:1.4; }
+  .pl-rank { padding:8px 12px;border-radius:999px;background:linear-gradient(90deg,#7757e8,#348bc4);font-size:.75rem;font-weight:800;white-space:nowrap; }
+  .pl-track { display:flex;gap:5px;margin:16px 0 13px; }
+  .pl-track span { height:6px;flex:1;border-radius:9px;background:#394766; }
+  .pl-track span.on { background:linear-gradient(90deg,#47e1c1,#8fe6ff);box-shadow:0 0 10px #47e1c188; }
+  .pl-step { display:none;animation:plIn .25s ease; }
+  .pl-step.active { display:block; }
+  @keyframes plIn { from{opacity:.25;transform:translateY(5px)}to{opacity:1;transform:translateY(0)} }
+  .pl-stephead { display:flex;align-items:center;gap:10px;margin:8px 0 12px; }
+  .pl-stepnum { width:34px;height:34px;border-radius:11px;background:#293e68;display:grid;place-items:center;font-weight:900;color:#8fe6ff; }
+  .pl-stepname { font-weight:850;font-size:1rem; }
+  .pl-grid { display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px; }
+  .pl-field { min-width:0;padding:11px;border-radius:13px;background:rgba(255,255,255,.07);border:1px solid rgba(190,210,255,.12); }
+  .pl-field.wide { grid-column:1/-1; }
+  .pl-field label { display:block;margin:0 0 7px;font-size:.78rem;font-weight:750;color:#dce8ff; }
+  .pl-field input[type=number],.pl-field select { width:100%;padding:10px;border:1px solid #50658b;border-radius:9px;background:#111d38;color:white;font-size:1rem; }
+  .pl-field input[type=range] { width:100%;accent-color:#65e5cf; }
+  .pl-range-input{width:100%;height:25px;accent-color:#65e5cf;cursor:pointer;touch-action:pan-y}
+  .pl-range-labels{display:flex;justify-content:space-between;gap:8px;color:#9fb4d7;font-size:.68rem;margin-top:-2px}
+  .pl-number-row{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:7px}
+  .pl-number-row input{max-width:125px!important;padding:7px!important;font-size:.88rem!important}
+  .pl-number-row .pl-hint{margin:0}
+  .pl-field>.pl-value{margin:0 0 3px}
+
+  .pl-value { color:#8fe6ff;font-weight:900;font-size:1.05rem; }
+  .pl-hint { font-size:.7rem;color:#9fb4d7;margin-top:5px;line-height:1.35; }
+  .pl-chips { display:flex;flex-wrap:wrap;gap:7px; }
+  .pl-chip { display:inline-flex;align-items:center;gap:6px;padding:8px 10px;border-radius:999px;background:#26395e;color:#e7efff;font-size:.75rem;border:1px solid #526b99; }
+  .pl-chip input { accent-color:#59dfc2; }
+  .pl-actions { display:flex;justify-content:space-between;gap:9px;margin-top:14px; }
+  .pl-btn { border:0;border-radius:11px;padding:11px 15px;font-weight:850;cursor:pointer;color:#10213c;background:linear-gradient(90deg,#72f0ce,#8fe6ff); }
+  .pl-btn.secondary { color:#e7efff;background:#2b3d60;border:1px solid #58709a; }
+  .pl-btn:disabled { opacity:.4;cursor:not-allowed; }
+  .pl-result { display:none;margin-top:15px; }
+  .pl-result.show { display:block; }
+  .pl-scorebox { padding:15px;border-radius:16px;background:linear-gradient(135deg,rgba(72,225,193,.15),rgba(112,139,255,.18));border:1px solid rgba(143,230,255,.35); }
+  .pl-scoretop { display:flex;justify-content:space-between;gap:10px;align-items:center; }
+  .pl-score { font-size:2.1rem;font-weight:950;color:#8fffe0; }
+  .pl-meter { height:11px;border-radius:99px;background:#344361;overflow:hidden;margin:10px 0; }
+  .pl-meter span { display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#ffca68,#59dfc2,#8fe6ff);width:0;transition:width .5s; }
+  .pl-range { font-size:1.65rem;font-weight:950;color:#fff;margin:6px 0; }
+  .pl-metrics { display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px; }
+  .pl-metric { padding:10px;border-radius:11px;background:rgba(0,0,0,.2); }
+  .pl-metric b { display:block;font-size:1rem;color:#8fe6ff; }
+  .pl-metric span { font-size:.7rem;color:#c3d2ed; }
+  .pl-checks { list-style:none;padding:0;margin:12px 0; }
+  .pl-checks li { padding:8px 0;border-bottom:1px solid #ffffff17;font-size:.82rem;line-height:1.35; }
+  .pl-checks b { color:#8fffe0; }
+  .pl-disclaimer { font-size:.7rem;line-height:1.45;color:#aebfdf;margin-top:12px; }
+
+  /* Funding reveal: cinematic unlock screen */
+  .pl-result.show{display:block;animation:plReveal .75s cubic-bezier(.2,.8,.2,1) both}
+  @keyframes plReveal{0%{opacity:0;transform:translateY(28px) scale(.96);filter:brightness(2)}65%{opacity:1;transform:translateY(-3px) scale(1.01)}100%{opacity:1;transform:none;filter:none}}
+  .pl-unlockhero{position:relative;overflow:hidden;text-align:center;padding:22px 14px;border-radius:18px;background:radial-gradient(circle at 50% 0%,#fff3a455,transparent 45%),linear-gradient(135deg,#30205e,#123d62 58%,#07534e);border:1px solid #ffe18c;box-shadow:0 0 24px #ffd54a55,inset 0 0 30px #8fe6ff22}
+  .pl-chesticon{font-size:3.4rem;filter:drop-shadow(0 0 15px #ffd54a);animation:plPulse 1.7s ease-in-out infinite}
+  @keyframes plPulse{50%{transform:scale(1.12);filter:drop-shadow(0 0 24px #fff0a0)}}
+  .pl-unlocktitle{font-size:1.5rem;font-weight:1000;color:#fff3b0;margin:7px 0}
+  .pl-unlocksub{font-size:.82rem;color:#e1edff;line-height:1.45}
+  .pl-bigband{font-size:clamp(1.7rem,7vw,2.6rem);font-weight:1000;letter-spacing:-1px;color:#8fffe0;text-shadow:0 0 18px #59dfc288;margin:10px 0}
+  .pl-lendergrid{display:grid;grid-template-columns:1fr;gap:11px;margin-top:10px}
+  .pl-lender{padding:14px;border-radius:15px;background:linear-gradient(145deg,#1d3153,#101b35);border:1px solid #536e9d;box-shadow:0 7px 18px #0003}
+  .pl-lender.match{border-color:#61e7c6;box-shadow:0 0 16px #49e1c133}
+  .pl-lender.partial{border-color:#e6bd66}
+  .pl-lenderhead{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+  .pl-lendername{font-size:1.05rem;font-weight:900;color:#fff}
+  .pl-status{font-size:.65rem;font-weight:900;letter-spacing:.5px;padding:5px 8px;border-radius:99px;background:#354967;color:#e7efff}
+  .pl-status.good{background:#145b50;color:#9fffe5}
+  .pl-status.warn{background:#654a1e;color:#ffe4a0}
+  .pl-productrange{font-size:1.2rem;font-weight:950;color:#8fe6ff;margin:9px 0 3px}
+  .pl-lender p{font-size:.8rem;line-height:1.45;color:#d4e0f5;margin:6px 0}
+  .pl-reason{font-size:.75rem;color:#b9cbea;line-height:1.5;margin:8px 0}
+  .pl-link{display:inline-block;margin-top:8px;padding:9px 12px;border-radius:9px;background:linear-gradient(90deg,#72f0ce,#8fe6ff);color:#10213c!important;text-decoration:none;font-size:.78rem;font-weight:900}
+  .pl-amountnote{font-size:.72rem;line-height:1.5;color:#b8c8e5;margin-top:10px;padding:10px;border-radius:10px;background:#07152b88}
+
+  .pl-gapgrid{display:grid;grid-template-columns:1fr;gap:9px;margin-top:10px}
+  .pl-gapcard{padding:12px;border-radius:12px;background:#142744;border:1px solid #e6bd66}
+  .pl-gapcard.met{border-color:#61e7c6}
+  .pl-gaphead{display:flex;justify-content:space-between;align-items:center;gap:8px}
+  .pl-gapvalues{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+  .pl-gapvalues div{padding:9px;border-radius:9px;background:#07152b88}
+  .pl-gapvalues small,.pl-gapvalues strong{display:block}
+  .pl-gapvalues small{font-size:.62rem;color:#aebfdf;letter-spacing:.5px}
+  .pl-gapvalues strong{font-size:.95rem;color:#8fe6ff;margin-top:4px}
+  .pl-gapcard p{font-size:.77rem;line-height:1.45;color:#d4e0f5;margin:9px 0 0}
+  .pl-lenderchecks{list-style:none;padding:0;margin:10px 0 0}
+  .pl-lenderchecks li{padding:8px 0;border-top:1px solid #ffffff20;display:grid;grid-template-columns:1fr auto;gap:3px 8px;font-size:.76rem}
+  .pl-lenderchecks li b{color:#8fffe0;text-align:right}
+  .pl-lenderchecks li small{grid-column:1/-1;color:#b9cbea;font-size:.7rem}
+  @media(min-width:620px){.pl-gapgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+  .pl-result .pl-kicker{margin-top:16px}
+  @media(min-width:620px){.pl-lendergrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+  @media(max-width:480px){.pl-grid{grid-template-columns:1fr}.pl-field.wide{grid-column:auto}.pl-range{font-size:1.35rem}}
+
+  .journey-hero{padding:26px 20px;border-radius:20px;margin:14px 0 16px;background:radial-gradient(circle at 90% 0%,#ffd54a55,transparent 35%),linear-gradient(135deg,#38206c,#15516a 65%,#08715e);border:1px solid #ffe18c;box-shadow:0 12px 28px #0004;text-align:center}
+  .journey-hero .eyebrow{font-size:.72rem;letter-spacing:1.5px;text-transform:uppercase;color:#a6f3e4;font-weight:900}
+  .journey-hero h2{font-size:clamp(1.7rem,5vw,2.45rem);line-height:1.12;color:#fff;margin:10px 0}
+  .journey-hero p{color:#e3edff;line-height:1.5;max-width:560px;margin:0 auto 16px}
+  .journey-btn{border:0;border-radius:999px;padding:13px 24px;background:linear-gradient(90deg,#ffe27b,#72f0ce);color:#15233c;font-size:1rem;font-weight:900;cursor:pointer;box-shadow:0 5px 18px #0004}
+  .journey-steps{display:flex;gap:7px;margin:0 0 14px}
+  .journey-steps span{height:7px;flex:1;border-radius:99px;background:#435477;transition:background .25s,box-shadow .25s}
+  .journey-steps span.active,.journey-steps span.done{background:linear-gradient(90deg,#ffd54a,#59dfc2);box-shadow:0 0 10px #59dfc255}
+  .journey-panel{display:none;animation:journeyIn .3s ease}
+  .journey-panel.active{display:block}
+  @keyframes journeyIn{from{opacity:.2;transform:translateY(9px)}to{opacity:1;transform:none}}
+  .journey-stephead{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+  .journey-num{width:38px;height:38px;display:grid;place-items:center;border-radius:12px;background:#ffd54a;color:#1d2340;font-weight:950;font-size:1.05rem}
+  .journey-stephead h3{font-size:1.12rem;margin:0;color:#fff}
+  .journey-stephead p{font-size:.8rem;color:#c9d4ff;margin:3px 0 0}
+  .journey-choice{width:100%;padding:13px;border-radius:12px;border:1px solid #60749c;background:#182b4c;color:#fff;font-size:1rem}
+  .journey-actions{display:flex;justify-content:space-between;gap:10px;margin-top:16px;flex-wrap:wrap}
+  .journey-secondary{border:1px solid #8295b9;background:#293d60;color:#fff;border-radius:999px;padding:11px 18px;font-weight:800;cursor:pointer}
+  .journey-results{display:none}
+  .journey-results.show{display:block;animation:journeyIn .35s ease}
+  .journey-summary{padding:14px;border:1px solid #61e7c6;border-radius:14px;background:linear-gradient(135deg,#145b5055,#123d6255);margin-bottom:12px;line-height:1.5}
+  .journey-summary strong{color:#9fffe5}
+  .journey-nudge{font-size:.82rem;color:#c9d4ff;margin-top:8px}
+  @media(max-width:480px){.journey-hero{padding:22px 14px}.journey-actions button{flex:1}}
+
 </style>
 </head>
 <body>
+<canvas id="fx"></canvas>
+<div id="pop"></div>
 
-<h1>GrowthPath Canada</h1><p><a href="roadmap.html" style="display:inline-block;padding:12px 18px;background:#0b6b3a;color:#fff;text-decoration:none;border-radius:8px;font-weight:bold;">Open the Roadmap</a></p>
-<p>Test whether borrowing to expand actually pays, before you borrow.</p>
+<h1>GrowthPath Canada</h1>
+<p class="sub"><a href="calculator.html" style="display:inline-block;padding:7px 11px;border:1px solid #8fd3ff;border-radius:8px;text-decoration:none;color:#8fd3ff;font-size:.82rem;">Calculator</a></p>
 
-<div class="card">
-  <label>Loan type</label>
-  <select id="type" onchange="setType()">
-    <option value="7.95">Government-backed loan (CSBFP), capped at prime + 3%</option>
-    <option value="10">Bank or BDC loan, typical range 8 to 12%</option>
-    <option value="custom">I know my rate</option>
-  </select>
-  <p class="small">Typical rates, not guaranteed. Rate shown assumes prime of 4.95%. Last checked December 15, 2026.</p>
+<section class="journey-hero" id="journeyWelcome">
+  <div class="eyebrow">Your Canadian business growth guide</div>
+  <h2>Looking for financial help to grow in Canada?</h2>
+  <p>Find funding routes that match your business, understand the revenue benchmarks, and discover the next practical step. It takes about a minute to get started.</p>
+  <button class="journey-btn" id="journeyStart" type="button">Let’s start <span aria-hidden="true">→</span></button>
+</section>
 
-  <label>Loan amount ($)</label>
-  <div class="row">
-    <input type="range" id="amount_s" min="0" max="1150000" step="1000" value="200000">
-    <input type="number" id="amount" value="200000">
-  </div>
-
-  <label>Interest rate (% per year)</label>
-  <div class="row">
-    <input type="range" id="rate_s" min="0" max="25" step="0.05" value="7.95">
-    <input type="number" id="rate" step="0.01" value="7.95">
-  </div>
-
-  <label>Loan length (years)</label>
-  <div class="row">
-    <input type="range" id="years_s" min="1" max="25" step="1" value="5">
-    <input type="number" id="years" value="5">
-  </div>
-
-  <label>New venture: extra revenue per month ($)</label>
-  <div class="row">
-    <input type="range" id="rev_s" min="0" max="100000" step="500" value="10000">
-    <input type="number" id="rev" value="10000">
-  </div>
-
-  <label>New venture: extra costs per month ($)</label>
-  <div class="row">
-    <input type="range" id="cost_s" min="0" max="100000" step="500" value="4000">
-    <input type="number" id="cost" value="4000">
-  </div>
-
-  <label>Stress test: what if revenue comes in lower (%)</label>
-  <div class="row">
-    <input type="range" id="cut_s" min="0" max="50" step="1" value="0">
-    <input type="number" id="cut" value="0">
-  </div>
+<div class="journey-steps" id="journeyProgress" aria-label="Your progress">
+  <span></span><span></span><span></span>
 </div>
 
-<div class="card" id="out"></div>
+<section class="card journey-panel" id="journeyBusiness">
+  <div class="journey-stephead"><div class="journey-num">1</div><div><h3>What kind of business do you have?</h3><p>We’ll tailor the funding map to your industry.</p></div></div>
+  <select id="biz" class="journey-choice"></select>
+  <div class="small" style="margin-top:8px">Choose the closest match. You can change it later.</div>
+  <div class="journey-actions"><span></span><button class="journey-btn" id="journeyBusinessNext" type="button">Next: what do you need? →</button></div>
+</section>
 
-<p class="small">This tool gives general information and estimates only. It is not financial advice and does not guarantee any loan approval. Talk to a lender or accountant before borrowing.</p>
+<section class="card journey-panel" id="journeyNeed">
+  <div class="journey-stephead"><div class="journey-num">2</div><div><h3>What would help your business most right now?</h3><p>Choose the goal you want funding or support for.</p></div></div>
+  <select id="journeyPurpose" class="journey-choice">
+    <option value="equipment">Buy a vehicle, tools or equipment</option>
+    <option value="working">Cover working capital, bills or cash-flow gaps</option>
+    <option value="materials">Buy materials or inventory for upcoming work</option>
+    <option value="hire">Hire staff or grow my team</option>
+    <option value="expand">Renovate, expand or open another location</option>
+    <option value="startup">Start or buy a business / franchise</option>
+    <option value="unsure">I’m not sure yet — show me what’s possible</option>
+  </select>
+  <label for="fundingTarget" class="small" style="display:block;margin-top:12px">How much funding are you looking for? (optional)</label>
+  <input id="fundingTarget" type="number" min="0" max="10000000" step="1000" value="50000" style="width:100%;box-sizing:border-box;padding:12px;border-radius:9px;border:1px solid #6c83aa;background:#101d38;color:#fff;font-size:1rem">
+  <div class="small">This helps sort possible routes by scale. It does not determine eligibility or approval.</div>
+  <div class="journey-actions"><button class="journey-secondary" id="journeyNeedBack" type="button">← Back</button><button class="journey-btn" id="journeyNeedNext" type="button">Next: my revenue →</button></div>
+</section>
+
+<section class="card journey-panel" id="journeyRevenue">
+  <div class="journey-stephead"><div class="journey-num">3</div><div><h3>How much revenue does your business make in a year?</h3><p>Move the slider to see which published screening markers you have reached.</p></div></div>
+  <div class="big" id="revText">$5,000</div>
+  <div class="row">
+    <input type="range" id="rev_s" min="0" max="1000000" step="1000" value="5000" aria-label="Annual business revenue slider">
+    <input type="number" id="rev" min="0" max="1000000" step="1000" value="5000" aria-label="Annual business revenue">
+  </div>
+  <div class="small">Enter annual business revenue before expenses. The slider is a guide—not a loan approval calculator. Some routes have no published minimum revenue; others use specific revenue, time-in-business, credit and profitability criteria.</div>
+  <div class="path milestone-path" id="path" aria-label="Published revenue screening markers"></div>
+  <div id="level" style="margin-top:8px"></div>
+  <div class="journey-actions"><button class="journey-secondary" id="journeyRevenueBack" type="button">← Back</button><button class="journey-btn" id="journeyReveal" type="button">Show my funding map ✨</button></div>
+</section>
+
+<section class="journey-results" id="journeyResults">
+  <div class="journey-summary" id="journeySummary"></div>
+  <div class="card">
+    <h2>Your Funding Matchmaker</h2>
+    <p class="small">A ranked starting shortlist based on your business type, funding purpose, revenue and target amount. Every option still has its own rules.</p>
+    <div id="fundingMatches"></div>
+  </div>
+  <div class="card">
+    <h2>Your Business Growth Action Plan</h2>
+    <p class="small">A practical checklist to prepare before you contact a lender, grant administrator or franchisor. Tick off each step as you complete it.</p>
+    <div id="growthActionPlan"></div>
+  </div>
+  <div class="card">
+    <h2>Your business-specific guide</h2>
+    <div id="sectorGuide" style="margin-top:12px"></div>
+  </div>
+  <div class="card">
+    <h2>All funding opportunities to explore</h2>
+    <div id="chest"></div>
+    <div id="extra"></div>
+  </div>
+  <div class="journey-actions"><button class="journey-secondary" id="journeyRestart" type="button">← Change my answers</button></div>
+</section>
+
+<div class="card small">
+  General information only, not financial advice. Nothing here is a promise or an offer of credit. Approval depends on your credit, cash flow, time in business and the lender. Every program links to its official page, so check the current rules yourself. Amounts shown are the published maximums for each program, not what you will be offered. There is no universal revenue-to-loan formula. Check each provider’s current minimum criteria, eligible uses, repayment terms and full cost. Advertised maximums and government program ceilings are not offers or approval amounts.
+</div>
 
 <script>
-var ids = ['amount', 'rate', 'years', 'rev', 'cost', 'cut'];
+var programs = [];
+var businesses = [];
+var businessProfiles = {};
+var franchiseBrands = [];
+var openTiers = {};
+var lastRev = 5000;
+var journeyPurpose = 'equipment';
+var journeyRevealed = false;
 
-function link(id) {
-  var box = document.getElementById(id);
-  var bar = document.getElementById(id + '_s');
-  bar.addEventListener('input', function () {
-    box.value = bar.value;
-    if (id === 'rate') { document.getElementById('type').value = 'custom'; }
-    calc();
-  });
-  box.addEventListener('input', function () {
-    bar.value = box.value;
-    if (id === 'rate') { document.getElementById('type').value = 'custom'; }
-    calc();
-  });
+var TIERS = [
+  { id:"copper",threshold:10000,glyph:"★",name:"Copper tier",achieve:"Early-stage business foundations and starter funding routes.",how:"Build clean records, verify program criteria and keep a cash reserve." },
+  { id:"silver",threshold:100000,glyph:"★",name:"Silver tier",achieve:"Established operations and more substantial financing routes.",how:"Prepare financial statements, quotes and cash-flow forecasts." },
+  { id:"gold",threshold:250000,glyph:"★",name:"Gold tier",achieve:"Growth-stage funding and expansion planning.",how:"Compare repayment capacity, profitability, collateral and lender requirements." },
+  { id:"diamond",threshold:500000,glyph:"◆",name:"Diamond tier",achieve:"Major expansion and larger financing opportunities.",how:"Use a detailed business plan and confirm all terms directly with lenders." }
+];
+function categoryTiers(){var p=businessProfiles[document.getElementById("biz").value];return p&&p.roadmap&&p.roadmap.tiers?p.roadmap.tiers.map(function(t,i){return {id:["copper","silver","gold","diamond"][i],glyph:i===3?"◆":"★",name:t.name,threshold:t.threshold,achieve:t.achieve,how:t.how};}):TIERS;}
+function programAt(p){var b=document.getElementById("biz").value;return p.atByBusiness&&p.atByBusiness[b]!==undefined?Number(p.atByBusiness[b]):Number(p.at||0);}
+function tierForRevenue(rev){var ts=categoryTiers(),active=ts[0];for(var i=0;i<ts.length;i++)if(rev>=ts[i].threshold)active=ts[i];return active;}
+
+function money(n) { return '$' + Math.round(n).toLocaleString('en-CA'); }
+
+function esc(s) {
+  return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
 }
 
-function setType() {
-  var v = document.getElementById('type').value;
-  if (v !== 'custom') {
-    document.getElementById('rate').value = v;
-    document.getElementById('rate_s').value = v;
+function fits(p) {
+  var b = document.getElementById('biz').value;
+  return p.businesses.indexOf('all') !== -1 || p.businesses.indexOf(b) !== -1;
+}
+
+function tierOf(p){var ts=categoryTiers(),at=programAt(p);for(var i=ts.length-1;i>=0;i--)if(at>=ts[i].threshold)return ts[i].id;return ts[0].id;}
+function isAlwaysAvailable(p){return p.unlockMode==='always';}
+
+function typeLabel(p) {
+  if (p.type === 'asset-finance') return 'ASSET FINANCING';
+  if (p.type === 'grant') return 'GRANT';
+  if (p.type === 'tax-credit') return 'TAX CREDIT';
+  if (p.type === 'tip') return 'TIP';
+  return 'LOAN';
+}
+
+function amountText(p) {
+  if (p.amountLabel) return p.amountLabel;
+  if (p.type === 'asset-finance') return 'Quote-based · lender terms vary';
+  if (p.type === 'tip' || !(p.max > 0)) return 'No fixed amount published';
+  if (p.type === 'tax-credit') return 'Tax credit up to ' + money(p.max);
+  return 'Program maximum ' + money(p.max) + ' · terms apply';
+}
+
+function focus(rev){var p=businessProfiles[document.getElementById("biz").value],ts=categoryTiers(),active=tierForRevenue(rev),idx=ts.findIndex(function(t){return t.id===active.id;});if(p&&p.focus&&p.focus.length)return "Focus for "+active.name+": "+p.focus[Math.min(idx,p.focus.length-1)];return "Focus for "+active.name+": keep clean records, track cash flow and compare financing against the actual project cost."; }
+
+function privateLenderToolHtml() {
+  var sectorId=document.getElementById('biz').value;
+  var sectorProfile=businessProfiles[sectorId];
+  var sectorLabel=document.getElementById('biz').options[document.getElementById('biz').selectedIndex].text;
+  var purposeSets={
+    trucking:[['truck','Buy a truck or trailer'],['repair','Repairs, tires or maintenance'],['working','Fuel, insurance or operating cash'],['fleet','Add vehicles or expand a fleet'],['hire','Hire drivers or dispatch staff']],
+    restaurant:[['kitchen','Kitchen equipment or refrigeration'],['fitout','Restaurant renovation or leasehold fit-out'],['working','Food inventory, payroll or operating cash'],['hire','Hire kitchen or front-of-house staff'],['expand','Open another location']],
+    salon:[['stations','Chairs, barber stations or wash equipment'],['fitout','Salon renovation or leasehold fit-out'],['working','Products, payroll or operating cash'],['hire','Hire stylists or barbers'],['expand','Add stations or open another location']],
+    construction:[['vehicle','Work truck, trailer or machinery'],['materials','Materials for confirmed contracts'],['working','Payroll or operating cash between jobs'],['hire','Hire tradespeople or apprentices'],['expand','Add a crew or expand the shop']],
+    retail:[['inventory','Inventory and supplier orders'],['fixtures','Store fixtures, shelving or POS equipment'],['online','Build online sales or e-commerce systems'],['working','Payroll, rent or operating cash'],['expand','Open another location']],
+    online:[['technology','Computers, servers or software'],['platform','Build or improve a website/platform'],['working','Fulfilment, contractors or operating cash'],['hire','Hire developers or digital staff'],['expand','Scale sales into new markets']],
+    services:[['technology','Professional equipment or software'],['office','Office or clinic fit-out'],['working','Payroll or operating cash'],['hire','Hire professionals or contractors'],['expand','Expand service capacity or locations']],
+    franchise:[['startup','Pay franchise startup and opening costs'],['purchase','Buy an existing franchise location'],['fitout','Build or renovate a franchise location'],['working','Working capital, inventory and payroll'],['multiunit','Acquire another franchise territory or location']]
+  };
+  var purposes=purposeSets[sectorId]||[['equipment','Buy equipment or a vehicle'],['working','Working capital / cover operating costs'],['hire','Hire staff'],['expand','Expand the business'],['contracts','Fund materials for confirmed contracts'],['buy','Buy a business or franchise']];
+  var purposeOptions=purposes.map(function(x){return '<option value="'+x[0]+'">'+x[1]+'</option>';}).join('');
+  return '<section class="pl-game" id="plGame">' +
+    '<div class="pl-hero"><div><div class="pl-kicker">Side quest · Capital explorer · '+esc(sectorLabel)+'</div><div class="pl-title">Unlock your funding potential</div><div class="pl-sub">Build your '+esc(sectorLabel.toLowerCase())+' profile, earn your readiness level and explore financing routes matched to this business category.</div></div><div class="pl-rank" id="plRank">LEVEL 1 · STARTER</div></div>' +
+    '<div class="pl-track" id="plTrack"><span class="on"></span><span></span><span></span><span></span></div>' +
+    '<div class="pl-step active" data-pl-step="0"><div class="pl-stephead"><div class="pl-stepnum">01</div><div><div class="pl-stepname">Your business journey</div><div class="pl-hint">How long have you been building?</div></div></div>' +
+    '<div class="pl-grid">' +
+    plNumberField("plYears","Years actively operating",2,0,40,"Use completed years. You can enter months below for a newer business.") +
+    plNumberField("plMonths","Additional months",0,0,11,"For example: 1 year and 6 months = 1 year + 6 months.") +
+    '<div class="pl-field wide"><label>Business structure</label><select id="plStructure"><option value="incorporated">Incorporated company</option><option value="sole">Sole proprietorship</option><option value="partnership">Partnership</option><option value="other">Other / not sure</option></select></div>' +
+    '<div class="pl-field wide"><label>Business registration</label><div class="pl-chips"><label class="pl-chip"><input type="checkbox" id="plRegistered" checked> Registered in Canada</label><label class="pl-chip"><input type="checkbox" id="plBank" checked> Business bank account</label><label class="pl-chip"><input type="checkbox" id="plCra" checked> CRA filings up to date</label></div></div>' +
+    '</div><div class="pl-actions"><span></span><button class="pl-btn" type="button" data-pl-next="1">Next mission →</button></div></div>' +
+    '<div class="pl-step" data-pl-step="1"><div class="pl-stephead"><div class="pl-stepnum">02</div><div><div class="pl-stepname">Your revenue trail</div><div class="pl-hint">Show the journey—not just one year.</div></div></div>' +
+    '<div class="pl-grid">' +
+    plNumberField("plRev1","Revenue · 3 years ago ($)",0,0,1000000,"Enter 0 if the business had not started yet.") +
+    plNumberField("plRev2","Revenue · 2 years ago ($)",0,0,1000000,"") +
+    plNumberField("plRev3","Revenue · last year ($)",0,0,1000000,"") +
+    plNumberField("plRev4","Revenue · most recent year ($)",50000,0,1000000,"Use your latest completed or current annual estimate.") +
+    plNumberField("plMonthly","Average monthly deposits ($)",Math.round(50000/12),0,1000000,"Approximate business-account deposits.") +
+    plNumberField("plProfit","Annual operating profit ($)",10000,-1000000,5000000,"After normal operating costs, before financing costs and tax.") +
+    '<div class="pl-field wide"><label>How have sales been moving?</label><select id="plTrend"><option value="growing">Growing steadily</option><option value="stable">Mostly stable</option><option value="uneven">Up and down by season</option><option value="declining">Recently declining</option></select></div>' +
+    '</div><div class="pl-actions"><button class="pl-btn secondary" type="button" data-pl-prev="0">← Back</button><button class="pl-btn" type="button" data-pl-next="2">Next mission →</button></div></div>' +
+    '<div class="pl-step" data-pl-step="2"><div class="pl-stephead"><div class="pl-stepnum">03</div><div><div class="pl-stepname">Repayment strength & trust</div><div class="pl-hint">Lenders want to understand the money coming in and going out.</div></div></div>' +
+    '<div class="pl-grid">' +
+    '<div class="pl-field wide"><label>Owner credit score · <span class="pl-value" id="plCreditValue">650</span></label><input id="plCredit" type="range" min="300" max="900" step="10" value="650"><div class="pl-hint">Choose the approximate range from your latest credit report.</div></div>' +
+    plNumberField("plDebt","Existing monthly loan payments ($)",0,0,100000,"Include business loans, vehicle financing and other regular debt payments.") +
+    plNumberField("plCash","Monthly cash left after operating costs & current debt ($)",1500,-100000,100000,"A rough average of what remains to support a new payment.") +
+    '<div class="pl-field wide"><label>How many months of business bank statements can you provide?</label><select id="plStatements"><option value="0">Not available yet</option><option value="3">3 months</option><option value="6" selected>6 months</option><option value="12">12 months</option></select></div>' +
+    '<div class="pl-field wide"><label>Any collateral available if a lender asks?</label><select id="plCollateral"><option value="no">No / prefer unsecured</option><option value="equipment">Equipment or vehicle</option><option value="inventory">Inventory or business assets</option><option value="property">Commercial property</option><option value="unsure">Not sure</option></select></div>' +
+    '</div><div class="pl-actions"><button class="pl-btn secondary" type="button" data-pl-prev="1">← Back</button><button class="pl-btn" type="button" data-pl-next="3">Next mission →</button></div></div>' +
+    '<div class="pl-step" data-pl-step="3"><div class="pl-stephead"><div class="pl-stepnum">04</div><div><div class="pl-stepname">Your funding mission</div><div class="pl-hint">Tell the dashboard what you want to achieve.</div></div></div>' +
+    '<div class="pl-grid">' +
+    '<div class="pl-field wide"><label>How much funding are you exploring?</label><div class="pl-value" id="plAskValue">$25,000</div><input id="plAsk" type="range" min="5000" max="1000000" step="5000" value="25000"><div class="pl-hint">This is your target—not an approval amount.</div></div>' +
+    '<div class="pl-field wide"><label>What will the money help you do in this business?</label><select id="plPurpose">'+purposeOptions+'</select></div>' +
+    '</div><div class="pl-actions"><button class="pl-btn secondary" type="button" data-pl-prev="2">← Back</button><button class="pl-btn" type="button" id="plReveal">Reveal my funding dashboard ✦</button></div></div>' +
+    '<div class="pl-result" id="plResult" aria-live="polite"></div>' +
+    '<div class="pl-disclaimer">This is an educational screening game, not a credit score, pre-approval or lender decision. Private lenders use different rules and may request bank statements, tax filings, financial statements, owner details, security and personal guarantees. The selected amount is a goal, not an estimated approval. Compare total repayment, fees and payment frequency before accepting financing.</div>' +
+    '</section>';
+}
+
+function plNumberField(id,label,value,min,max,hint) {
+  // Time fields use plain counts; financial fields use dollars.
+  var isTime=id==='plYears'||id==='plMonths';
+  var unit=id==='plYears'?' years':(id==='plMonths'?' months':'');
+  var sliderStep=isTime?1:5000;
+  var shown=function(n){return isTime?Number(n).toLocaleString('en-CA')+unit:money(n);};
+  return '<div class="pl-field"><label for="' + id + '">' + label + '</label>' +
+    '<div class="pl-value" id="' + id + '_display">' + shown(value) + '</div>' +
+    '<input class="pl-range-input" id="' + id + '_range" type="range" min="' + min + '" max="' + max + '" step="' + sliderStep + '" value="' + value + '" aria-label="' + label + ' slider">' +
+    '<div class="pl-range-labels"><span>' + shown(min) + '</span><span>' + shown(max) + '</span></div>' +
+    '<div class="pl-number-row"><span class="pl-hint">Or enter exact '+(isTime?'number':'amount')+':</span><input id="' + id + '" type="number" min="' + min + '" max="' + max + '" step="1" value="' + value + '"></div>' +
+    (hint ? '<div class="pl-hint">' + hint + '</div>' : '') + '</div>';
+}
+
+function plVal(id) { return Number(document.getElementById(id).value) || 0; }
+function plShowStep(n) {
+  var steps = document.querySelectorAll('#plGame .pl-step');
+  for (var i=0;i<steps.length;i++) steps[i].classList.toggle('active',i===n);
+  var bars = document.querySelectorAll('#plTrack span');
+  for (var j=0;j<bars.length;j++) bars[j].classList.toggle('on',j<=n);
+  document.getElementById('plRank').textContent='LEVEL '+(n+1)+' · '+['STARTER','BUILDER','RISING','READY TO REVEAL'][n];
+}
+function plDashboard() {
+  var years=plVal('plYears')+plVal('plMonths')/12;
+  var revs=[plVal('plRev1'),plVal('plRev2'),plVal('plRev3'),plVal('plRev4')];
+  var revenue=revs[3], profit=plVal('plProfit'), monthly=plVal('plMonthly');
+  var cash=plVal('plCash'), credit=plVal('plCredit'), statements=plVal('plStatements');
+  var registered=document.getElementById('plRegistered').checked;
+  var bank=document.getElementById('plBank').checked;
+  var cra=document.getElementById('plCra').checked;
+  var incorporated=document.getElementById('plStructure').value==='incorporated';
+  var sectorSelect=document.getElementById('biz');
+  var sectorLabel=sectorSelect.options[sectorSelect.selectedIndex].text;
+  var sectorProfile=businessProfiles[sectorSelect.value];
+  var ask=plVal('plAsk'), points=0, checks=[];
+  function metric(label,current,target,met,advice,weight){
+    if(met) points+=weight;
+    checks.push({label:label,current:current,target:target,met:met,advice:advice});
   }
-  calc();
+  metric('Owner credit score',credit.toString(),'700+ is a stronger target',credit>=700,'Your current score is '+credit+'. Aim for 700+ to strengthen your profile; 600 is a published starting screen used by some providers, not a universal rule.',15);
+  metric('Latest annual revenue',money(revenue),'$120,000+ annual revenue',revenue>=120000,'Current: '+money(revenue)+'. Example benchmark: $120,000/year. Increase documented sales and keep invoices and deposits consistent.',20);
+  metric('Average monthly deposits',money(monthly),'$10,000–$15,000/month',monthly>=10000,'Current: '+money(monthly)+'/month. Some providers publish $10,000/month; another publishes $15,000/month. These are gross deposits/revenue, not profit.',15);
+  metric('Annual operating profit',money(profit),'Above $0; stronger and consistent is better',profit>0,'Current: '+money(profit)+'/year. No universal public profit cutoff applies across these lenders. Show positive, repeatable profit and financial statements.',15);
+  metric('Time in business',years.toFixed(1)+' years','6–12+ months',years>=1,'Current: '+years.toFixed(1)+' years. Some examples start at 6 months; another lists 1 year. Longer trading history can help.',10);
+  metric('Monthly cash after costs and debt',money(cash),'Positive and enough to cover the new payment',cash>0,'Current: '+money(cash)+'/month. Build a reliable cash buffer and test the proposed payment before borrowing.',10);
+  metric('Bank statements',statements+' months','6+ months',statements>=6,'Current: '+statements+' months. Prepare at least 6 months where possible.',5);
+  metric('Business setup',registered?'Registered in Canada':'Not confirmed', 'Canadian registration; incorporation where required',registered,'Confirm registration. Some lenders specify incorporation; others may accept other structures.',5);
+  metric('Business banking',bank?'Business account confirmed':'Not confirmed','Dedicated business bank account',bank,'Use a separate business account and keep deposits traceable.',3);
+  metric('CRA filings',cra?'Marked up to date':'Not confirmed','Up to date',cra,'Bring CRA filings and account status up to date.',2);
+  var level=points>=85?'STRONGER PROFILE':points>=65?'BUILDING MOMENTUM':points>=40?'FOUNDATION BUILDER':'EARLY QUEST';
+  function progressCard(item){
+    return '<div class="pl-gapcard '+(item.met?'met':'gap')+'"><div class="pl-gaphead"><b>'+item.label+'</b><span class="pl-status '+(item.met?'good':'warn')+'">'+(item.met?'TARGET MET':'GAP TO CLOSE')+'</span></div><div class="pl-gapvalues"><div><small>YOU ARE NOW</small><strong>'+item.current+'</strong></div><div><small>BENCHMARK / NEXT TARGET</small><strong>'+item.target+'</strong></div></div><p>'+item.advice+'</p></div>';
+  }
+  function lender(name,url,criteria,notes){
+    var rows=criteria.map(function(x){return '<li><span>'+x.label+'</span><b>'+(x.ok?'✓ Met':'→ '+x.target)+'</b><small>Now: '+x.current+' · Target: '+x.target+'</small></li>';});
+    var passed=criteria.filter(function(x){return x.ok;}).length;
+    return '<article class="pl-lender '+(passed===criteria.length?'match':'partial')+'"><div class="pl-lenderhead"><div class="pl-lendername">'+name+'</div><span class="pl-status '+(passed===criteria.length?'good':'warn')+'">'+passed+'/'+criteria.length+' CHECKS MET</span></div><p class="pl-reason">'+notes+'</p><ul class="pl-lenderchecks">'+rows.join('')+'</ul><a class="pl-link" href="'+url+'" target="_blank" rel="noopener">Check lender requirements ↗</a></article>';
+  }
+  var lenders='';
+  lenders+=lender('BDC Small Business Loan · up to $100K','https://www.bdc.ca/en/financing/small-business-loan',[
+    {label:'Annual revenue',current:money(revenue),target:'$100,000+',ok:revenue>=100000},
+    {label:'Time operating',current:years.toFixed(1)+' years',target:'24+ months',ok:years>=2},
+    {label:'Owner credit',current:String(credit),target:'600+',ok:credit>=600},
+    {label:'Profitability',current:profit>0?'Positive':'Not positive',target:'Currently generating profits',ok:profit>0},
+    {label:'Location',current:registered?'Canadian business':'Not confirmed',target:'Business located in Canada',ok:registered}
+  ],'BDC publishes these basic screening criteria for its up-to-$100K product. The lender reviews the full application and repayment ability; meeting the checks does not guarantee approval.');
+  lenders+=lender('BDC Small Business Loan · $100K–$350K','https://www.bdc.ca/en/financing/small-business-loan',[
+    {label:'Annual revenue',current:money(revenue),target:'$250,000+',ok:revenue>=250000},
+    {label:'Financial statements',current:statements>=12?statements+' months':'Less than 12 months',target:'Last 24 months',ok:statements>=12},
+    {label:'Owner credit',current:String(credit),target:'600+',ok:credit>=600},
+    {label:'Profitability',current:profit>0?'Positive':'Not positive',target:'Currently generating profits',ok:profit>0},
+    {label:'Location',current:registered?'Canadian business':'Not confirmed',target:'Business located in Canada',ok:registered}
+  ],'BDC publishes a $250K annual-revenue benchmark for the larger product range, plus profitability and 24 months of financial statements. Full underwriting applies.');
+  lenders+=lender('Driven','https://www.driven.ca/canadian-small-business-loans',[
+    {label:'Time operating',current:years.toFixed(1)+' years',target:'6+ months',ok:years>=.5},
+    {label:'Owner credit',current:String(credit),target:'600+',ok:credit>=600},
+    {label:'Annual revenue',current:money(revenue),target:'$120,000+',ok:revenue>=120000},
+    {label:'Business setup',current:registered&&incorporated?'Canadian corporation':'Not confirmed',target:'Canadian incorporated business',ok:registered&&incorporated},
+    {label:'Business bank account',current:bank?'Yes':'No',target:'Yes',ok:bank},
+    {label:'Bank statements',current:statements+' months',target:'6 months',ok:statements>=6}
+  ],'Published screening examples include time in business, credit, revenue, incorporation and bank history. Confirm current criteria directly.');
+  lenders+=lender('Journey Capital','https://www.journeycapital.ca/',[
+    {label:'Time operating',current:years.toFixed(1)+' years',target:'6+ months',ok:years>=.5},
+    {label:'Owner credit',current:String(credit),target:'600+',ok:credit>=600},
+    {label:'Annual revenue',current:money(revenue),target:'$120,000+',ok:revenue>=120000},
+    {label:'Business setup',current:registered&&incorporated?'Canadian corporation':'Not confirmed',target:'Canadian incorporation',ok:registered&&incorporated},
+    {label:'Business bank account',current:bank?'Yes':'No',target:'Yes',ok:bank}
+  ],'Published basic criteria have included 6 months in business, $120K annual revenue, 600 credit, Canadian incorporation and a business account.');
+  lenders+=lender('Merchant Growth','https://www.merchantgrowth.com/term-financing/',[
+    {label:'Time operating',current:years.toFixed(1)+' years',target:'More than 6 months',ok:years>.5},
+    {label:'Monthly revenue',current:money(monthly),target:'$10,000+',ok:monthly>=10000},
+    {label:'Business location',current:registered?'Canadian business':'Not confirmed',target:'Operating in Canada',ok:registered}
+  ],'Its published criteria emphasize operating in Canada, more than 6 months in business and at least $10K monthly revenue.');
+  var result=document.getElementById('plResult');
+  result.innerHTML='<div class="pl-unlockhero"><div class="pl-chesticon">🏆✨</div><div class="pl-kicker">QUEST COMPLETE · '+sectorLabel.toUpperCase()+' FUNDING ACTION PLAN</div><div class="pl-unlocktitle">See what you have—and what to improve</div><div class="pl-unlocksub">Your actual figures are shown beside practical benchmarks and financing routes relevant to '+sectorLabel.toLowerCase()+'.</div><div class="pl-bigband">'+points+' / 100</div><div class="pl-unlocksub">'+level+' · Progress against the improvement checklist</div></div>'+
+  '<div class="pl-scorebox" style="margin-top:12px"><div class="pl-kicker">Your current position</div><div class="pl-metrics"><div class="pl-metric"><b>'+money(revenue)+'</b><span>Latest annual revenue</span></div><div class="pl-metric"><b>'+money(profit)+'</b><span>Annual operating profit</span></div><div class="pl-metric"><b>'+money(monthly)+'</b><span>Average monthly deposits</span></div><div class="pl-metric"><b>'+credit+'</b><span>Owner credit score</span></div><div class="pl-metric"><b>'+years.toFixed(1)+' yrs</b><span>Time in business</span></div><div class="pl-metric"><b>'+money(ask)+'</b><span>Funding amount you want to explore</span></div></div></div>'+
+  '<div class="pl-scorebox" id="plFundingTargetBox" style="margin-top:12px"><div class="pl-kicker">No standard revenue-to-loan formula</div><div class="pl-range" id="plIndicativeRange"></div><div class="pl-sub">Lenders do not all lend a fixed percentage of annual sales. Provider cards below show published minimum criteria and advertised product ranges. Actual offers depend on cash flow, debt, time in business, credit, industry and underwriting.</div><div class="pl-field wide" style="margin-top:12px"><label for="plResultAsk">How much funding are you expecting?</label><div class="pl-value" id="plResultAskValue">'+money(ask)+'</div><input class="pl-range-input" id="plResultAsk" type="range" min="5000" max="1000000" step="5000" value="'+ask+'"><div class="pl-range-labels"><span>$5,000</span><span>$1,000,000</span></div><div class="pl-hint" id="plFundingFit"></div></div><div class="pl-amountnote" id="plTargetGapAdvice"></div></div>'+
+  '<div class="pl-kicker">Your improvement plan · Current vs target</div><div class="pl-sub">Each item tells you where you stand now, what benchmark to work toward, and what action can close the gap. Targets are screening examples—not guaranteed approval requirements. The funding-goal note above updates when you move the expected-amount slider.</div><div class="pl-gapgrid">'+checks.map(progressCard).join('')+'</div>'+
+  '<div class="pl-kicker">Compare your profile with each lender</div><div class="pl-sub">These are provider-specific published screening examples. A lender may assess other factors and can change its criteria. “Checks met” does not mean approved or eligible for a particular amount.</div><div class="pl-lendergrid">'+lenders+'</div>'+
+  '<div class="pl-amountnote"><b>Important:</b> There is no reliable way to calculate an exact personal loan amount from these few inputs. The lender must review cash flow, debts, statements, financials, industry, use of funds, collateral and any personal guarantee. The funding amount you entered is your goal, not money you have qualified for. Improving credit toward 700+, growing documented revenue and maintaining positive profit can strengthen your profile, but none guarantees approval.</div>'+
+  '<div class="pl-actions"><button type="button" class="pl-btn secondary" id="plEdit">← Edit my profile</button><button type="button" class="pl-btn" id="plRestart">Play again ↻</button></div>'+
+  '<div class="pl-disclaimer">Provider screening examples are informational and should be verified on the linked lender websites before applying. We have not submitted your information to any lender. This is not a credit decision, pre-approval, offer or financial advice. Do not enter account numbers, SIN or banking passwords here.</div>';
+  result.classList.add('show');
+  updateFundingTarget(revenue,ask,cash);
+  burst();setTimeout(burst,350);setTimeout(burst,700);
+  result.scrollIntoView({behavior:'smooth',block:'start'});
 }
 
-function money(n) {
-  return '$' + Math.round(n).toLocaleString('en-CA');
+function updateFundingTarget(revenue,ask,cash) {
+  var rangeEl=document.getElementById('plIndicativeRange');
+  var valueEl=document.getElementById('plResultAskValue');
+  var fitEl=document.getElementById('plFundingFit');
+  var adviceEl=document.getElementById('plTargetGapAdvice');
+  if(!rangeEl||!valueEl||!fitEl||!adviceEl) return;
+  rangeEl.textContent='No reliable amount can be calculated from revenue alone';
+  valueEl.textContent=money(ask);
+  var cashNote=cash>0?'Your entered monthly cash after operating costs and existing debt is '+money(cash)+'.':'Your entered monthly cash after operating costs and existing debt is not positive.';
+  fitEl.textContent='Your selected amount is a funding goal only. Compare it with the published lender criteria below; this tool cannot pre-qualify you.';
+  if(revenue<100000) {
+    adviceEl.innerHTML='<b>Funding goal check:</b> Your latest annual revenue is '+money(revenue)+'. The BDC Small Business Loan screening benchmark starts at $100,000 annual revenue for its up-to-$100,000 product; several alternative lenders publish around $120,000 annual revenue plus operating-history requirements. '+cashNote+' At this stage, focus on documenting deposits, positive cash flow, business history and the asset quote or project budget. A government-backed CSBFP route may be available earlier to eligible start-ups and small businesses, subject to lender approval.';
+  } else if(revenue<120000) {
+    adviceEl.innerHTML='<b>Funding goal check:</b> Your revenue meets the published $100,000 benchmark for BDC’s up-to-$100,000 product, but BDC also looks for 24 months in business, profitability and 600+ personal credit. '+cashNote+' Driven, Journey Capital and Merchant Growth publish higher or additional operating-history criteria; compare their cards below. None of these thresholds guarantees approval.';
+  } else if(revenue<250000) {
+    adviceEl.innerHTML='<b>Funding goal check:</b> Your revenue reaches the published $120,000 annual benchmark used by Driven and Journey Capital; Merchant Growth asks for at least $10,000 monthly revenue and 6+ months operating. BDC’s larger $100,000–$350,000 product publishes a $250,000 annual revenue benchmark. '+cashNote+' Lenders still assess cash flow, credit, debt and business history.';
+  } else {
+    adviceEl.innerHTML='<b>Funding goal check:</b> Your revenue reaches the published $250,000 benchmark for BDC’s larger up-to-$350,000 small-business loan product, and exceeds the stated revenue thresholds shown for several alternative lenders. '+cashNote+' Your selected '+money(ask)+' target is not a predicted offer. Approval and amount depend on full underwriting, repayment capacity, use of funds and lender terms.';
+  }
+}
+function cardHtml(p) {
+  var isMoney = p.max > 0 && p.type !== 'tip';
+  return '<div class="pcard">' +
+    '<div class="ptop"><span class="ptype">' + typeLabel(p) + '</span><span class="pamt">' + amountText(p) + '</span></div>' +
+    '<div class="pname">' + esc(p.name) + '</div>' +
+    '<div class="pnote">' + esc(p.note) + '</div>' +
+    (p.milestoneNote ? '<div class="pmax">Eligibility / revenue notes: ' + esc(p.milestoneNote) + '</div>' : '') +
+    (isMoney ? '<div class="pmax">Advertised or statutory maximum/range only; not an offer or expected approval.</div>' : '') +
+    (p.id === 'driven-business-loan' ? privateLenderToolHtml() : '') +
+    '<a href="' + esc(p.url) + '" target="_blank" rel="noopener">Check the official page</a>' +
+    '<div class="checked">Last checked ' + esc(p.checked) + '. Confirm on the official page, details change.</div>' +
+    '</div>';
 }
 
-function num(id) {
-  return parseFloat(document.getElementById(id).value) || 0;
+function tierHtml(t,shown,rev){var list=shown.filter(function(p){return tierOf(p)===t.id;});list.sort(function(a,b){return programAt(a)-programAt(b);});var unlocked=list.filter(function(p){return rev>=programAt(p);}),locked=list.filter(function(p){return rev<programAt(p);});if(!list.length)return '<div class="tier '+t.id+' lockedtier"><div class="thead"><div class="medal">'+t.glyph+'</div><div class="ttext"><div class="tname">'+esc(t.name)+'</div><div class="tsub">No revenue-gated offer is assigned to this marker. Review the options available at any revenue level above.</div></div></div></div>';if(!unlocked.length)return '<div class="tier '+t.id+'"><div class="thead"><div class="medal">'+t.glyph+'</div><div class="ttext"><div class="tname">'+esc(t.name)+'</div><div class="tsub">The first listed route has a published annual-revenue screening benchmark of '+money(Math.min.apply(null,list.map(programAt)))+'. Reaching it does not guarantee approval.</div></div></div></div>';var open=!!openTiers[t.id],out='<div class="tier '+t.id+'"><button class="thead" data-tier="'+t.id+'"><div class="medal">'+t.glyph+'</div><div class="ttext"><div class="tname">'+esc(t.name)+'</div><div class="tsub">'+unlocked.length+' of '+list.length+' routes meet the entered revenue benchmark. Tap to '+(open?"close":"open")+'.</div></div><div class="chev">'+(open?"▴":"▾")+'</div></button>';if(open){out+='<div class="tbody"><div class="bigmedal">'+t.glyph+'</div><div class="bigname">'+esc(t.name)+'</div><div class="tlabel">Published screening benchmark</div><div class="tdesc">'+esc(t.achieve)+'</div><div class="tlabel">Funding routes to review</div>';for(var i=0;i<unlocked.length;i++)out+=cardHtml(unlocked[i]);if(locked.length)out+='<div class="more">'+locked.length+' additional listed routes have a higher published revenue benchmark. Next at '+money(Math.min.apply(null,locked.map(programAt)))+'.</div>';out+='<div class="tlabel">How to progress</div><div class="tdesc">'+esc(t.how)+'</div></div>';}return out+'</div>';}
+
+var fx = document.getElementById('fx');
+var ctx = fx.getContext('2d');
+var bits = [];
+var running = false;
+
+function resize() { fx.width = window.innerWidth; fx.height = window.innerHeight; }
+window.addEventListener('resize', resize);
+resize();
+
+function burst() {
+  var colors = ['#ffd54a', '#ff6b6b', '#7dffb0', '#8fd3ff', '#ff9ff3'];
+  for (var i = 0; i < 120; i++) {
+    bits.push({ x: window.innerWidth / 2, y: window.innerHeight * 0.3, vx: (Math.random() - 0.5) * 14, vy: Math.random() * -12 - 2, size: Math.random() * 6 + 3, color: colors[Math.floor(Math.random() * colors.length)], life: 90 });
+  }
+  if (running) return;
+  running = true;
+  (function loop() {
+    ctx.clearRect(0, 0, fx.width, fx.height);
+    for (var i = bits.length - 1; i >= 0; i--) {
+      var b = bits[i];
+      b.x += b.vx; b.y += b.vy; b.vy += 0.35; b.life--;
+      ctx.fillStyle = b.color;
+      ctx.fillRect(b.x, b.y, b.size, b.size);
+      if (b.life <= 0) bits.splice(i, 1);
+    }
+    if (bits.length > 0) { requestAnimationFrame(loop); }
+    else { running = false; ctx.clearRect(0, 0, fx.width, fx.height); }
+  })();
 }
 
-function calc() {
-  var P = num('amount');
-  var annual = num('rate');
-  var years = num('years') || 1;
-  var rev = num('rev');
-  var cost = num('cost');
-  var cut = num('cut');
-
-  var r = annual / 100 / 12;
-  var n = years * 12;
-  var payment = r === 0 ? P / n : P * r / (1 - Math.pow(1 + r, -n));
-  var totalInterest = payment * n - P;
-
-  var revAfterCut = rev * (1 - cut / 100);
-  var netBeforeLoan = revAfterCut - cost;
-  var leftOver = netBeforeLoan - payment;
-
-  var verdict = leftOver >= 0
-    ? '<span class="good">At these numbers the venture covers the payment, with ' + money(leftOver) + ' a month left over.</span>'
-    : '<span class="bad">At these numbers the payment is bigger than the extra profit by ' + money(-leftOver) + ' a month.</span>';
-
-  document.getElementById('out').innerHTML =
-    '<div class="result">Monthly loan payment: <b>' + money(payment) + '</b></div>' +
-    '<div class="result">Total interest over the loan: <b>' + money(totalInterest) + '</b></div>' +
-    '<div class="result">Venture profit before the loan payment: <b>' + money(netBeforeLoan) + '</b> a month</div>' +
-    '<div class="result">' + verdict + '</div>';
+function showPop(text) {
+  var p = document.getElementById('pop');
+  p.innerHTML = text;
+  p.className = 'show';
+  setTimeout(function () { p.className = ''; }, 2600);
 }
 
-for (var i = 0; i < ids.length; i++) { link(ids[i]); }
-calc();
+var constructionTradeKey='growthpath-construction-trade-v1';
+function readConstructionTrade(){
+  try{var value=localStorage.getItem(constructionTradeKey);return constructionTrades[value]?value:'general';}catch(e){return 'general';}
+}
+function writeConstructionTrade(value){
+  if(!constructionTrades[value])return;
+  try{localStorage.setItem(constructionTradeKey,value);}catch(e){}
+}
+function constructionFundingGuideHtml(){
+  var trade=readConstructionTrade();
+  var t=constructionTrades[trade];
+  var options=Object.keys(constructionTrades).map(function(k){return '<option value="'+k+'" '+(k===trade?'selected':'')+'>'+esc(constructionTrades[k].label)+'</option>';}).join('');
+  return '<section class="unlock next"><div class="cj-kicker">Practical funding preparation · no artificial unlocks</div><div class="cj-title">Construction funding guide</div><div class="small">Choose your trade to tailor the funding preparation checklist. Funding routes remain available based on their real program rules—not by completing game stages.</div>'+
+    '<label for="constructionTrade" class="small" style="display:block;margin-top:10px">Your construction trade</label><select id="constructionTrade" class="cj-trade">'+options+'</select>'+
+    '<div class="tlabel" style="margin-top:12px">If you need a vehicle, tools or equipment</div><div class="tdesc">Prepare a supplier quote for '+esc(t.asset)+'. Include the price, whether it is new or used, the expected business use, any down payment and delivery costs. Ask the lender whether the specific asset is eligible before signing.</div>'+
+    '<div class="tlabel" style="margin-top:12px">If you need working capital for a contract</div><div class="tdesc">Prepare signed contracts or purchase orders, job budgets, deposits, progress-billing dates, receivables and holdbacks. Show when '+esc(t.costs)+' must be paid and when customer payments are expected. A cash-flow forecast is more useful than revenue alone.</div>'+
+    '<div class="tlabel" style="margin-top:12px">If you are hiring an apprentice</div><div class="tdesc">Confirm the trade is eligible, the apprenticeship agreement is registered, and the apprentice meets the program rules. The Build Canada Apprenticeship Service has been announced with incentives of up to $10,000 for eligible first-year Red Seal apprentices; confirm launch and application availability before relying on it. The CRA Apprenticeship Job Creation Tax Credit is a separate non-refundable tax credit, not an upfront grant.</div>'+
+    '<div class="tlabel" style="margin-top:12px">Useful official funding routes</div>'+
+    '<div class="tdesc"><a href="https://ised-isde.canada.ca/site/canada-small-business-financing-program/en/canada-small-business-financing-program/find-loan-your-small-business/helping-small-businesses-get-loans" target="_blank" rel="noopener">Canada Small Business Financing Program</a> — eligible equipment, commercial vehicles, leasehold improvements and working capital; apply through a bank or credit union.</div>'+
+    '<div class="tdesc" style="margin-top:7px"><a href="https://www.bdc.ca/en/financing/equipment-loan" target="_blank" rel="noopener">BDC Equipment Loan</a> — explore financing for eligible equipment and machinery.</div>'+
+    '<div class="tdesc" style="margin-top:7px"><a href="https://www.canada.ca/en/employment-social-development/programs/canadian-apprenticeship-strategy/build-service.html" target="_blank" rel="noopener">Build Canada Apprenticeship Service</a> — announced employer incentive; verify whether applications have opened.</div>'+
+    '<div class="tdesc" style="margin-top:7px"><a href="https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/deductions-credits-expenses/line-41200-investment-tax-credit/apprenticeship-job-creation-tax-credit.html" target="_blank" rel="noopener">CRA Apprenticeship Job Creation Tax Credit</a> — check the eligible apprentice, wage and tax-filing rules.</div>'+
+    '<div class="small" style="margin-top:10px">These are routes to investigate, not promises of funding. The lender or program administrator confirms eligible costs, terms and approval.</div></section>';
+}
+function handleConstructionTradeChange(target){
+  if(!target||target.id!=='constructionTrade')return;
+  writeConstructionTrade(target.value);
+  renderSectorGuide(currentRev());
+}
+function renderSectorGuide(rev) {
+  var id=document.getElementById('biz').value;
+  var p=businessProfiles[id];
+  var host=document.getElementById('sectorGuide');
+  if(!host) return;
+  if(!p){host.innerHTML='';return;}
+  if(id==='franchise'){renderFranchiseGuide(p);return;}
+  var fundingGuide=id==='construction'?constructionFundingGuideHtml():'';
+  var cards=p.opportunities.map(function(item){
+    return '<div class="unlock"><b>'+esc(item[0])+'</b><br>'+esc(item[1])+'</div>';
+  }).join('');
+  var assetPrice=p.assetExample||25000;
+  host.innerHTML=fundingGuide+'<div class="unlock next"><b>'+esc(p.title)+'</b><br>'+esc(p.summary)+
+    '<div style="margin-top:10px"><b>Sector-specific funding routes</b></div>'+cards+
+    '<div class="unlock" style="margin-top:10px"><b>Plan a '+esc(p.assetLabel||'business asset')+' purchase</b><br><span class="small">Try different purchase prices and down payments to see an estimated monthly payment.</span>'+
+    '<div class="pl-grid" style="margin-top:10px">'+
+    '<div class="pl-field"><label for="sectorAssetPrice">Purchase price</label><div class="pl-value" id="sectorAssetPriceDisplay">'+money(assetPrice)+'</div><input class="pl-range-input" id="sectorAssetPrice" type="range" min="5000" max="500000" step="5000" value="'+assetPrice+'"><div class="pl-number-row"><span class="pl-hint">Exact amount</span><input id="sectorAssetPriceExact" type="number" min="5000" max="500000" step="1000" value="'+assetPrice+'"></div></div>'+
+    '<div class="pl-field"><label for="sectorDownPct">Down payment</label><div class="pl-value" id="sectorDownDisplay">20% · '+money(assetPrice*0.2)+'</div><input class="pl-range-input" id="sectorDownPct" type="range" min="0" max="50" step="5" value="20"><div class="pl-range-labels"><span>0%</span><span>50%</span></div></div>'+
+    '<div class="pl-field"><label for="sectorRate">Illustrative annual interest rate (%)</label><input id="sectorRate" type="number" min="0" max="30" step="0.25" value="10"></div>'+
+    '<div class="pl-field"><label for="sectorTerm">Repayment term</label><select id="sectorTerm"><option value="36">36 months</option><option value="48">48 months</option><option value="60" selected>60 months</option><option value="72">72 months</option><option value="84">84 months</option><option value="96">96 months</option><option value="120">120 months</option></select></div></div>'+
+    '<div class="pl-metrics" style="margin-top:10px"><div class="pl-metric"><b id="sectorDownAmount">'+money(assetPrice*0.2)+'</b><span>Down payment</span></div><div class="pl-metric"><b id="sectorFinanced">'+money(assetPrice*0.8)+'</b><span>Amount financed</span></div><div class="pl-metric"><b id="sectorMonthly">'+money(0)+'</b><span>Estimated monthly payment</span></div></div>'+
+    '<div class="small" style="margin-top:8px">Illustration only. The interest rate is an editable assumption, not a lender quote. Taxes, fees, insurance, maintenance, asset condition, security and lender approval are not included.</div></div>'+
+    '<div class="small" style="margin-top:8px">Your revenue level unlocks research and planning milestones only. It does not mean you qualify for a loan, grant or asset purchase. Confirm eligible costs, down payment, repayment terms and approval with the lender.</div></div>';
+  updateSectorAssetCalc();
+}
+
+function franchiseInvestmentText(b){
+  if(b.investmentLow===null||b.investmentLow===undefined) return 'Total project cost: contact franchisor / varies by opportunity';
+  if(b.investmentHigh===null||b.investmentHigh===undefined) return 'Total project cost: '+money(b.investmentLow)+'+';
+  return 'Total project cost: '+money(b.investmentLow)+'–'+money(b.investmentHigh);
+}
+function franchiseCashText(b){
+  if(b.cashLow===null||b.cashLow===undefined) return 'Published minimum cash requirement: contact franchisor';
+  if(b.cashHigh===null||b.cashHigh===undefined||b.cashHigh===b.cashLow) return 'Minimum liquid / unencumbered cash: '+money(b.cashLow);
+  return 'Published cash requirement: '+money(b.cashLow)+'–'+money(b.cashHigh);
+}
+function renderFranchiseGuide(p){
+  var host=document.getElementById('sectorGuide');
+  var cards=franchiseBrands.map(function(b){
+    var fee=b.fee===null||b.fee===undefined?'Not publicly stated':money(b.fee);
+    return '<div class="pcard"><div class="ptop"><span class="ptype">'+esc(b.segment)+'</span><span class="pamt">'+(b.fee===null||b.fee===undefined?'Fee varies':'Fee '+fee)+'</span></div>'+
+      '<div class="pname">'+esc(b.name)+'</div><div class="pnote"><b>'+esc(franchiseInvestmentText(b))+'</b><br>'+esc(franchiseCashText(b))+'<br>'+esc(b.capitalNote)+'</div>'+
+      '<a href="'+esc(b.url)+'" target="_blank" rel="noopener">Official franchise information</a>'+
+      '<div class="checked">Source: '+esc(b.source)+'. Checked '+esc(b.checked)+'. Confirm current terms directly with the franchisor.</div></div>';
+  }).join('');
+  var options=franchiseBrands.map(function(b){return '<option value="'+esc(b.id)+'">'+esc(b.name)+'</option>';}).join('');
+  host.innerHTML='<div class="unlock next"><b>'+esc(p.title)+'</b><br>'+esc(p.summary)+
+    '<div style="margin-top:10px"><b>Featured Canadian franchise brands</b></div><div class="small" style="margin:6px 0 10px"><a href="https://cfa.ca/lookforafranchise/" target="_blank" rel="noopener">Browse the Canadian Franchise Association directory for more brands and current opportunities</a></div>'+
+    '<div class="small" style="margin:6px 0 10px">A curated starting directory, not every franchise operating in Canada. Brand availability, territory openings and resale opportunities change. Amounts are indicative published figures in Canadian dollars—not quotes or guarantees.</div>'+
+    '<div class="pl-grid">'+cards+'</div>'+
+    '<div class="unlock" style="margin-top:12px"><b>Franchise capital and loan planner</b><br><span class="small">Choose a brand, enter the cash you can invest, and estimate the remaining capital gap. For brands without a published total cost, contact the franchisor for a current project budget.</span>'+
+    '<div class="pl-grid" style="margin-top:10px">'+
+    '<div class="pl-field"><label for="franchiseBrandChoice">Franchise brand</label><select id="franchiseBrandChoice">'+options+'</select></div>'+
+    '<div class="pl-field"><label for="franchiseAvailableCash">Your available investment cash</label><input id="franchiseAvailableCash" type="number" min="0" max="10000000" step="5000" value="150000"></div>'+
+    '<div class="pl-field"><label for="franchiseRate">Illustrative annual interest rate (%)</label><input id="franchiseRate" type="number" min="0" max="30" step="0.25" value="10"></div>'+
+    '<div class="pl-field"><label for="franchiseTerm">Illustrative repayment term</label><select id="franchiseTerm"><option value="36">36 months</option><option value="60">60 months</option><option value="84" selected>84 months</option><option value="120">120 months</option><option value="180">180 months</option></select></div></div>'+
+    '<div class="pl-metrics" style="margin-top:10px"><div class="pl-metric"><b id="franchiseCashGap">$0</b><span>Gap to minimum cash requirement</span></div><div class="pl-metric"><b id="franchiseLoanNeed">—</b><span>Illustrative capital still needed</span></div><div class="pl-metric"><b id="franchiseMonthly">—</b><span>Illustrative monthly payment</span></div></div>'+
+    '<div id="franchisePlannerNote" class="small" style="margin-top:8px"></div></div>'+
+    '<div class="unlock"><b>Funding routes and preparation</b></div>'+
+    p.opportunities.map(function(item){return '<div class="unlock"><b>'+esc(item[0])+'</b><br>'+esc(item[1])+'</div>';}).join('')+
+    '<div class="small" style="margin-top:8px">Revenue milestones in the roadmap unlock research, not eligibility. Franchisees may need substantial unencumbered cash, net worth and working capital. Do not use your full available cash as a down payment—keep a reserve for opening costs and slow months. Obtain the current provincial Franchise Disclosure Document and independent legal/accounting advice before signing.</div></div>';
+  updateFranchiseCalc();
+}
+function updateFranchiseCalc(){
+  var choice=document.getElementById('franchiseBrandChoice');
+  var cashEl=document.getElementById('franchiseAvailableCash');
+  var rateEl=document.getElementById('franchiseRate');
+  var termEl=document.getElementById('franchiseTerm');
+  if(!choice||!cashEl||!rateEl||!termEl) return;
+  var b=franchiseBrands.find(function(x){return x.id===choice.value;});
+  if(!b) return;
+  var cash=Math.max(0,Number(cashEl.value)||0);
+  var rate=Math.max(0,Math.min(30,Number(rateEl.value)||0));
+  var months=Math.max(1,Number(termEl.value)||84);
+  var cashGap=(b.cashLow===null||b.cashLow===undefined)?null:Math.max(0,b.cashLow-cash);
+  var gapEl=document.getElementById('franchiseCashGap');
+  var loanEl=document.getElementById('franchiseLoanNeed');
+  var monthlyEl=document.getElementById('franchiseMonthly');
+  var note=document.getElementById('franchisePlannerNote');
+  gapEl.textContent=cashGap===null?'Not published':money(cashGap);
+  if(b.investmentLow===null||b.investmentLow===undefined){
+    loanEl.textContent='Contact franchisor';
+    monthlyEl.textContent='Not available';
+    note.textContent='This brand does not publish a single total investment range. '+(cashGap===null?'A minimum cash requirement is not published either.':'Your entered cash is compared with the published minimum cash requirement only.')+' Request the specific location or territory cost, then confirm financing with a lender.';
+    return;
+  }
+  var estimate=b.investmentHigh===null||b.investmentHigh===undefined?b.investmentLow:(b.investmentLow+b.investmentHigh)/2;
+  var principal=Math.max(0,estimate-cash);
+  var monthlyRate=rate/1200;
+  var payment=monthlyRate===0?principal/months:principal*monthlyRate/(1-Math.pow(1+monthlyRate,-months));
+  loanEl.textContent=money(principal);
+  monthlyEl.textContent=money(payment);
+  note.textContent='Planner uses the midpoint of the published investment range'+(b.investmentHigh===null||b.investmentHigh===undefined?' (minimum published cost)':'')+' and subtracts your entered cash. It is not a lender offer or a recommended borrowing amount. The cash-gap figure compares your cash only with the brand’s stated minimum cash requirement; additional working capital, fees, taxes and contingency may be needed. Monthly payment assumes a fully amortizing loan at your editable rate and term; actual franchise financing may be structured differently.';
+}
+function updateSectorAssetCalc() {
+  var priceEl=document.getElementById('sectorAssetPrice');
+  var downEl=document.getElementById('sectorDownPct');
+  var rateEl=document.getElementById('sectorRate');
+  var termEl=document.getElementById('sectorTerm');
+  if(!priceEl||!downEl||!rateEl||!termEl) return;
+  var price=Math.max(0,Number(priceEl.value)||0);
+  var pct=Math.max(0,Math.min(50,Number(downEl.value)||0));
+  var rate=Math.max(0,Math.min(30,Number(rateEl.value)||0));
+  var months=Math.max(1,Number(termEl.value)||60);
+  var down=price*pct/100;
+  var principal=Math.max(0,price-down);
+  var monthlyRate=rate/1200;
+  var payment=monthlyRate===0?principal/months:principal*monthlyRate/(1-Math.pow(1+monthlyRate,-months));
+  document.getElementById('sectorAssetPriceDisplay').textContent=money(price);
+  document.getElementById('sectorDownDisplay').textContent=pct+'% · '+money(down);
+  document.getElementById('sectorDownAmount').textContent=money(down);
+  document.getElementById('sectorFinanced').textContent=money(principal);
+  document.getElementById('sectorMonthly').textContent=money(payment);
+  var exact=document.getElementById('sectorAssetPriceExact');
+  if(exact && document.activeElement!==exact) exact.value=price;
+}
+document.getElementById('sectorGuide').addEventListener('input',function(e){
+  if(e.target.id==='sectorAssetPrice'){
+    var exact=document.getElementById('sectorAssetPriceExact'); if(exact) exact.value=e.target.value;
+  } else if(e.target.id==='sectorAssetPriceExact'){
+    var range=document.getElementById('sectorAssetPrice');
+    if(range) range.value=Math.max(Number(range.min),Math.min(Number(range.max),Number(e.target.value)||Number(range.min)));
+  }
+  if(e.target.id && e.target.id.indexOf('franchise')===0) updateFranchiseCalc();
+  updateSectorAssetCalc();
+});
+document.getElementById('sectorGuide').addEventListener('change',function(e){
+  if(e.target && e.target.id==='constructionTrade'){handleConstructionTradeChange(e.target);return;}
+  updateSectorAssetCalc();updateFranchiseCalc();
+});
+
+function journeyPurposeLabel(){var el=document.getElementById('journeyPurpose');return el&&el.selectedIndex>=0?el.options[el.selectedIndex].text:'your business goal';}
+function journeyPurposeAdvice(){var id=document.getElementById('biz').value;var map={
+equipment:'Start by collecting a supplier quote and comparing equipment or vehicle financing. Check whether the asset can secure the loan.',
+working:'Prepare a 13-week cash-flow forecast, a list of upcoming bills and a record of customer payments due. Ask which working-capital costs the lender will fund.',
+materials:'Gather signed contracts or purchase orders, supplier quotes, job budgets and the dates you expect customers to pay.',
+hire:'Prepare the role, wage budget and hiring timeline. Check current federal and provincial hiring incentives before relying on them.',
+expand:'Build a project budget with quotes, lease details, permits and a forecast showing how the expansion will repay its costs.',
+startup:'Prepare a business plan, startup budget and cash contribution estimate. For a franchise, request current disclosure and total project costs.',
+unsure:'Start with the no-minimum-revenue options and your industry guide, then compare what documents each program asks for.'
+};return map[journeyPurpose]||map.unsure;}
+function fundingPurposeTerms(){
+  var map={
+    equipment:['equipment','vehicle','truck','trailer','tool','machinery','computer','software','asset','chair','station','kitchen','refrigeration'],
+    working:['working capital','cash flow','operating','payroll','inventory','line of credit','bills','materials','fuel'],
+    materials:['materials','inventory','stock','supplies','working capital','purchase'],
+    hire:['hire','staff','employee','apprentice','payroll','wage','training'],
+    expand:['leasehold','renovation','renovate','expansion','location','property','fit-out','construction'],
+    startup:['startup','start-up','franchise','buy a business','new business','entrepreneur']
+  };
+  return map[journeyPurpose]||[];
+}
+function matchFundingPrograms(rev){
+  var target=Math.max(0,Number(document.getElementById('fundingTarget').value)||0);
+  var terms=fundingPurposeTerms();
+  var candidates=programs.filter(fits).map(function(p){
+    var text=(p.name+' '+p.note+' '+(p.milestoneNote||'')).toLowerCase();
+    var hits=terms.filter(function(term){return text.indexOf(term)>=0;}).length;
+    var exact=p.businesses.indexOf(document.getElementById('biz').value)>=0?5:0;
+    var always=isAlwaysAvailable(p);
+    var at=programAt(p);
+    var reached=always||rev>=at;
+    var amount=p.max>0?p.max:null;
+    var score=exact+hits*2+(always?3:0)+(reached?3:0);
+    if(target>0&&amount!==null) score+=amount>=target?2:-1;
+    if(p.type==='tip') score-=2;
+    return {program:p,score:score,reached:reached,at:at,hits:hits};
+  });
+  candidates.sort(function(a,b){return b.score-a.score;});
+  var selected=candidates.slice(0,4);
+  if(!selected.length)return '<div class="unlock">No matching records are loaded yet. Please try again in a moment.</div>';
+  return selected.map(function(item){
+    var p=item.program;
+    var status=item.reached?'Available to explore now':'Published revenue marker: '+money(item.at)+' annual revenue';
+    return '<div class="pcard"><div class="ptop"><span class="ptype">'+typeLabel(p)+'</span><span class="pamt">'+amountText(p)+'</span></div>'+
+      '<div class="pname">'+esc(p.name)+'</div><div class="pnote">'+esc(p.note)+'</div>'+
+      '<div class="pmax">'+esc(status)+' · Match strength is a relevance sort, not an eligibility result.</div>'+
+      '<a href="'+esc(p.url)+'" target="_blank" rel="noopener">Review official requirements</a>'+
+      '<div class="checked">Last checked '+esc(p.checked||'date not listed')+'. Verify current terms with the provider.</div></div>';
+  }).join('');
+}
+function growthPlanHtml(rev){
+  var id=document.getElementById('biz').value;
+  var profile=businessProfiles[id]||{};
+  var amount=Math.max(0,Number(document.getElementById('fundingTarget').value)||0);
+  var purpose=journeyPurposeLabel();
+  var steps=[
+    ['Define the project and amount','Write down exactly what the money will pay for: '+purpose.toLowerCase()+'. Target amount: '+(amount?money(amount):'not entered')+'. Separate one-time costs from ongoing expenses.'],
+    ['Collect proof of the cost','Get current supplier quotes, contractor estimates, franchise disclosure information or a written project budget. Confirm which costs the program or lender will finance.'],
+    ['Prepare business financial records','Gather recent business bank statements, year-to-date profit and loss, balance sheet, tax filings and a monthly cash-flow forecast. Use the documents the provider actually requests.'],
+    ['Check your repayment capacity','List existing loan and lease payments, taxes, payroll and operating costs. Stress-test the plan if sales are lower or costs rise. Do not rely on gross revenue alone.'],
+    ['Compare providers before applying','Check eligibility, minimum time in business, credit requirements, collateral, fees, repayment frequency, total repayment and any personal guarantee. Confirm terms directly before signing.']
+  ];
+  if(profile.focus&&profile.focus.length){
+    steps.push(['Sector-specific preparation',profile.focus[0]]);
+  }
+  if(id==='franchise')steps.push(['Review the franchise disclosure','Request the current provincial Franchise Disclosure Document and have it reviewed independently before paying a deposit or signing.']);
+  return '<div class="unlock next"><b>Suggested plan for '+esc(document.getElementById('biz').options[document.getElementById('biz').selectedIndex].text)+'</b><br><span class="small">Revenue entered: '+money(rev)+' · Funding purpose: '+esc(purpose)+'. This plan organizes preparation; it does not confirm eligibility.</span></div>'+
+    steps.map(function(step,i){return '<label class="cj-mission" style="display:flex;gap:10px;align-items:flex-start;margin-top:8px"><input type="checkbox" style="margin-top:3px;accent-color:#59dfc2;flex:none"><span><b>Step '+(i+1)+': '+esc(step[0])+'</b><br><span class="small">'+esc(step[1])+'</span></span></label>';}).join('')+
+    '<div class="small" style="margin-top:10px">Your checkmarks stay on this page only and may reset if you reload.</div>';
+}
+function renderDecisionTools(rev){
+  var matches=document.getElementById('fundingMatches');
+  var plan=document.getElementById('growthActionPlan');
+  if(matches)matches.innerHTML=matchFundingPrograms(rev);
+  if(plan)plan.innerHTML=growthPlanHtml(rev);
+}
+function updateJourneySummary(rev){var host=document.getElementById('journeySummary');if(!host)return;var biz=document.getElementById('biz'),label=biz.options[biz.selectedIndex]?biz.options[biz.selectedIndex].text:'your business';var active=tierForRevenue(rev);host.innerHTML='<div class="journey-stephead"><div class="journey-num">✓</div><div><h3>Your funding map is ready</h3><p>'+esc(label)+' · '+esc(journeyPurposeLabel())+'</p></div></div><strong>First practical move:</strong> '+esc(journeyPurposeAdvice())+'<div class="journey-nudge">At '+money(rev)+' annual revenue, the map below separates routes available to explore now from published revenue benchmarks you have not reached yet. Reaching a benchmark does not guarantee approval.</div>';renderDecisionTools(rev);}
+function render(rev,celebrate){var ts=categoryTiers(),active=tierForRevenue(rev),idx=ts.findIndex(function(t){return t.id===active.id;});document.getElementById("revText").textContent=money(rev);document.getElementById("level").innerHTML="<b>"+esc(active.name)+"</b> · Planning marker "+(idx+1)+" of 4";var dots="";ts.forEach(function(t,i){var cls=rev>=t.threshold?"done":(i===idx+1?"now":"");dots+='<div class="milestone '+cls+'"><div class="dot">'+(i+1)+'</div><b>'+esc(t.name)+'</b><span>'+(t.threshold<=0?'No minimum':money(t.threshold))+'</span></div>';});document.getElementById("path").innerHTML=dots;renderSectorGuide(rev);var shown=programs.filter(fits),always=shown.filter(isAlwaysAvailable),milestonePrograms=shown.filter(function(p){return !isAlwaysAvailable(p);}),newly=[],crossed=[];if(celebrate&&rev>lastRev){for(var n=0;n<milestonePrograms.length;n++){var at=programAt(milestonePrograms[n]);if(at>lastRev&&at<=rev)newly.push(milestonePrograms[n]);}for(var q=0;q<ts.length;q++){if(ts[q].threshold>lastRev&&ts[q].threshold<=rev)crossed.push(ts[q]);}}if(newly.length)openTiers[tierOf(newly[0])]=true;var out="";for(var t=0;t<ts.length;t++)out+=tierHtml(ts[t],milestonePrograms,rev);if(always.length){out+='<div class="tier" style="border-color:#8fe6ff;background:rgba(143,230,255,.08)"><div class="tbody"><div class="tlabel">Available to explore at any stage</div><div class="tdesc">These programs and resources do not have a published annual-revenue unlock threshold. Their own eligibility rules still apply.</div>';for(var av=0;av<always.length;av++)out+=cardHtml(always[av]);out+='</div></div>';}document.getElementById("chest").innerHTML=out;var nextAt=null;for(var k=0;k<milestonePrograms.length;k++){var a=programAt(milestonePrograms[k]);if(rev<a&&(nextAt===null||a<nextAt.at))nextAt={at:a,name:milestonePrograms[k].name};}var extra='<div class="unlock"><b>Published financing criteria</b><br>BDC publishes $100,000 annual revenue for its up-to-$100,000 product and $250,000 for its larger $100,000–$350,000 product. BDC also screens for credit, profitability and operating history. Driven and Journey Capital publish $120,000 annual revenue benchmarks; Merchant Growth publishes at least $10,000 monthly revenue and more than 6 months in business. The Canada Small Business Financing Program has no published minimum revenue threshold: most Canadian start-ups and existing small businesses with gross annual revenue up to $10 million may apply, subject to eligible-use rules and lender approval. These are screening criteria, not approval promises.</div>';extra+='<div class="unlock">'+focus(rev)+'</div>';if(nextAt)extra+='<div class="unlock next"><b>Next funding route at '+money(nextAt.at)+':</b> '+esc(nextAt.name)+'. '+money(nextAt.at-rev)+' more in yearly revenue.</div>';else extra+='<div class="unlock next"><b>You have reached the top of this map.</b> Use the loan calculator to test the repayment cost of your next investment.</div>';document.getElementById("extra").innerHTML=extra;if(journeyRevealed)updateJourneySummary(rev);if(crossed.length){burst();showPop('Milestone reached: '+esc(crossed.map(function(t){return t.name;}).join(' and '))+'!');}else if(newly.length){burst();showPop('A published funding benchmark is now within reach!');}lastRev=rev;}
+
+
+function setJourneyStep(step){
+  var panels=['journeyBusiness','journeyNeed','journeyRevenue'];
+  document.getElementById('journeyWelcome').style.display=step===0?'block':'none';
+  panels.forEach(function(id,i){var el=document.getElementById(id);el.classList.toggle('active',i===step-1);});
+  var bars=document.querySelectorAll('#journeyProgress span');
+  bars.forEach(function(el,i){el.className=i<step?'done':(i===step-1?'active':'');});
+  document.getElementById('journeyProgress').style.display=step===0?'none':'flex';
+  document.getElementById('journeyResults').classList.toggle('show',step===4);
+  if(step===4){journeyRevealed=true;render(currentRev(),false);updateJourneySummary(currentRev());}
+  if(step>0&&step<4){journeyRevealed=false;document.getElementById('journeyResults').classList.remove('show');}
+}
+document.getElementById('journeyStart').addEventListener('click',function(){setJourneyStep(1);});
+document.getElementById('journeyBusinessNext').addEventListener('click',function(){setJourneyStep(2);});
+document.getElementById('journeyNeedBack').addEventListener('click',function(){setJourneyStep(1);});
+document.getElementById('journeyNeedNext').addEventListener('click',function(){journeyPurpose=document.getElementById('journeyPurpose').value;setJourneyStep(3);});
+document.getElementById('fundingTarget').addEventListener('input',function(){if(journeyRevealed)renderDecisionTools(currentRev());});
+document.getElementById('journeyRevenueBack').addEventListener('click',function(){setJourneyStep(2);});
+document.getElementById('journeyReveal').addEventListener('click',function(){journeyPurpose=document.getElementById('journeyPurpose').value;setJourneyStep(4);burst();showPop('Your funding map is ready!');});
+document.getElementById('journeyRestart').addEventListener('click',function(){setJourneyStep(1);});
+
+var bar = document.getElementById('rev_s');
+var box = document.getElementById('rev');
+
+function currentRev() { return parseFloat(bar.value); }
+
+bar.addEventListener('input', function () {
+  box.value = bar.value;
+  render(parseFloat(bar.value), true);
+});
+box.addEventListener('change', function () {
+  var v = Math.max(0, Math.min(1000000, Math.round((parseFloat(box.value) || 0) / 1000) * 1000));
+  box.value = v;
+  bar.value = v;
+  render(v, true);
+});
+
+document.getElementById('biz').addEventListener('change', function () {
+  lastRev = currentRev();
+  render(currentRev(), false);
+});
+
+document.getElementById('chest').addEventListener('input', function(e) {
+  var target=e.target;
+  if(!target) return;
+  if(target.id==='plCredit') document.getElementById('plCreditValue').textContent=target.value;
+  if(target.id==='plAsk') document.getElementById('plAskValue').textContent=money(Number(target.value));
+  if(target.id==='plResultAsk') {
+    document.getElementById('plAsk').value=target.value;
+    document.getElementById('plAskValue').textContent=money(Number(target.value));
+    var latestRevenue=plVal('plRev4'), latestCash=plVal('plCash');
+    updateFundingTarget(latestRevenue,Number(target.value),latestCash);
+  }
+  if(target.id && target.id.endsWith('_range')) {
+    var base=target.id.slice(0,-6), number=document.getElementById(base), display=document.getElementById(base+'_display');
+    if(number) number.value=target.value;
+    if(display) display.textContent=(base==='plYears'||base==='plMonths')?Number(target.value).toLocaleString('en-CA')+(base==='plYears'?' years':' months'):money(Number(target.value));
+  } else if(target.type==='number' && target.id.indexOf('pl')===0) {
+    var slider=document.getElementById(target.id+'_range'), display=document.getElementById(target.id+'_display');
+    if(slider && target.value!=='') {
+      var v=Math.max(Number(slider.min),Math.min(Number(slider.max),Number(target.value)));
+      slider.value=v;
+      if(display) display.textContent=(target.id==='plYears'||target.id==='plMonths')?Number(v).toLocaleString('en-CA')+(target.id==='plYears'?' years':' months'):money(v);
+    }
+  }
+});
+document.getElementById('chest').addEventListener('click', function (e) {
+  var target=e.target;
+  var control=target && target.closest ? target.closest('#plReveal,#plEdit,#plRestart,[data-pl-next],[data-pl-prev]') : target;
+  if(control && control.id==='plReveal'){plDashboard();return;}
+  if(control && control.id==='plEdit'){document.getElementById('plResult').classList.remove('show');plShowStep(0);return;}
+  if(control && control.id==='plRestart'){document.getElementById('plResult').classList.remove('show');plShowStep(0);return;}
+  var next=control && control.getAttribute ? control.getAttribute('data-pl-next') : null;
+  var prev=control && control.getAttribute ? control.getAttribute('data-pl-prev') : null;
+  if(next!==null && next!==undefined){plShowStep(Number(next));return;}
+  if(prev!==null && prev!==undefined){plShowStep(Number(prev));return;}
+  var head = e.target.closest ? e.target.closest('.thead') : null;
+  if (!head) return;
+  var id = head.getAttribute('data-tier');
+  if (!id) return;
+  openTiers[id] = !openTiers[id];
+  render(currentRev(), false);
+});
+
+fetch('programs.json')
+  .then(function (r) { return r.json(); })
+  .then(function (d) {
+    programs = d.programs;
+    businesses = d.businesses;
+    businessProfiles = d.businessProfiles || {};
+    franchiseBrands = d.franchiseBrands || [];
+    var sel = document.getElementById('biz');
+    for (var i = 0; i < businesses.length; i++) {
+      var o = document.createElement('option');
+      o.value = businesses[i].id;
+      o.textContent = businesses[i].label;
+      sel.appendChild(o);
+    }
+    render(5000, false);
+    setJourneyStep(0);
+  })
+  .catch(function () {
+    document.getElementById('chest').innerHTML = '<div class="unlock">Could not load the program list. If you opened this file straight from your computer, open it through the live website instead.</div>';
+  });
 </script>
 
 </body>
