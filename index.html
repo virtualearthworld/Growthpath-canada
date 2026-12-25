@@ -252,6 +252,9 @@
   .profile-unknown input{accent-color:#59dfc2}
   .profile-summary{padding:11px;border-radius:10px;background:#10223d;border:1px solid #526b99;color:#dce8ff;font-size:.78rem;line-height:1.5;margin-bottom:10px}
   .profile-summary strong{color:#9fffe5}
+  #journeyReveal:disabled{opacity:.45;cursor:not-allowed;filter:grayscale(.5)}
+  .revenue-tier-card.locked{opacity:.55;filter:saturate(.45)}
+
   /* Revenue slider beside a clear four-tier progression */
   .revenue-layout{display:grid;grid-template-columns:minmax(0,.88fr) minmax(0,1.12fr);gap:16px;align-items:stretch;margin-top:10px}
   .revenue-control,.revenue-tiers{min-width:0;padding:16px;border-radius:16px;background:linear-gradient(155deg,rgba(26,45,78,.96),rgba(15,29,55,.96));border:1px solid #526b99}
@@ -910,7 +913,7 @@ function renderDecisionTools(rev){
   if(plan)plan.innerHTML=growthPlanHtml(rev);
 }
 function updateJourneySummary(rev){var host=document.getElementById('journeySummary');if(!host)return;var biz=document.getElementById('biz'),label=biz.options[biz.selectedIndex]?biz.options[biz.selectedIndex].text:'your business';var active=tierForRevenue(profileTierRevenue());host.innerHTML='<div class="journey-stephead"><div class="journey-num">✓</div><div><h3>Your funding map is ready</h3><p>'+esc(label)+' · '+esc(journeyPurposeLabel())+'</p></div></div><strong>First practical move:</strong> '+esc(journeyPurposeAdvice())+'<div class="journey-nudge">Your projected full-year revenue is '+money(rev)+'. The funding map uses that projection to sort published screening markers; the profile tier also considers your two completed revenue years. Credit and year-to-date figures provide context, not an approval score.</div>';renderDecisionTools(rev);}
-function render(rev,celebrate){var profileRevenue=profileTierRevenue(),ts=categoryTiers(),active=tierForRevenue(profileRevenue),idx=ts.findIndex(function(t){return t.id===active.id;});document.getElementById("level").innerHTML='<span class="revenue-current-label">CURRENT STAGE</span><strong>'+["Copper","Silver","Gold","Diamond"][idx]+'</strong>';var dots="";ts.forEach(function(t,i){var state=i<idx?"reached":(i===idx?"current":"upcoming"),label=["Copper","Silver","Gold","Diamond"][i]||t.name,glyph=["🟤","🥈","🥇","💎"][i]||"★";dots+='<div class="revenue-tier-card '+state+'"><div class="revenue-tier-icon">'+glyph+'</div><div class="revenue-tier-copy"><b>'+label+'</b><span>'+(t.threshold<=0?'Starting point':'Profile reference: '+money(t.threshold))+'</span><small>'+esc(t.name)+'</small></div><div class="revenue-tier-status">'+(state==="current"?"YOU ARE HERE":(state==="reached"?"REACHED":"UP NEXT"))+'</div></div>';});document.getElementById("path").innerHTML=dots;renderSectorGuide(rev);var shown=programs.filter(fits),always=shown.filter(isAlwaysAvailable),milestonePrograms=shown.filter(function(p){return !isAlwaysAvailable(p);}),newly=[],crossed=[];if(celebrate&&rev>lastRev){for(var n=0;n<milestonePrograms.length;n++){var at=programAt(milestonePrograms[n]);if(at>lastRev&&at<=rev)newly.push(milestonePrograms[n]);}for(var q=0;q<ts.length;q++){if(ts[q].threshold>lastRev&&ts[q].threshold<=rev)crossed.push(ts[q]);}}if(newly.length)openTiers[tierOf(newly[0])]=true;var out="";for(var t=0;t<ts.length;t++)out+=tierHtml(ts[t],milestonePrograms,rev);if(always.length){out+='<div class="tier" style="border-color:#8fe6ff;background:rgba(143,230,255,.08)"><div class="tbody"><div class="tlabel">Available to explore at any stage</div><div class="tdesc">These programs and resources do not have a published annual-revenue unlock threshold. Their own eligibility rules still apply.</div>';for(var av=0;av<always.length;av++)out+=cardHtml(always[av]);out+='</div></div>';}document.getElementById("chest").innerHTML=out;var nextAt=null;for(var k=0;k<milestonePrograms.length;k++){var a=programAt(milestonePrograms[k]);if(rev<a&&(nextAt===null||a<nextAt.at))nextAt={at:a,name:milestonePrograms[k].name};}var extra='<div class="unlock"><b>Published financing criteria</b><br>BDC publishes $100,000 annual revenue for its up-to-$100,000 product and $250,000 for its larger $100,000–$350,000 product. BDC also screens for credit, profitability and operating history. Driven and Journey Capital publish $120,000 annual revenue benchmarks; Merchant Growth publishes at least $10,000 monthly revenue and more than 6 months in business. The Canada Small Business Financing Program has no published minimum revenue threshold: most Canadian start-ups and existing small businesses with gross annual revenue up to $10 million may apply, subject to eligible-use rules and lender approval. These are screening criteria, not approval promises.</div>';extra+='<div class="unlock">'+focus(rev)+'</div>';if(nextAt)extra+='<div class="unlock next"><b>Next funding route at '+money(nextAt.at)+':</b> '+esc(nextAt.name)+'. '+money(nextAt.at-rev)+' more in yearly revenue.</div>';else extra+='<div class="unlock next"><b>You have reached the top of this map.</b> Use the loan calculator to test the repayment cost of your next investment.</div>';document.getElementById("extra").innerHTML=extra;if(journeyRevealed)updateJourneySummary(rev);if(crossed.length){burst();showPop('Milestone reached: '+esc(crossed.map(function(t){return t.name;}).join(' and '))+'!');}else if(newly.length){burst();showPop('A published funding benchmark is now within reach!');}lastRev=rev;}
+function render(rev,celebrate){var complete=financialProfileComplete();if(!complete){rev=-1;openTiers={};}var profileRevenue=complete?profileTierRevenue():-1,ts=categoryTiers(),active=tierForRevenue(profileRevenue),idx=ts.findIndex(function(t){return t.id===active.id;});document.getElementById("level").innerHTML='<span class="revenue-current-label">'+(complete?'CURRENT STAGE':'PROFILE INCOMPLETE')+'</span><strong>'+(complete?["Copper","Silver","Gold","Diamond"][idx]:"Complete all inputs")+'</strong>';var dots="";ts.forEach(function(t,i){var state=!complete?"locked":(i<idx?"reached":(i===idx?"current":"upcoming")),label=["Copper","Silver","Gold","Diamond"][i]||t.name,glyph=["🟤","🥈","🥇","💎"][i]||"★";dots+='<div class="revenue-tier-card '+state+'"><div class="revenue-tier-icon">'+glyph+'</div><div class="revenue-tier-copy"><b>'+label+'</b><span>'+(t.threshold<=0?'Starting point':'Profile reference: '+money(t.threshold))+'</span><small>'+esc(t.name)+'</small></div><div class="revenue-tier-status">'+(!complete?"COMPLETE PROFILE":(state==="current"?"YOU ARE HERE":(state==="reached"?"REACHED":"UP NEXT")))+'</div></div>';});document.getElementById("path").innerHTML=dots;renderSectorGuide(complete?rev:0);var shown=programs.filter(fits),always=shown.filter(isAlwaysAvailable),milestonePrograms=shown.filter(function(p){return !isAlwaysAvailable(p);}),newly=[],crossed=[];if(celebrate&&rev>lastRev){for(var n=0;n<milestonePrograms.length;n++){var at=programAt(milestonePrograms[n]);if(at>lastRev&&at<=rev)newly.push(milestonePrograms[n]);}for(var q=0;q<ts.length;q++){if(ts[q].threshold>lastRev&&ts[q].threshold<=rev)crossed.push(ts[q]);}}if(newly.length)openTiers[tierOf(newly[0])]=true;var out="";for(var t=0;t<ts.length;t++)out+=tierHtml(ts[t],milestonePrograms,rev);if(always.length){out+='<div class="tier" style="border-color:#8fe6ff;background:rgba(143,230,255,.08)"><div class="tbody"><div class="tlabel">Available to explore at any stage</div><div class="tdesc">These programs and resources do not have a published annual-revenue unlock threshold. Their own eligibility rules still apply.</div>';for(var av=0;av<always.length;av++)out+=cardHtml(always[av]);out+='</div></div>';}document.getElementById("chest").innerHTML=out;var nextAt=null;for(var k=0;k<milestonePrograms.length;k++){var a=programAt(milestonePrograms[k]);if(rev<a&&(nextAt===null||a<nextAt.at))nextAt={at:a,name:milestonePrograms[k].name};}var extra='<div class="unlock"><b>Published financing criteria</b><br>BDC publishes $100,000 annual revenue for its up-to-$100,000 product and $250,000 for its larger $100,000–$350,000 product. BDC also screens for credit, profitability and operating history. Driven and Journey Capital publish $120,000 annual revenue benchmarks; Merchant Growth publishes at least $10,000 monthly revenue and more than 6 months in business. The Canada Small Business Financing Program has no published minimum revenue threshold: most Canadian start-ups and existing small businesses with gross annual revenue up to $10 million may apply, subject to eligible-use rules and lender approval. These are screening criteria, not approval promises.</div>';extra+='<div class="unlock">'+focus(rev)+'</div>';if(nextAt)extra+='<div class="unlock next"><b>Next funding route at '+money(nextAt.at)+':</b> '+esc(nextAt.name)+'. '+money(nextAt.at-rev)+' more in yearly revenue.</div>';else extra+='<div class="unlock next"><b>You have reached the top of this map.</b> Use the loan calculator to test the repayment cost of your next investment.</div>';document.getElementById("extra").innerHTML=extra;if(journeyRevealed)updateJourneySummary(rev);if(crossed.length){burst();showPop('Milestone reached: '+esc(crossed.map(function(t){return t.name;}).join(' and '))+'!');}else if(newly.length){burst();showPop('A published funding benchmark is now within reach!');}lastRev=rev;}
 
 
 function showFundingScreen(id){
@@ -953,6 +956,7 @@ document.addEventListener('click',function(e){
 });
 
 function setJourneyStep(step){
+  if(step===4&&!financialProfileComplete()){showPop('Complete all four revenue sliders and your credit-score choice first.');return;}
   var panels=['journeyBusiness','journeyNeed','journeyRevenue'];
   document.getElementById('journeyWelcome').style.display=step===0?'block':'none';
   panels.forEach(function(id,i){var el=document.getElementById(id);el.classList.toggle('active',i===step-1);});
@@ -969,17 +973,23 @@ document.getElementById('journeyNeedBack').addEventListener('click',function(){s
 document.getElementById('journeyNeedNext').addEventListener('click',function(){journeyPurpose=document.getElementById('journeyPurpose').value;setJourneyStep(3);});
 document.getElementById('fundingTarget').addEventListener('input',function(){if(journeyRevealed)renderDecisionTools(currentRev());});
 document.getElementById('journeyRevenueBack').addEventListener('click',function(){setJourneyStep(2);});
-document.getElementById('journeyReveal').addEventListener('click',function(){journeyPurpose=document.getElementById('journeyPurpose').value;setJourneyStep(4);burst();showPop('Your funding map is ready!');});
+document.getElementById('journeyReveal').addEventListener('click',function(){if(!financialProfileComplete()){showPop('Complete all four revenue sliders and your credit-score choice first.');return;}journeyPurpose=document.getElementById('journeyPurpose').value;setJourneyStep(4);burst();showPop('Your funding map is ready!');});
 document.getElementById('journeyRestart').addEventListener('click',function(){setJourneyStep(1);});
 document.getElementById('fundingPreviousStage').addEventListener('click',function(){setJourneyStep(3);});
 document.getElementById('fundingGuidanceBack').addEventListener('click',function(){showFundingScreen('fundingRouteScreen');});
 
 function profileNumber(id){return Math.max(0,Math.min(1000000,Number(document.getElementById(id).value)||0));}
 function currentRev(){return profileNumber('rev_projected');}
+var financialProfileTouched={rev_two_years:false,rev_last_year:false,rev_ytd:false,rev_projected:false,businessCreditScore:false};
+function financialProfileComplete(){
+  var revenueComplete=['rev_two_years','rev_last_year','rev_ytd','rev_projected'].every(function(id){return financialProfileTouched[id];});
+  var creditComplete=document.getElementById('businessCreditUnknown').checked||financialProfileTouched.businessCreditScore;
+  return revenueComplete&&creditComplete;
+}
 function profileTierRevenue(){
-  var values=[['rev_two_years',0.2],['rev_last_year',0.3],['rev_projected',0.5]],total=0,weight=0;
-  values.forEach(function(item){var v=profileNumber(item[0]);if(v>0){total+=v*item[1];weight+=item[1];}});
-  return weight?total/weight:0;
+  var values=[['rev_two_years',0.2],['rev_last_year',0.3],['rev_projected',0.5]],total=0;
+  values.forEach(function(item){total+=profileNumber(item[0])*item[1];});
+  return total;
 }
 function updateFinancialProfile(celebrate){
   ['rev_two_years','rev_last_year','rev_ytd','rev_projected'].forEach(function(id){
@@ -993,16 +1003,23 @@ function updateFinancialProfile(celebrate){
   credit.disabled=unknown;
   document.getElementById('businessCreditValue').textContent=unknown?'Not entered':Number(credit.value).toLocaleString('en-CA');
   var ytd=profileNumber('rev_ytd'),projected=profileNumber('rev_projected');
+  var completed=['rev_two_years','rev_last_year','rev_ytd','rev_projected'].filter(function(id){return financialProfileTouched[id];}).length;
+  var complete=financialProfileComplete();
   var summary=document.getElementById('profileSummary');
-  summary.innerHTML='<strong>Revenue trend snapshot</strong><br>Two years ago: '+money(profileNumber('rev_two_years'))+' · Last year: '+money(profileNumber('rev_last_year'))+'<br>This year so far: '+money(ytd)+' · Expected full year: '+money(projected)+(projected>0&&ytd>projected?'<br><span style="color:#ffe28a">Your year-to-date figure is higher than your full-year projection. Check those entries.</span>':'');
+  summary.innerHTML='<strong>Revenue trend snapshot</strong><br>Two years ago: '+money(profileNumber('rev_two_years'))+' · Last year: '+money(profileNumber('rev_last_year'))+'<br>This year so far: '+money(ytd)+' · Expected full year: '+money(projected)+(projected>0&&ytd>projected?'<br><span style="color:#ffe28a">Your year-to-date figure is higher than your full-year projection. Check those entries.</span>':'')+'<br><strong>Profile completion: '+completed+'/4 revenue sliders</strong> · Credit: '+(unknown?'I don\'t know':(financialProfileTouched.businessCreditScore?'entered':'move the score slider'))+(complete?'<br><strong>All profile inputs completed. Your funding tiers can now be assessed.</strong>':'<br>Complete all four revenue sliders and enter your credit score or select “I don\'t know” to unlock tier assessment.');
+  var reveal=document.getElementById('journeyReveal');
+  reveal.disabled=!complete;
+  reveal.title=complete?'Show your funding map':'Complete all four revenue sliders and the credit-score choice first';
   render(currentRev(),!!celebrate);
 }
 ['rev_two_years','rev_last_year','rev_ytd','rev_projected'].forEach(function(id){
   document.getElementById(id).addEventListener('input',function(e){
+    financialProfileTouched[id]=true;
     document.getElementById(id+'_number').value=e.target.value;
     updateFinancialProfile(true);
   });
   document.getElementById(id+'_number').addEventListener('change',function(e){
+    financialProfileTouched[id]=true;
     var v=Math.max(0,Math.min(1000000,Math.round((Number(e.target.value)||0)/1000)*1000));
     document.getElementById(id).value=v;
     e.target.value=v;
@@ -1010,7 +1027,9 @@ function updateFinancialProfile(celebrate){
   });
 });
 document.getElementById('businessCreditScore').addEventListener('input',function(){
+  financialProfileTouched.businessCreditScore=true;
   document.getElementById('businessCreditValue').textContent=Number(this.value).toLocaleString('en-CA');
+  updateFinancialProfile(false);
 });
 document.getElementById('businessCreditUnknown').addEventListener('change',function(){updateFinancialProfile(false);});
 
