@@ -206,7 +206,7 @@
     <input type="number" id="rev" min="5000" max="1000000" step="5000" value="5000">
   </div>
   <div class="small">Important: the slider does not calculate how much a lender will approve. Some programs have no minimum revenue threshold; others publish specific revenue, time-in-business, credit and profitability requirements.</div>
-  <div class="path milestone-path" id="path" aria-label="Four category-specific revenue milestones"></div>
+  <div class="path milestone-path" id="path" aria-label="Four category-specific revenue planning markers"></div>
   <div id="level" style="margin-top:8px"></div>
   <div id="sectorGuide" style="margin-top:12px"></div>
 </div>
@@ -506,93 +506,34 @@ function showPop(text) {
   setTimeout(function () { p.className = ''; }, 2600);
 }
 
-var constructionJourneyKey='growthpath-construction-journey-v1';
-var constructionTrades={
-  framing:{label:'Framing',asset:'work truck, trailer, compressor and framing tools',costs:'lumber, fasteners, labour and subcontractors'},
-  drywall:{label:'Drywall and mudding',asset:'drywall lift, panel cart, sprayer and work vehicle',costs:'board, compound, tape, delivery and finishing labour'},
-  electrical:{label:'Electrical',asset:'service vehicle, ladders, testing equipment and tools',costs:'wire, panels, devices, permits and licensed labour'},
-  plumbing:{label:'Plumbing',asset:'service vehicle, pipe tools, drain equipment and inventory',costs:'pipe, fixtures, fittings, permits and labour'},
-  flooring:{label:'Flooring and tiling',asset:'van, tile saw, floor-prep and installation equipment',costs:'flooring, tile, adhesives, underlay and installation labour'},
-  hvac:{label:'HVAC',asset:'service vehicle, diagnostic tools and installation equipment',costs:'units, ductwork, parts, permits and technician labour'},
-  general:{label:'General contracting',asset:'work trucks, trailers, site equipment and project-management systems',costs:'subtrades, materials, deposits, insurance and project overhead'},
-  renovation:{label:'Renovations and extensions',asset:'work vehicle, scaffolding, demolition and renovation equipment',costs:'materials, permits, subcontractors and progress-payment timing'},
-  other:{label:'Other construction trade',asset:'trade-specific tools, equipment and work vehicle',costs:'materials, subcontractors and job labour'}
-};
-var constructionStages=[
-  {name:'Independent Trade',threshold:5000,tag:'Build your foundation'},
-  {name:'Established Contractor',threshold:50000,tag:'Prove reliable operations'},
-  {name:'Growing Construction Firm',threshold:150000,tag:'Prepare to expand'},
-  {name:'Major Contractor',threshold:400000,tag:'Scale with control'}
-];
-function readConstructionJourney(){
-  try{return JSON.parse(localStorage.getItem(constructionJourneyKey)||'{}')||{};}catch(e){return {};}
+var constructionTradeKey='growthpath-construction-trade-v1';
+function readConstructionTrade(){
+  try{var value=localStorage.getItem(constructionTradeKey);return constructionTrades[value]?value:'general';}catch(e){return 'general';}
 }
-function writeConstructionJourney(state){
-  try{localStorage.setItem(constructionJourneyKey,JSON.stringify(state));}catch(e){}
+function writeConstructionTrade(value){
+  if(!constructionTrades[value])return;
+  try{localStorage.setItem(constructionTradeKey,value);}catch(e){}
 }
-function constructionJourneyHtml(){
-  var state=readConstructionJourney();
-  var trade=state.trade||'general';
-  if(!constructionTrades[trade])trade='general';
-  var done=state.completed&&state.completed[trade]?state.completed[trade]:[];
-  var current=0;
-  while(current<constructionStages.length&&done[current]&&done[current].complete)current++;
-  var tradeOptions=Object.keys(constructionTrades).map(function(k){return '<option value="'+k+'" '+(k===trade?'selected':'')+'>'+esc(constructionTrades[k].label)+'</option>';}).join('');
+function constructionFundingGuideHtml(){
+  var trade=readConstructionTrade();
   var t=constructionTrades[trade];
-  var tasks=[
-    ['Separate business and personal banking, and keep invoices and deposits traceable.','Track the true profit on each job, including '+t.costs+'.','Collect a written quote for your next '+t.asset+'.'],
-    ['Keep at least six months of business bank statements and bring tax filings up to date.','Organize signed contracts, customer deposits, receivables and any holdbacks.','Prepare a cash-flow plan that covers '+t.costs+' before customer payments arrive.'],
-    ['Collect equipment or vehicle quotes for '+t.asset+'.','Show consistent job-level profit and enough cash to support repayments.','Prepare a realistic crew or capacity plan for taking on more '+t.label.toLowerCase()+' work.'],
-    ['Prepare current financial statements and a twelve-to-twenty-four-month forecast.','Document project controls, insurance, safety practices and subcontractor management.','Build a project pipeline and budget for a larger '+t.label.toLowerCase()+' operation.']
-  ];
-  var out='<section class="construction-journey"><div class="cj-head"><div><div class="cj-kicker">Construction quest · Step-by-step progression</div><div class="cj-title">Your Construction Growth Journey</div><div class="small">Complete the current stage missions to open the next stage. Changing your trade customizes the missions and funding focus.</div></div><button type="button" class="cj-reset" id="cjReset">Reset progress</button></div>';
-  out+='<label for="constructionTrade" class="small" style="display:block;margin-top:10px">What kind of contractor are you?</label><select id="constructionTrade" class="cj-trade">'+tradeOptions+'</select>';
-  out+='<div class="cj-progress">';
-  constructionStages.forEach(function(s,i){out+='<div class="cj-step '+(done[i]&&done[i].complete?'done':(i===current?'active':''))+'">'+(done[i]?'✓':(i+1))+'<br>'+esc(s.name)+'</div>';});
-  out+='</div>';
-  if(current>=constructionStages.length){
-    out+='<div class="cj-done"><b>All four stages completed!</b><br>Your construction growth checklist is complete. Keep your records current and revisit your funding plan as the business changes.</div>';
-  }else{
-    var stage=constructionStages[current];
-    out+='<div class="cj-mission"><div class="cj-kicker">Stage '+(current+1)+' of 4 · '+esc(stage.tag)+'</div><div class="cj-title">'+esc(stage.name)+'</div><div class="small">Revenue planning milestone: '+money(stage.threshold)+' per year. This is a GrowthPath milestone, not a lender qualification rule.</div>';
-    tasks[current].forEach(function(task,i){out+='<div class="cj-mission"><label><input type="checkbox" data-cj-stage="'+current+'" data-cj-task="'+i+'" '+((done[current]&&done[current].tasks&&done[current].tasks[i])?'checked':'')+'><span>'+esc(task)+'</span></label></div>';});
-    out+='<div class="small" style="margin-top:10px">Tick each mission as you complete it. The next stage opens automatically when all three are checked.</div></div>';
-    if(current<3)out+='<div class="cj-locked">Next stage locked: '+esc(constructionStages[current+1].name)+'. Complete all three missions above to open it.</div>';
-  }
-  out+='<div class="small" style="margin-top:9px">Your progress is saved in this browser on this device. It does not affect a lender decision.</div></section>';
-  return out;
+  var options=Object.keys(constructionTrades).map(function(k){return '<option value="'+k+'" '+(k===trade?'selected':'')+'>'+esc(constructionTrades[k].label)+'</option>';}).join('');
+  return '<section class="unlock next"><div class="cj-kicker">Practical funding preparation · no artificial unlocks</div><div class="cj-title">Construction funding guide</div><div class="small">Choose your trade to tailor the funding preparation checklist. Funding routes remain available based on their real program rules—not by completing game stages.</div>'+
+    '<label for="constructionTrade" class="small" style="display:block;margin-top:10px">Your construction trade</label><select id="constructionTrade" class="cj-trade">'+options+'</select>'+
+    '<div class="tlabel" style="margin-top:12px">If you need a vehicle, tools or equipment</div><div class="tdesc">Prepare a supplier quote for '+esc(t.asset)+'. Include the price, whether it is new or used, the expected business use, any down payment and delivery costs. Ask the lender whether the specific asset is eligible before signing.</div>'+
+    '<div class="tlabel" style="margin-top:12px">If you need working capital for a contract</div><div class="tdesc">Prepare signed contracts or purchase orders, job budgets, deposits, progress-billing dates, receivables and holdbacks. Show when '+esc(t.costs)+' must be paid and when customer payments are expected. A cash-flow forecast is more useful than revenue alone.</div>'+
+    '<div class="tlabel" style="margin-top:12px">If you are hiring an apprentice</div><div class="tdesc">Confirm the trade is eligible, the apprenticeship agreement is registered, and the apprentice meets the program rules. The Build Canada Apprenticeship Service has been announced with incentives of up to $10,000 for eligible first-year Red Seal apprentices; confirm launch and application availability before relying on it. The CRA Apprenticeship Job Creation Tax Credit is a separate non-refundable tax credit, not an upfront grant.</div>'+
+    '<div class="tlabel" style="margin-top:12px">Useful official funding routes</div>'+
+    '<div class="tdesc"><a href="https://ised-isde.canada.ca/site/canada-small-business-financing-program/en/canada-small-business-financing-program/find-loan-your-small-business/helping-small-businesses-get-loans" target="_blank" rel="noopener">Canada Small Business Financing Program</a> — eligible equipment, commercial vehicles, leasehold improvements and working capital; apply through a bank or credit union.</div>'+
+    '<div class="tdesc" style="margin-top:7px"><a href="https://www.bdc.ca/en/financing/equipment-loan" target="_blank" rel="noopener">BDC Equipment Loan</a> — explore financing for eligible equipment and machinery.</div>'+
+    '<div class="tdesc" style="margin-top:7px"><a href="https://www.canada.ca/en/employment-social-development/programs/canadian-apprenticeship-strategy/build-service.html" target="_blank" rel="noopener">Build Canada Apprenticeship Service</a> — announced employer incentive; verify whether applications have opened.</div>'+
+    '<div class="tdesc" style="margin-top:7px"><a href="https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/deductions-credits-expenses/line-41200-investment-tax-credit/apprenticeship-job-creation-tax-credit.html" target="_blank" rel="noopener">CRA Apprenticeship Job Creation Tax Credit</a> — check the eligible apprentice, wage and tax-filing rules.</div>'+
+    '<div class="small" style="margin-top:10px">These are routes to investigate, not promises of funding. The lender or program administrator confirms eligible costs, terms and approval.</div></section>';
 }
-function handleConstructionJourneyChange(target){
-  if(!target)return;
-  var state=readConstructionJourney();
-  if(target.id==='constructionTrade'){
-    state.trade=target.value;
-    writeConstructionJourney(state);
-    renderSectorGuide(currentRev());
-    return;
-  }
-  if(target.hasAttribute&&target.hasAttribute('data-cj-stage')){
-    var trade=state.trade||'general';
-    state.completed=state.completed||{};
-    state.completed[trade]=state.completed[trade]||[];
-    var stage=Number(target.getAttribute('data-cj-stage'));
-    var task=Number(target.getAttribute('data-cj-task'));
-    var tasksDone=state.completed[trade];
-    var stageData=tasksDone[stage]||{tasks:[],complete:false};
-    stageData.tasks=stageData.tasks||[];
-    stageData.tasks[task]=target.checked;
-    var wasComplete=!!stageData.complete;
-    stageData.complete=stageData.tasks.filter(Boolean).length===3;
-    tasksDone[stage]=stageData;
-    if(stageData.complete&&!wasComplete){
-      burst();
-      showPop('Stage '+(stage+1)+' completed! Next stage opened.');
-    }
-    if(!stageData.complete){for(var later=stage+1;later<constructionStages.length;later++)tasksDone[later]=undefined;}
-    state.completed[trade]=tasksDone;
-    writeConstructionJourney(state);
-    renderSectorGuide(currentRev());
-  }
+function handleConstructionTradeChange(target){
+  if(!target||target.id!=='constructionTrade')return;
+  writeConstructionTrade(target.value);
+  renderSectorGuide(currentRev());
 }
 function renderSectorGuide(rev) {
   var id=document.getElementById('biz').value;
@@ -601,12 +542,12 @@ function renderSectorGuide(rev) {
   if(!host) return;
   if(!p){host.innerHTML='';return;}
   if(id==='franchise'){renderFranchiseGuide(p);return;}
-  var journey=id==='construction'?constructionJourneyHtml():'';
+  var fundingGuide=id==='construction'?constructionFundingGuideHtml():'';
   var cards=p.opportunities.map(function(item){
     return '<div class="unlock"><b>'+esc(item[0])+'</b><br>'+esc(item[1])+'</div>';
   }).join('');
   var assetPrice=p.assetExample||25000;
-  host.innerHTML=journey+'<div class="unlock next"><b>'+esc(p.title)+'</b><br>'+esc(p.summary)+
+  host.innerHTML=fundingGuide+'<div class="unlock next"><b>'+esc(p.title)+'</b><br>'+esc(p.summary)+
     '<div style="margin-top:10px"><b>Sector-specific funding routes</b></div>'+cards+
     '<div class="unlock" style="margin-top:10px"><b>Plan a '+esc(p.assetLabel||'business asset')+' purchase</b><br><span class="small">Try different purchase prices and down payments to see an estimated monthly payment.</span>'+
     '<div class="pl-grid" style="margin-top:10px">'+
@@ -710,12 +651,6 @@ function updateSectorAssetCalc() {
   var exact=document.getElementById('sectorAssetPriceExact');
   if(exact && document.activeElement!==exact) exact.value=price;
 }
-document.getElementById('sectorGuide').addEventListener('click',function(e){
-  var reset=e.target && e.target.closest ? e.target.closest('#cjReset') : null;
-  if(!reset)return;
-  var state=readConstructionJourney();var trade=state.trade||'general';state.completed=state.completed||{};state.completed[trade]=[];writeConstructionJourney(state);renderSectorGuide(currentRev());
-});
-
 document.getElementById('sectorGuide').addEventListener('input',function(e){
   if(e.target.id==='sectorAssetPrice'){
     var exact=document.getElementById('sectorAssetPriceExact'); if(exact) exact.value=e.target.value;
@@ -727,14 +662,11 @@ document.getElementById('sectorGuide').addEventListener('input',function(e){
   updateSectorAssetCalc();
 });
 document.getElementById('sectorGuide').addEventListener('change',function(e){
-  if(e.target && (e.target.id==='constructionTrade' || e.target.hasAttribute('data-cj-stage'))){handleConstructionJourneyChange(e.target);return;}
-  if(e.target && e.target.id==='cjReset'){
-    var state=readConstructionJourney();var trade=state.trade||'general';state.completed=state.completed||{};state.completed[trade]=[];writeConstructionJourney(state);renderSectorGuide(currentRev());return;
-  }
+  if(e.target && e.target.id==='constructionTrade'){handleConstructionTradeChange(e.target);return;}
   updateSectorAssetCalc();updateFranchiseCalc();
 });
 
-function render(rev,celebrate){var ts=categoryTiers(),active=tierForRevenue(rev),idx=ts.findIndex(function(t){return t.id===active.id;});document.getElementById("revText").textContent=money(rev);document.getElementById("level").innerHTML="<b>"+esc(active.name)+"</b> · Milestone "+(idx+1)+" of 4";var dots="";ts.forEach(function(t,i){var cls=rev>=t.threshold?"done":(i===idx+1?"now":"");dots+='<div class="milestone '+cls+'"><div class="dot">'+(i+1)+'</div><b>'+esc(t.name)+'</b><span>'+money(t.threshold)+'</span></div>';});document.getElementById("path").innerHTML=dots;renderSectorGuide(rev);var shown=programs.filter(fits),always=shown.filter(isAlwaysAvailable),milestonePrograms=shown.filter(function(p){return !isAlwaysAvailable(p);}),newly=[];if(celebrate&&rev>lastRev){for(var n=0;n<milestonePrograms.length;n++){var at=programAt(milestonePrograms[n]);if(at>lastRev&&at<=rev)newly.push(milestonePrograms[n]);}}if(newly.length)openTiers[tierOf(newly[0])]=true;var out="";for(var t=0;t<ts.length;t++)out+=tierHtml(ts[t],milestonePrograms,rev);if(always.length){out+='<div class="tier" style="border-color:#8fe6ff;background:rgba(143,230,255,.08)"><div class="tbody"><div class="tlabel">Available to explore at any stage</div><div class="tdesc">These programs and resources do not have a published annual-revenue unlock threshold. Their own eligibility rules still apply.</div>';for(var av=0;av<always.length;av++)out+=cardHtml(always[av]);out+='</div></div>';}document.getElementById("chest").innerHTML=out;var nextAt=null;for(var k=0;k<milestonePrograms.length;k++){var a=programAt(milestonePrograms[k]);if(rev<a&&(nextAt===null||a<nextAt.at))nextAt={at:a,name:milestonePrograms[k].name};}var extra='<div class="unlock"><b>Published financing criteria</b><br>BDC’s published annual-revenue screening benchmarks are $100,000 for its up-to-$100,000 product and $250,000 for its larger $100,000–$350,000 product. Driven and Journey Capital publish $120,000 annual revenue minimums; Merchant Growth publishes $10,000 monthly revenue and 6+ months in business. CSBFP does not use a $30,000 revenue trigger: eligible start-ups and existing businesses up to $10M gross revenue may apply. These are screening criteria, not approval promises.</div>';extra+='<div class="unlock">'+focus(rev)+'</div>';if(nextAt)extra+='<div class="unlock next"><b>Next funding route at '+money(nextAt.at)+':</b> '+esc(nextAt.name)+'. '+money(nextAt.at-rev)+' more in yearly revenue.</div>';else extra+='<div class="unlock next"><b>You have reached the top of this map.</b> Use the loan calculator to test the repayment cost of your next investment.</div>';document.getElementById("extra").innerHTML=extra;if(newly.length){var names=[];for(var m=0;m<newly.length;m++)names.push(esc(newly[m].name));burst();showPop("Unlocked! "+names.join(" and "));}lastRev=rev;}
+function render(rev,celebrate){var ts=categoryTiers(),active=tierForRevenue(rev),idx=ts.findIndex(function(t){return t.id===active.id;});document.getElementById("revText").textContent=money(rev);document.getElementById("level").innerHTML="<b>"+esc(active.name)+"</b> · Planning marker "+(idx+1)+" of 4";var dots="";ts.forEach(function(t,i){var cls=rev>=t.threshold?"done":(i===idx+1?"now":"");dots+='<div class="milestone '+cls+'"><div class="dot">'+(i+1)+'</div><b>'+esc(t.name)+'</b><span>'+money(t.threshold)+'</span></div>';});document.getElementById("path").innerHTML=dots;renderSectorGuide(rev);var shown=programs.filter(fits),always=shown.filter(isAlwaysAvailable),milestonePrograms=shown.filter(function(p){return !isAlwaysAvailable(p);}),newly=[];if(celebrate&&rev>lastRev){for(var n=0;n<milestonePrograms.length;n++){var at=programAt(milestonePrograms[n]);if(at>lastRev&&at<=rev)newly.push(milestonePrograms[n]);}}if(newly.length)openTiers[tierOf(newly[0])]=true;var out="";for(var t=0;t<ts.length;t++)out+=tierHtml(ts[t],milestonePrograms,rev);if(always.length){out+='<div class="tier" style="border-color:#8fe6ff;background:rgba(143,230,255,.08)"><div class="tbody"><div class="tlabel">Available to explore at any stage</div><div class="tdesc">These programs and resources do not have a published annual-revenue unlock threshold. Their own eligibility rules still apply.</div>';for(var av=0;av<always.length;av++)out+=cardHtml(always[av]);out+='</div></div>';}document.getElementById("chest").innerHTML=out;var nextAt=null;for(var k=0;k<milestonePrograms.length;k++){var a=programAt(milestonePrograms[k]);if(rev<a&&(nextAt===null||a<nextAt.at))nextAt={at:a,name:milestonePrograms[k].name};}var extra='<div class="unlock"><b>Published financing criteria</b><br>BDC’s published annual-revenue screening benchmarks are $100,000 for its up-to-$100,000 product and $250,000 for its larger $100,000–$350,000 product. Driven and Journey Capital publish $120,000 annual revenue minimums; Merchant Growth publishes $10,000 monthly revenue and 6+ months in business. CSBFP does not use a $30,000 revenue trigger: eligible start-ups and existing businesses up to $10M gross revenue may apply. These are screening criteria, not approval promises.</div>';extra+='<div class="unlock">'+focus(rev)+'</div>';if(nextAt)extra+='<div class="unlock next"><b>Next funding route at '+money(nextAt.at)+':</b> '+esc(nextAt.name)+'. '+money(nextAt.at-rev)+' more in yearly revenue.</div>';else extra+='<div class="unlock next"><b>You have reached the top of this map.</b> Use the loan calculator to test the repayment cost of your next investment.</div>';document.getElementById("extra").innerHTML=extra;if(newly.length){var names=[];for(var m=0;m<newly.length;m++)names.push(esc(newly[m].name));burst();showPop("Unlocked! "+names.join(" and "));}lastRev=rev;}
 
 var bar = document.getElementById('rev_s');
 var box = document.getElementById('rev');
