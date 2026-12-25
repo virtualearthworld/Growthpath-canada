@@ -182,6 +182,32 @@
   @media(min-width:620px){.pl-lendergrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
   @media(max-width:480px){.pl-grid{grid-template-columns:1fr}.pl-field.wide{grid-column:auto}.pl-range{font-size:1.35rem}}
+
+  .journey-hero{padding:26px 20px;border-radius:20px;margin:14px 0 16px;background:radial-gradient(circle at 90% 0%,#ffd54a55,transparent 35%),linear-gradient(135deg,#38206c,#15516a 65%,#08715e);border:1px solid #ffe18c;box-shadow:0 12px 28px #0004;text-align:center}
+  .journey-hero .eyebrow{font-size:.72rem;letter-spacing:1.5px;text-transform:uppercase;color:#a6f3e4;font-weight:900}
+  .journey-hero h2{font-size:clamp(1.7rem,5vw,2.45rem);line-height:1.12;color:#fff;margin:10px 0}
+  .journey-hero p{color:#e3edff;line-height:1.5;max-width:560px;margin:0 auto 16px}
+  .journey-btn{border:0;border-radius:999px;padding:13px 24px;background:linear-gradient(90deg,#ffe27b,#72f0ce);color:#15233c;font-size:1rem;font-weight:900;cursor:pointer;box-shadow:0 5px 18px #0004}
+  .journey-steps{display:flex;gap:7px;margin:0 0 14px}
+  .journey-steps span{height:7px;flex:1;border-radius:99px;background:#435477;transition:background .25s,box-shadow .25s}
+  .journey-steps span.active,.journey-steps span.done{background:linear-gradient(90deg,#ffd54a,#59dfc2);box-shadow:0 0 10px #59dfc255}
+  .journey-panel{display:none;animation:journeyIn .3s ease}
+  .journey-panel.active{display:block}
+  @keyframes journeyIn{from{opacity:.2;transform:translateY(9px)}to{opacity:1;transform:none}}
+  .journey-stephead{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+  .journey-num{width:38px;height:38px;display:grid;place-items:center;border-radius:12px;background:#ffd54a;color:#1d2340;font-weight:950;font-size:1.05rem}
+  .journey-stephead h3{font-size:1.12rem;margin:0;color:#fff}
+  .journey-stephead p{font-size:.8rem;color:#c9d4ff;margin:3px 0 0}
+  .journey-choice{width:100%;padding:13px;border-radius:12px;border:1px solid #60749c;background:#182b4c;color:#fff;font-size:1rem}
+  .journey-actions{display:flex;justify-content:space-between;gap:10px;margin-top:16px;flex-wrap:wrap}
+  .journey-secondary{border:1px solid #8295b9;background:#293d60;color:#fff;border-radius:999px;padding:11px 18px;font-weight:800;cursor:pointer}
+  .journey-results{display:none}
+  .journey-results.show{display:block;animation:journeyIn .35s ease}
+  .journey-summary{padding:14px;border:1px solid #61e7c6;border-radius:14px;background:linear-gradient(135deg,#145b5055,#123d6255);margin-bottom:12px;line-height:1.5}
+  .journey-summary strong{color:#9fffe5}
+  .journey-nudge{font-size:.82rem;color:#c9d4ff;margin-top:8px}
+  @media(max-width:480px){.journey-hero{padding:22px 14px}.journey-actions button{flex:1}}
+
 </style>
 </head>
 <body>
@@ -189,33 +215,66 @@
 <div id="pop"></div>
 
 <h1>GrowthPath Canada</h1>
-<p class="sub">Drag your yearly revenue up and unlock what is out there.</p>
-<p><a href="index.html">Back to the Loan Calculator</a></p>
+<p class="sub"><a href="index.html">Back to the Loan Calculator</a></p>
 
-<div class="card">
-  <div>What kind of business?</div>
-  <select id="biz"></select>
-  <div class="small" style="margin-top:6px">Pick yours to see industry-specific funding routes and shared programs. Revenue markers now reflect published lender screening benchmarks where available. Programs with no published revenue minimum appear separately at every revenue level. Credit, profitability, time in business, eligible use and lender approval still matter.</div>
+<section class="journey-hero" id="journeyWelcome">
+  <div class="eyebrow">Your Canadian business growth guide</div>
+  <h2>Looking for financial help to grow in Canada?</h2>
+  <p>Find funding routes that match your business, understand the revenue benchmarks, and discover the next practical step. It takes about a minute to get started.</p>
+  <button class="journey-btn" id="journeyStart" type="button">Let’s start <span aria-hidden="true">→</span></button>
+</section>
+
+<div class="journey-steps" id="journeyProgress" aria-label="Your progress">
+  <span></span><span></span><span></span>
 </div>
 
-<div class="card">
-  <div>Yearly revenue</div>
-  <div class="big" id="revText">$10,000</div>
+<section class="card journey-panel" id="journeyBusiness">
+  <div class="journey-stephead"><div class="journey-num">1</div><div><h3>What kind of business do you have?</h3><p>We’ll tailor the funding map to your industry.</p></div></div>
+  <select id="biz" class="journey-choice"></select>
+  <div class="small" style="margin-top:8px">Choose the closest match. You can change it later.</div>
+  <div class="journey-actions"><span></span><button class="journey-btn" id="journeyBusinessNext" type="button">Next: what do you need? →</button></div>
+</section>
+
+<section class="card journey-panel" id="journeyNeed">
+  <div class="journey-stephead"><div class="journey-num">2</div><div><h3>What would help your business most right now?</h3><p>Choose the goal you want funding or support for.</p></div></div>
+  <select id="journeyPurpose" class="journey-choice">
+    <option value="equipment">Buy a vehicle, tools or equipment</option>
+    <option value="working">Cover working capital, bills or cash-flow gaps</option>
+    <option value="materials">Buy materials or inventory for upcoming work</option>
+    <option value="hire">Hire staff or grow my team</option>
+    <option value="expand">Renovate, expand or open another location</option>
+    <option value="startup">Start or buy a business / franchise</option>
+    <option value="unsure">I’m not sure yet — show me what’s possible</option>
+  </select>
+  <div class="journey-actions"><button class="journey-secondary" id="journeyNeedBack" type="button">← Back</button><button class="journey-btn" id="journeyNeedNext" type="button">Next: my revenue →</button></div>
+</section>
+
+<section class="card journey-panel" id="journeyRevenue">
+  <div class="journey-stephead"><div class="journey-num">3</div><div><h3>How much revenue does your business make in a year?</h3><p>Move the slider to see which published screening markers you have reached.</p></div></div>
+  <div class="big" id="revText">$5,000</div>
   <div class="row">
-    <input type="range" id="rev_s" min="5000" max="1000000" step="5000" value="5000">
-    <input type="number" id="rev" min="5000" max="1000000" step="5000" value="5000">
+    <input type="range" id="rev_s" min="0" max="1000000" step="1000" value="5000" aria-label="Annual business revenue slider">
+    <input type="number" id="rev" min="0" max="1000000" step="1000" value="5000" aria-label="Annual business revenue">
   </div>
-  <div class="small">Important: the slider does not calculate how much a lender will approve. Some programs have no minimum revenue threshold; others publish specific revenue, time-in-business, credit and profitability requirements.</div>
-  <div class="path milestone-path" id="path" aria-label="Four category-specific revenue planning markers"></div>
+  <div class="small">Enter annual business revenue before expenses. The slider is a guide—not a loan approval calculator. Some routes have no published minimum revenue; others use specific revenue, time-in-business, credit and profitability criteria.</div>
+  <div class="path milestone-path" id="path" aria-label="Published revenue screening markers"></div>
   <div id="level" style="margin-top:8px"></div>
-  <div id="sectorGuide" style="margin-top:12px"></div>
-</div>
+  <div class="journey-actions"><button class="journey-secondary" id="journeyRevenueBack" type="button">← Back</button><button class="journey-btn" id="journeyReveal" type="button">Show my funding map ✨</button></div>
+</section>
 
-<div class="card">
-  <h2>Funding opportunities for your business</h2>
-  <div id="chest"></div>
-  <div id="extra"></div>
-</div>
+<section class="journey-results" id="journeyResults">
+  <div class="journey-summary" id="journeySummary"></div>
+  <div class="card">
+    <h2>Your business-specific next steps</h2>
+    <div id="sectorGuide" style="margin-top:12px"></div>
+  </div>
+  <div class="card">
+    <h2>Funding opportunities to explore</h2>
+    <div id="chest"></div>
+    <div id="extra"></div>
+  </div>
+  <div class="journey-actions"><button class="journey-secondary" id="journeyRestart" type="button">← Change my answers</button></div>
+</section>
 
 <div class="card small">
   General information only, not financial advice. Nothing here is a promise or an offer of credit. Approval depends on your credit, cash flow, time in business and the lender. Every program links to its official page, so check the current rules yourself. Amounts shown are the published maximums for each program, not what you will be offered. There is no universal revenue-to-loan formula. Check each provider’s current minimum criteria, eligible uses, repayment terms and full cost. Advertised maximums and government program ceilings are not offers or approval amounts.
@@ -228,6 +287,8 @@ var businessProfiles = {};
 var franchiseBrands = [];
 var openTiers = {};
 var lastRev = 5000;
+var journeyPurpose = 'equipment';
+var journeyRevealed = false;
 
 var TIERS = [
   { id:"copper",threshold:10000,glyph:"★",name:"Copper tier",achieve:"Early-stage business foundations and starter funding routes.",how:"Build clean records, verify program criteria and keep a cash reserve." },
@@ -666,7 +727,38 @@ document.getElementById('sectorGuide').addEventListener('change',function(e){
   updateSectorAssetCalc();updateFranchiseCalc();
 });
 
-function render(rev,celebrate){var ts=categoryTiers(),active=tierForRevenue(rev),idx=ts.findIndex(function(t){return t.id===active.id;});document.getElementById("revText").textContent=money(rev);document.getElementById("level").innerHTML="<b>"+esc(active.name)+"</b> · Planning marker "+(idx+1)+" of 4";var dots="";ts.forEach(function(t,i){var cls=rev>=t.threshold?"done":(i===idx+1?"now":"");dots+='<div class="milestone '+cls+'"><div class="dot">'+(i+1)+'</div><b>'+esc(t.name)+'</b><span>'+(t.threshold<=0?'No minimum':money(t.threshold))+'</span></div>';});document.getElementById("path").innerHTML=dots;renderSectorGuide(rev);var shown=programs.filter(fits),always=shown.filter(isAlwaysAvailable),milestonePrograms=shown.filter(function(p){return !isAlwaysAvailable(p);}),newly=[];if(celebrate&&rev>lastRev){for(var n=0;n<milestonePrograms.length;n++){var at=programAt(milestonePrograms[n]);if(at>lastRev&&at<=rev)newly.push(milestonePrograms[n]);}}if(newly.length)openTiers[tierOf(newly[0])]=true;var out="";for(var t=0;t<ts.length;t++)out+=tierHtml(ts[t],milestonePrograms,rev);if(always.length){out+='<div class="tier" style="border-color:#8fe6ff;background:rgba(143,230,255,.08)"><div class="tbody"><div class="tlabel">Available to explore at any stage</div><div class="tdesc">These programs and resources do not have a published annual-revenue unlock threshold. Their own eligibility rules still apply.</div>';for(var av=0;av<always.length;av++)out+=cardHtml(always[av]);out+='</div></div>';}document.getElementById("chest").innerHTML=out;var nextAt=null;for(var k=0;k<milestonePrograms.length;k++){var a=programAt(milestonePrograms[k]);if(rev<a&&(nextAt===null||a<nextAt.at))nextAt={at:a,name:milestonePrograms[k].name};}var extra='<div class="unlock"><b>Published financing criteria</b><br>BDC publishes $100,000 annual revenue for its up-to-$100,000 product and $250,000 for its larger $100,000–$350,000 product. BDC also screens for credit, profitability and operating history. Driven and Journey Capital publish $120,000 annual revenue benchmarks; Merchant Growth publishes at least $10,000 monthly revenue and more than 6 months in business. The Canada Small Business Financing Program has no published minimum revenue threshold: most Canadian start-ups and existing small businesses with gross annual revenue up to $10 million may apply, subject to eligible-use rules and lender approval. These are screening criteria, not approval promises.</div>';extra+='<div class="unlock">'+focus(rev)+'</div>';if(nextAt)extra+='<div class="unlock next"><b>Next funding route at '+money(nextAt.at)+':</b> '+esc(nextAt.name)+'. '+money(nextAt.at-rev)+' more in yearly revenue.</div>';else extra+='<div class="unlock next"><b>You have reached the top of this map.</b> Use the loan calculator to test the repayment cost of your next investment.</div>';document.getElementById("extra").innerHTML=extra;if(newly.length){var names=[];for(var m=0;m<newly.length;m++)names.push(esc(newly[m].name));burst();showPop("Published revenue benchmark reached: "+names.join(" and "));}lastRev=rev;}
+function journeyPurposeLabel(){var el=document.getElementById('journeyPurpose');return el&&el.selectedIndex>=0?el.options[el.selectedIndex].text:'your business goal';}
+function journeyPurposeAdvice(){var id=document.getElementById('biz').value;var map={
+equipment:'Start by collecting a supplier quote and comparing equipment or vehicle financing. Check whether the asset can secure the loan.',
+working:'Prepare a 13-week cash-flow forecast, a list of upcoming bills and a record of customer payments due. Ask which working-capital costs the lender will fund.',
+materials:'Gather signed contracts or purchase orders, supplier quotes, job budgets and the dates you expect customers to pay.',
+hire:'Prepare the role, wage budget and hiring timeline. Check current federal and provincial hiring incentives before relying on them.',
+expand:'Build a project budget with quotes, lease details, permits and a forecast showing how the expansion will repay its costs.',
+startup:'Prepare a business plan, startup budget and cash contribution estimate. For a franchise, request current disclosure and total project costs.',
+unsure:'Start with the no-minimum-revenue options and your industry guide, then compare what documents each program asks for.'
+};return map[journeyPurpose]||map.unsure;}
+function updateJourneySummary(rev){var host=document.getElementById('journeySummary');if(!host)return;var biz=document.getElementById('biz'),label=biz.options[biz.selectedIndex]?biz.options[biz.selectedIndex].text:'your business';var active=tierForRevenue(rev);host.innerHTML='<div class="journey-stephead"><div class="journey-num">✓</div><div><h3>Your funding map is ready</h3><p>'+esc(label)+' · '+esc(journeyPurposeLabel())+'</p></div></div><strong>First practical move:</strong> '+esc(journeyPurposeAdvice())+'<div class="journey-nudge">At '+money(rev)+' annual revenue, the map below separates routes available to explore now from published revenue benchmarks you have not reached yet. Reaching a benchmark does not guarantee approval.</div>';}
+function render(rev,celebrate){var ts=categoryTiers(),active=tierForRevenue(rev),idx=ts.findIndex(function(t){return t.id===active.id;});document.getElementById("revText").textContent=money(rev);document.getElementById("level").innerHTML="<b>"+esc(active.name)+"</b> · Planning marker "+(idx+1)+" of 4";var dots="";ts.forEach(function(t,i){var cls=rev>=t.threshold?"done":(i===idx+1?"now":"");dots+='<div class="milestone '+cls+'"><div class="dot">'+(i+1)+'</div><b>'+esc(t.name)+'</b><span>'+(t.threshold<=0?'No minimum':money(t.threshold))+'</span></div>';});document.getElementById("path").innerHTML=dots;renderSectorGuide(rev);var shown=programs.filter(fits),always=shown.filter(isAlwaysAvailable),milestonePrograms=shown.filter(function(p){return !isAlwaysAvailable(p);}),newly=[],crossed=[];if(celebrate&&rev>lastRev){for(var n=0;n<milestonePrograms.length;n++){var at=programAt(milestonePrograms[n]);if(at>lastRev&&at<=rev)newly.push(milestonePrograms[n]);}for(var q=0;q<ts.length;q++){if(ts[q].threshold>lastRev&&ts[q].threshold<=rev)crossed.push(ts[q]);}}if(newly.length)openTiers[tierOf(newly[0])]=true;var out="";for(var t=0;t<ts.length;t++)out+=tierHtml(ts[t],milestonePrograms,rev);if(always.length){out+='<div class="tier" style="border-color:#8fe6ff;background:rgba(143,230,255,.08)"><div class="tbody"><div class="tlabel">Available to explore at any stage</div><div class="tdesc">These programs and resources do not have a published annual-revenue unlock threshold. Their own eligibility rules still apply.</div>';for(var av=0;av<always.length;av++)out+=cardHtml(always[av]);out+='</div></div>';}document.getElementById("chest").innerHTML=out;var nextAt=null;for(var k=0;k<milestonePrograms.length;k++){var a=programAt(milestonePrograms[k]);if(rev<a&&(nextAt===null||a<nextAt.at))nextAt={at:a,name:milestonePrograms[k].name};}var extra='<div class="unlock"><b>Published financing criteria</b><br>BDC publishes $100,000 annual revenue for its up-to-$100,000 product and $250,000 for its larger $100,000–$350,000 product. BDC also screens for credit, profitability and operating history. Driven and Journey Capital publish $120,000 annual revenue benchmarks; Merchant Growth publishes at least $10,000 monthly revenue and more than 6 months in business. The Canada Small Business Financing Program has no published minimum revenue threshold: most Canadian start-ups and existing small businesses with gross annual revenue up to $10 million may apply, subject to eligible-use rules and lender approval. These are screening criteria, not approval promises.</div>';extra+='<div class="unlock">'+focus(rev)+'</div>';if(nextAt)extra+='<div class="unlock next"><b>Next funding route at '+money(nextAt.at)+':</b> '+esc(nextAt.name)+'. '+money(nextAt.at-rev)+' more in yearly revenue.</div>';else extra+='<div class="unlock next"><b>You have reached the top of this map.</b> Use the loan calculator to test the repayment cost of your next investment.</div>';document.getElementById("extra").innerHTML=extra;if(journeyRevealed)updateJourneySummary(rev);if(crossed.length){burst();showPop('Milestone reached: '+esc(crossed.map(function(t){return t.name;}).join(' and '))+'!');}else if(newly.length){burst();showPop('A published funding benchmark is now within reach!');}lastRev=rev;}
+
+
+function setJourneyStep(step){
+  var panels=['journeyBusiness','journeyNeed','journeyRevenue'];
+  document.getElementById('journeyWelcome').style.display=step===0?'block':'none';
+  panels.forEach(function(id,i){var el=document.getElementById(id);el.classList.toggle('active',i===step-1);});
+  var bars=document.querySelectorAll('#journeyProgress span');
+  bars.forEach(function(el,i){el.className=i<step?'done':(i===step-1?'active':'');});
+  document.getElementById('journeyProgress').style.display=step===0?'none':'flex';
+  document.getElementById('journeyResults').classList.toggle('show',step===4);
+  if(step===4){journeyRevealed=true;render(currentRev(),false);updateJourneySummary(currentRev());}
+  if(step>0&&step<4){journeyRevealed=false;document.getElementById('journeyResults').classList.remove('show');}
+}
+document.getElementById('journeyStart').addEventListener('click',function(){setJourneyStep(1);});
+document.getElementById('journeyBusinessNext').addEventListener('click',function(){setJourneyStep(2);});
+document.getElementById('journeyNeedBack').addEventListener('click',function(){setJourneyStep(1);});
+document.getElementById('journeyNeedNext').addEventListener('click',function(){journeyPurpose=document.getElementById('journeyPurpose').value;setJourneyStep(3);});
+document.getElementById('journeyRevenueBack').addEventListener('click',function(){setJourneyStep(2);});
+document.getElementById('journeyReveal').addEventListener('click',function(){journeyPurpose=document.getElementById('journeyPurpose').value;setJourneyStep(4);burst();showPop('Your funding map is ready!');});
+document.getElementById('journeyRestart').addEventListener('click',function(){setJourneyStep(1);});
 
 var bar = document.getElementById('rev_s');
 var box = document.getElementById('rev');
@@ -678,7 +770,7 @@ bar.addEventListener('input', function () {
   render(parseFloat(bar.value), true);
 });
 box.addEventListener('change', function () {
-  var v = Math.max(5000, Math.min(1000000, Math.round((parseFloat(box.value) || 5000) / 5000) * 5000));
+  var v = Math.max(0, Math.min(1000000, Math.round((parseFloat(box.value) || 0) / 1000) * 1000));
   box.value = v;
   bar.value = v;
   render(v, true);
@@ -746,6 +838,7 @@ fetch('programs.json')
       sel.appendChild(o);
     }
     render(5000, false);
+    setJourneyStep(0);
   })
   .catch(function () {
     document.getElementById('chest').innerHTML = '<div class="unlock">Could not load the program list. If you opened this file straight from your computer, open it through the live website instead.</div>';
