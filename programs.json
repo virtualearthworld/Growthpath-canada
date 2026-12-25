@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-20",
+  "updated": "2026-12-25",
   "businesses": [
     {
       "id": "all",
@@ -52,17 +52,8 @@
       "url": "https://www.dnb.com/en-ca.html",
       "checked": "2026-12-15",
       "tier": "copper",
-      "atByBusiness": {
-        "salon": 5000,
-        "trucking": 25000,
-        "restaurant": 10000,
-        "construction": 5000,
-        "retail": 10000,
-        "online": 5000,
-        "services": 5000,
-        "franchise": 10000
-      },
-      "milestoneNote": "A first-stage credit-building resource; no revenue threshold is published."
+      "milestoneNote": "A first-stage credit-building resource; no revenue threshold is published.",
+      "unlockMode": "always"
     },
     {
       "id": "futurpreneur",
@@ -79,16 +70,7 @@
       "tier": "copper",
       "amountLabel": "Up to $75,000",
       "milestoneNote": "Eligibility is based on founder age, business stage and program rules—not this revenue milestone.",
-      "atByBusiness": {
-        "salon": 5000,
-        "trucking": 25000,
-        "restaurant": 10000,
-        "construction": 5000,
-        "retail": 10000,
-        "online": 5000,
-        "services": 5000,
-        "franchise": 10000
-      }
+      "unlockMode": "always"
     },
     {
       "id": "csbfp",
@@ -105,16 +87,7 @@
       "tier": "copper",
       "amountLabel": "Program ceiling: $1.15M total; sub-limits apply",
       "milestoneNote": "No minimum annual revenue trigger is published; eligible start-ups and existing businesses may apply, subject to program and lender rules.",
-      "atByBusiness": {
-        "salon": 5000,
-        "trucking": 25000,
-        "restaurant": 10000,
-        "construction": 5000,
-        "retail": 10000,
-        "online": 5000,
-        "services": 5000,
-        "franchise": 10000
-      }
+      "unlockMode": "always"
     },
     {
       "id": "apprenticeship-service",
@@ -129,7 +102,8 @@
       "url": "https://www.canada.ca/en/employment-social-development/programs/apprentice-service-program.html",
       "checked": "2026-12-20",
       "tier": "copper",
-      "milestoneNote": "Not revenue-gated. This is only relevant when hiring an eligible apprentice; confirm current program rules. The tax credit is not an upfront cash grant."
+      "milestoneNote": "Not revenue-gated. This is only relevant when hiring an eligible apprentice; confirm current program rules. The tax credit is not an upfront cash grant.",
+      "unlockMode": "always"
     },
     {
       "id": "ajctc",
@@ -144,7 +118,8 @@
       "url": "https://www.canada.ca/en/services/jobs/training/support-skilled-trades-apprentices/tax-deductions-employers.html",
       "checked": "2026-12-20",
       "tier": "copper",
-      "milestoneNote": "Not revenue-gated. This is only relevant when hiring an eligible apprentice; confirm current program rules. The tax credit is not an upfront cash grant."
+      "milestoneNote": "Not revenue-gated. This is only relevant when hiring an eligible apprentice; confirm current program rules. The tax credit is not an upfront cash grant.",
+      "unlockMode": "always"
     },
     {
       "id": "bdc-small-loan-100k",
