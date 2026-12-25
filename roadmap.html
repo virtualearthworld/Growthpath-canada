@@ -536,7 +536,7 @@ function constructionJourneyHtml(){
   if(!constructionTrades[trade])trade='general';
   var done=state.completed&&state.completed[trade]?state.completed[trade]:[];
   var current=0;
-  while(current<constructionStages.length&&done[current])current++;
+  while(current<constructionStages.length&&done[current]&&done[current].complete)current++;
   var tradeOptions=Object.keys(constructionTrades).map(function(k){return '<option value="'+k+'" '+(k===trade?'selected':'')+'>'+esc(constructionTrades[k].label)+'</option>';}).join('');
   var t=constructionTrades[trade];
   var tasks=[
@@ -548,14 +548,14 @@ function constructionJourneyHtml(){
   var out='<section class="construction-journey"><div class="cj-head"><div><div class="cj-kicker">Construction quest · Step-by-step progression</div><div class="cj-title">Your Construction Growth Journey</div><div class="small">Complete the current stage missions to open the next stage. Changing your trade customizes the missions and funding focus.</div></div><button type="button" class="cj-reset" id="cjReset">Reset progress</button></div>';
   out+='<label for="constructionTrade" class="small" style="display:block;margin-top:10px">What kind of contractor are you?</label><select id="constructionTrade" class="cj-trade">'+tradeOptions+'</select>';
   out+='<div class="cj-progress">';
-  constructionStages.forEach(function(s,i){out+='<div class="cj-step '+(done[i]?'done':(i===current?'active':''))+'">'+(done[i]?'✓':(i+1))+'<br>'+esc(s.name)+'</div>';});
+  constructionStages.forEach(function(s,i){out+='<div class="cj-step '+(done[i]&&done[i].complete?'done':(i===current?'active':''))+'">'+(done[i]?'✓':(i+1))+'<br>'+esc(s.name)+'</div>';});
   out+='</div>';
   if(current>=constructionStages.length){
     out+='<div class="cj-done"><b>All four stages completed!</b><br>Your construction growth checklist is complete. Keep your records current and revisit your funding plan as the business changes.</div>';
   }else{
     var stage=constructionStages[current];
     out+='<div class="cj-mission"><div class="cj-kicker">Stage '+(current+1)+' of 4 · '+esc(stage.tag)+'</div><div class="cj-title">'+esc(stage.name)+'</div><div class="small">Revenue planning milestone: '+money(stage.threshold)+' per year. This is a GrowthPath milestone, not a lender qualification rule.</div>';
-    tasks[current].forEach(function(task,i){out+='<div class="cj-mission"><label><input type="checkbox" data-cj-stage="'+current+'" data-cj-task="'+i+'" '+((done[current+'-'+i])?'checked':'')+'><span>'+esc(task)+'</span></label></div>';});
+    tasks[current].forEach(function(task,i){out+='<div class="cj-mission"><label><input type="checkbox" data-cj-stage="'+current+'" data-cj-task="'+i+'" '+((done[current]&&done[current].tasks&&done[current].tasks[i])?'checked':'')+'><span>'+esc(task)+'</span></label></div>';});
     out+='<div class="small" style="margin-top:10px">Tick each mission as you complete it. The next stage opens automatically when all three are checked.</div></div>';
     if(current<3)out+='<div class="cj-locked">Next stage locked: '+esc(constructionStages[current+1].name)+'. Complete all three missions above to open it.</div>';
   }
@@ -578,14 +578,17 @@ function handleConstructionJourneyChange(target){
     var stage=Number(target.getAttribute('data-cj-stage'));
     var task=Number(target.getAttribute('data-cj-task'));
     var tasksDone=state.completed[trade];
-    var checked=Array.prototype.slice.call(document.querySelectorAll('#sectorGuide [data-cj-stage="'+stage+'"]:checked')).length;
-    if(target.checked&&checked===3){
-      tasksDone[stage]=true;
+    var stageData=tasksDone[stage]||{tasks:[],complete:false};
+    stageData.tasks=stageData.tasks||[];
+    stageData.tasks[task]=target.checked;
+    var wasComplete=!!stageData.complete;
+    stageData.complete=stageData.tasks.filter(Boolean).length===3;
+    tasksDone[stage]=stageData;
+    if(stageData.complete&&!wasComplete){
       burst();
       showPop('Stage '+(stage+1)+' completed! Next stage opened.');
-    }else if(!target.checked){
-      tasksDone[stage]=false;
     }
+    if(!stageData.complete){for(var later=stage+1;later<constructionStages.length;later++)tasksDone[later]=undefined;}
     state.completed[trade]=tasksDone;
     writeConstructionJourney(state);
     renderSectorGuide(currentRev());
