@@ -208,6 +208,35 @@
   .journey-nudge{font-size:.82rem;color:#c9d4ff;margin-top:8px}
   @media(max-width:480px){.journey-hero{padding:22px 14px}.journey-actions button{flex:1}}
 
+  /* Clear, oversized funding journey inspired by Futurpreneur's simple content hierarchy */
+  .journey-results h2,.funding-screen-head h2{font-size:clamp(1.8rem,5vw,2.55rem);line-height:1.08;letter-spacing:-.7px;color:#fff;margin:7px 0 12px;font-weight:950}
+  .funding-screen{display:none;animation:fundingIn .32s ease both}
+  .funding-screen.active{display:block}
+  @keyframes fundingIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+  .funding-screen-head{padding:22px 18px;margin:12px 0 16px;border-radius:18px;background:linear-gradient(135deg,rgba(42,66,111,.9),rgba(24,35,75,.94));border:1px solid #5873a6}
+  .funding-screen-head p{font-size:.98rem;line-height:1.55;color:#d8e5ff;margin:0}
+  .funding-kicker{font-size:.76rem;letter-spacing:2px;font-weight:900;color:#8fe6ff}
+  .stage-grid,.route-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+  .stage-card,.route-card{min-width:0;min-height:235px;padding:20px 14px;border-radius:19px;text-align:center;color:#fff;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;transition:transform .18s,box-shadow .18s,border-color .18s}
+  .stage-card{background:linear-gradient(155deg,#27364e,#17233b);border:2px solid #8294ad}
+  .stage-card.gold-stage{background:linear-gradient(155deg,#55451e,#302447);border-color:#e4bd52}
+  .stage-card.selected{transform:translateY(-3px);box-shadow:0 0 0 3px #8fe6ff55,0 14px 30px #0005;border-color:#8fe6ff}
+  .stage-icon{font-size:clamp(4rem,12vw,6.3rem);line-height:1.1;filter:drop-shadow(0 8px 12px #0005)}
+  .stage-name{font-size:1.18rem;font-weight:1000;letter-spacing:2px}
+  .stage-card strong{font-size:1.05rem;line-height:1.2}
+  .stage-card small,.route-card small{font-size:.82rem;line-height:1.45;color:#d8e5ff}
+  .route-card{min-height:275px;padding:22px 16px;background:linear-gradient(155deg,#173f50,#152849);border:2px solid #58c7d5}
+  .route-card.private-route{background:linear-gradient(155deg,#3b315f,#1c294c);border-color:#9c8cf2}
+  .route-card:hover,.stage-card:hover{transform:translateY(-3px);box-shadow:0 14px 30px #0005}
+  .route-icon{font-size:clamp(5rem,15vw,7.5rem);line-height:1.05;filter:drop-shadow(0 8px 14px #0006)}
+  .route-card strong{font-size:clamp(1.1rem,3vw,1.45rem);line-height:1.15;letter-spacing:.4px}
+  .route-cta{font-size:.88rem;font-weight:900;color:#9fffe5;margin-top:6px}
+  .funding-more-tools{margin-top:24px}
+  .funding-more-tools>h2{font-size:1.35rem}
+  #fundingDetailList .pcard{padding:16px}
+  #fundingDetailList .pname{font-size:1.18rem}
+  @media(max-width:520px){.stage-grid,.route-grid{grid-template-columns:1fr}.stage-card{min-height:205px}.route-card{min-height:240px}.funding-screen-head{padding:18px 15px}}
+
 </style>
 </head>
 <body>
@@ -267,25 +296,37 @@
 
 <section class="journey-results" id="journeyResults">
   <div class="journey-summary" id="journeySummary"></div>
-  <div class="card">
-    <h2>Your Funding Matchmaker</h2>
-    <p class="small">A ranked starting shortlist based on your business type, funding purpose, revenue and target amount. Every option still has its own rules.</p>
-    <div id="fundingMatches"></div>
-  </div>
-  <div class="card">
-    <h2>Your Business Growth Action Plan</h2>
-    <p class="small">A practical checklist to prepare before you contact a lender, grant administrator or franchisor. Tick off each step as you complete it.</p>
-    <div id="growthActionPlan"></div>
-  </div>
-  <div class="card">
-    <h2>Your business-specific guide</h2>
-    <div id="sectorGuide" style="margin-top:12px"></div>
-  </div>
-  <div class="card">
-    <h2>All funding opportunities to explore</h2>
-    <div id="chest"></div>
-    <div id="extra"></div>
-  </div>
+  <section class="funding-screen active" id="fundingStageScreen">
+    <div class="funding-screen-head"><div class="funding-kicker">YOUR NEXT STEP</div><h2>Choose your funding journey</h2><p>Pick the stage that best describes what you want to do next. These are navigation paths—not lender approval levels.</p></div>
+    <div class="stage-grid">
+      <button class="stage-card silver-stage" type="button" data-stage="silver" aria-pressed="false"><span class="stage-icon">🥈</span><span class="stage-name">SILVER</span><strong>Build your funding foundation</strong><small>Get organized, understand public programs and prepare for your first financing conversation.</small></button>
+      <button class="stage-card gold-stage" type="button" data-stage="gold" aria-pressed="false"><span class="stage-icon">🥇</span><span class="stage-name">GOLD</span><strong>Explore growth funding</strong><small>Compare larger financing routes for equipment, hiring, expansion and working capital.</small></button>
+    </div>
+    <div class="journey-actions"><button class="journey-btn" id="fundingStageNext" type="button" disabled>Continue →</button></div>
+  </section>
+  <section class="funding-screen" id="fundingRouteScreen">
+    <div class="funding-screen-head"><div class="funding-kicker">CHOOSE A FUNDING SOURCE</div><h2>Where would you like to look?</h2><p id="selectedStageIntro">Choose a route to explore real funding sources and their requirements.</p></div>
+    <div class="route-grid">
+      <button class="route-card government-route" type="button" data-route="government"><span class="route-icon">🏛️</span><strong>GOVERNMENT & PUBLIC FUNDING</strong><small>Government-backed loans, grants, tax credits and public financing programs.</small><span class="route-cta">Explore government funding →</span></button>
+      <button class="route-card private-route" type="button" data-route="private"><span class="route-icon">🏦</span><strong>PRIVATE LENDERS & BANKS</strong><small>Business loans, lines of credit, equipment financing and alternative lenders.</small><span class="route-cta">Explore private financing →</span></button>
+    </div>
+    <div class="journey-actions"><button class="journey-secondary" id="fundingRouteBack" type="button">← Back to stages</button></div>
+  </section>
+  <section class="funding-screen" id="fundingDetailScreen">
+    <div class="funding-screen-head"><div class="funding-kicker" id="fundingDetailKicker">FUNDING OPTIONS</div><h2 id="fundingDetailTitle">Explore funding options</h2><p id="fundingDetailIntro"></p></div>
+    <div id="fundingDetailList"></div>
+    <div class="journey-actions"><button class="journey-secondary" id="fundingDetailBack" type="button">← Choose another funding source</button></div>
+  </section>
+  <section class="funding-more-tools" aria-labelledby="guidanceHeading">
+    <h2 id="guidanceHeading">Help and guidance from us</h2>
+    <div class="card"><h2>Funding Matchmaker</h2><p class="small">A ranked shortlist based on your business type, funding purpose, revenue and target amount. A match is not an eligibility or approval result.</p><div id="fundingMatches"></div></div>
+    <div class="card"><h2>Your Business Growth Action Plan</h2><p class="small">Practical steps to prepare before contacting a lender or program administrator.</p><div id="growthActionPlan"></div></div>
+    <div class="card"><h2>Your business-specific guide</h2><div id="sectorGuide" style="margin-top:12px"></div></div>
+  </section>
+  <section class="funding-library" aria-labelledby="fundingLibraryHeading">
+    <h2 id="fundingLibraryHeading">Your funding opportunities</h2>
+    <div class="card"><div id="chest"></div><div id="extra"></div></div>
+  </section>
   <div class="journey-actions"><button class="journey-secondary" id="journeyRestart" type="button">← Change my answers</button></div>
 </section>
 
@@ -820,6 +861,59 @@ function updateJourneySummary(rev){var host=document.getElementById('journeySumm
 function render(rev,celebrate){var ts=categoryTiers(),active=tierForRevenue(rev),idx=ts.findIndex(function(t){return t.id===active.id;});document.getElementById("revText").textContent=money(rev);document.getElementById("level").innerHTML="<b>"+esc(active.name)+"</b> · Planning marker "+(idx+1)+" of 4";var dots="";ts.forEach(function(t,i){var cls=rev>=t.threshold?"done":(i===idx+1?"now":"");dots+='<div class="milestone '+cls+'"><div class="dot">'+(i+1)+'</div><b>'+esc(t.name)+'</b><span>'+(t.threshold<=0?'No minimum':money(t.threshold))+'</span></div>';});document.getElementById("path").innerHTML=dots;renderSectorGuide(rev);var shown=programs.filter(fits),always=shown.filter(isAlwaysAvailable),milestonePrograms=shown.filter(function(p){return !isAlwaysAvailable(p);}),newly=[],crossed=[];if(celebrate&&rev>lastRev){for(var n=0;n<milestonePrograms.length;n++){var at=programAt(milestonePrograms[n]);if(at>lastRev&&at<=rev)newly.push(milestonePrograms[n]);}for(var q=0;q<ts.length;q++){if(ts[q].threshold>lastRev&&ts[q].threshold<=rev)crossed.push(ts[q]);}}if(newly.length)openTiers[tierOf(newly[0])]=true;var out="";for(var t=0;t<ts.length;t++)out+=tierHtml(ts[t],milestonePrograms,rev);if(always.length){out+='<div class="tier" style="border-color:#8fe6ff;background:rgba(143,230,255,.08)"><div class="tbody"><div class="tlabel">Available to explore at any stage</div><div class="tdesc">These programs and resources do not have a published annual-revenue unlock threshold. Their own eligibility rules still apply.</div>';for(var av=0;av<always.length;av++)out+=cardHtml(always[av]);out+='</div></div>';}document.getElementById("chest").innerHTML=out;var nextAt=null;for(var k=0;k<milestonePrograms.length;k++){var a=programAt(milestonePrograms[k]);if(rev<a&&(nextAt===null||a<nextAt.at))nextAt={at:a,name:milestonePrograms[k].name};}var extra='<div class="unlock"><b>Published financing criteria</b><br>BDC publishes $100,000 annual revenue for its up-to-$100,000 product and $250,000 for its larger $100,000–$350,000 product. BDC also screens for credit, profitability and operating history. Driven and Journey Capital publish $120,000 annual revenue benchmarks; Merchant Growth publishes at least $10,000 monthly revenue and more than 6 months in business. The Canada Small Business Financing Program has no published minimum revenue threshold: most Canadian start-ups and existing small businesses with gross annual revenue up to $10 million may apply, subject to eligible-use rules and lender approval. These are screening criteria, not approval promises.</div>';extra+='<div class="unlock">'+focus(rev)+'</div>';if(nextAt)extra+='<div class="unlock next"><b>Next funding route at '+money(nextAt.at)+':</b> '+esc(nextAt.name)+'. '+money(nextAt.at-rev)+' more in yearly revenue.</div>';else extra+='<div class="unlock next"><b>You have reached the top of this map.</b> Use the loan calculator to test the repayment cost of your next investment.</div>';document.getElementById("extra").innerHTML=extra;if(journeyRevealed)updateJourneySummary(rev);if(crossed.length){burst();showPop('Milestone reached: '+esc(crossed.map(function(t){return t.name;}).join(' and '))+'!');}else if(newly.length){burst();showPop('A published funding benchmark is now within reach!');}lastRev=rev;}
 
 
+function showFundingScreen(id){
+  ['fundingStageScreen','fundingRouteScreen','fundingDetailScreen'].forEach(function(x){document.getElementById(x).classList.toggle('active',x===id);});
+}
+var chosenFundingStage='';
+function fundingCardHtml(p){
+  return '<div class="pcard"><div class="ptop"><span class="ptype">'+esc(typeLabel(p))+'</span><span class="pamt">'+esc(amountText(p))+'</span></div><div class="pname">'+esc(p.name)+'</div><div class="pnote">'+esc(p.note)+'</div><div class="pmax">Explore the official criteria. Revenue markers are planning references only and do not confirm eligibility.</div><a href="'+esc(p.url)+'" target="_blank" rel="noopener">Review official requirements ↗</a><div class="checked">Last checked '+esc(p.checked||'date not listed')+'. Verify current terms with the provider.</div></div>';
+}
+function renderFundingRoute(route){
+  var rev=currentRev(), selected=[];
+  var title='',intro='',kicker='';
+  if(route==='government'){
+    title='Government & public funding';
+    kicker='PUBLIC PROGRAMS';
+    intro='Explore public financing programs and government-backed support. Some are loans, some are tax credits or grants, and each has separate rules and application steps.';
+    selected=programs.filter(fits).filter(function(p){var t=(p.name+' '+p.note+' '+p.url).toLowerCase();return /canada small business financing|csbfp|government|federal|provincial|ontario|futurpreneur|apprenticeship|tax credit|grant|innovation canada|bdc/.test(t);});
+  }else{
+    title='Private lenders & banks';
+    kicker='COMMERCIAL FINANCING';
+    intro='Compare private business lenders and bank financing. These are providers to research—not recommendations or confirmed offers. Compare total borrowing cost, fees, payment frequency, security and personal guarantees.';
+    var providers=[
+      {name:'Driven',url:'https://www.driven.ca/canadian-small-business-loans',note:'Alternative business financing. Review its current revenue, time-in-business, credit and documentation requirements.'},
+      {name:'Journey Capital',url:'https://www.journeycapital.ca/',note:'Canadian small-business financing. Confirm current product types, pricing, eligibility and repayment frequency directly.'},
+      {name:'Merchant Growth',url:'https://www.merchantgrowth.com/term-financing/',note:'Business term financing. Review current monthly revenue, time-in-business and other underwriting requirements.'}
+    ];
+    document.getElementById('fundingDetailList').innerHTML=providers.map(function(p){return '<div class="pcard"><div class="pname">'+esc(p.name)+'</div><div class="pnote">'+esc(p.note)+'</div><a href="'+esc(p.url)+'" target="_blank" rel="noopener">Visit provider website ↗</a></div>';}).join('');
+  }
+  document.getElementById('fundingDetailKicker').textContent=kicker;
+  document.getElementById('fundingDetailTitle').textContent=title;
+  document.getElementById('fundingDetailIntro').textContent=intro;
+  if(route==='government'){
+    document.getElementById('fundingDetailList').innerHTML=selected.length?selected.map(fundingCardHtml).join(''):'<div class="pcard">No public program records currently match this business category. Check the official Innovation Canada finder and your provincial program listings.</div>';
+  }
+  showFundingScreen('fundingDetailScreen');
+}
+document.addEventListener('click',function(e){
+  var stage=e.target.closest('[data-stage]');
+  if(stage){
+    chosenFundingStage=stage.getAttribute('data-stage');
+    document.querySelectorAll('[data-stage]').forEach(function(x){x.classList.toggle('selected',x===stage);x.setAttribute('aria-pressed',x===stage?'true':'false');});
+    document.getElementById('fundingStageNext').disabled=false;
+    return;
+  }
+  var route=e.target.closest('[data-route]');
+  if(route){renderFundingRoute(route.getAttribute('data-route'));return;}
+  if(e.target.closest('#fundingStageNext')){
+    if(!chosenFundingStage)return;
+    document.getElementById('selectedStageIntro').textContent=chosenFundingStage==='silver'?'Silver path: focus on funding readiness, accessible public programs and the documents lenders commonly request.':'Gold path: focus on growth capital, equipment or expansion financing, and comparing the full cost of borrowing.';
+    showFundingScreen('fundingRouteScreen');return;
+  }
+  if(e.target.closest('#fundingRouteBack')){showFundingScreen('fundingStageScreen');return;}
+  if(e.target.closest('#fundingDetailBack')){showFundingScreen('fundingRouteScreen');return;}
+});
+
 function setJourneyStep(step){
   var panels=['journeyBusiness','journeyNeed','journeyRevenue'];
   document.getElementById('journeyWelcome').style.display=step===0?'block':'none';
@@ -828,7 +922,7 @@ function setJourneyStep(step){
   bars.forEach(function(el,i){el.className=i<step?'done':(i===step-1?'active':'');});
   document.getElementById('journeyProgress').style.display=step===0?'none':'flex';
   document.getElementById('journeyResults').classList.toggle('show',step===4);
-  if(step===4){journeyRevealed=true;render(currentRev(),false);updateJourneySummary(currentRev());}
+  if(step===4){journeyRevealed=true;render(currentRev(),false);updateJourneySummary(currentRev());chosenFundingStage='';document.querySelectorAll('[data-stage]').forEach(function(x){x.classList.remove('selected');x.setAttribute('aria-pressed','false');});document.getElementById('fundingStageNext').disabled=true;showFundingScreen('fundingStageScreen');}
   if(step>0&&step<4){journeyRevealed=false;document.getElementById('journeyResults').classList.remove('show');}
 }
 document.getElementById('journeyStart').addEventListener('click',function(){setJourneyStep(1);});
