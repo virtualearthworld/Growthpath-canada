@@ -77,6 +77,7 @@
     if(p.type==='tip')return null;
     if(m.kind==='startup'){
       if(stage&&['idea','prelaunch','under12','12to24'].indexOf(stage)<0)return null;
+      if(!profile.province)missing.push('business province / territory');
       if(!profile.age||profile.age==='prefernot')missing.push('owner age range');
       else if(!ageOK)failed.push('Futurpreneur Core Startup requires the applicant to be 18–39.');
       if(!profile.residency)missing.push('Canadian citizen or permanent-resident status');
@@ -111,10 +112,11 @@
       if(!ctx.creditUnknown&&ctx.credit<600)failed.push('BDC publishes a personal credit score of 600 or higher as a basic screening criterion.');
       if(ctx.creditUnknown)missing.push('owner personal credit score (or choose “unknown” in the base profile)');
       if(m.minRevenue&&actualRevenue<m.minRevenue) {
-        if(ctx.lastYear===0&&ctx.ytd===0)missing.push('actual revenue history to assess the published revenue benchmark of '+money(m.minRevenue));
-        else failed.push('The last-year revenue entered is below BDC’s published '+money(m.minRevenue)+' annual-revenue screening criterion.');
+        if(ctx.lastYear===0)missing.push('completed-year actual revenue to assess BDC’s published '+money(m.minRevenue)+' annual-revenue screening criterion; year-to-date and projected revenue are not treated as a completed-year figure');
+        else failed.push('The last completed year’s revenue entered is below BDC’s published '+money(m.minRevenue)+' annual-revenue screening criterion.');
       }
-      if(val('gp_years')!==''&&profile.years<2)failed.push('The entered business history is below the 24-month screening point shown for this BDC product.');
+      if(p.id==='bdc-small-loan-100k'&&val('gp_years')!==''&&profile.years<2)failed.push('BDC publishes at least 24 months in business for its up-to-$100,000 Small Business Loan.');
+      if(p.id==='bdc-small-loan-350k'&&profile.docs.indexOf('statements')<0)missing.push('financial statements covering the last 24 months for BDC’s larger loan range');
       if(profile.registered==='no')failed.push('BDC requires an active Canadian business.');
       if(!profile.registered)missing.push('business registration / active status');
       notes.push('BDC states that meeting its basic criteria does not guarantee approval; it reviews the business and its owners.');
@@ -170,7 +172,7 @@
     var unknownProviders=results.filter(function(r){return r.kind==='private'&&r.fit==='needs';});
     if(!results.length)html+='<div class="gp-alert">No relevant records were found for this combination. Check the business category and funding purpose, then consult the official government business-support finder.</div>';
     html+='<div class="gp-report-group"><h3>What is still missing?</h3><ul class="gp-next-list">'+(missingSummary.length?missingSummary.map(function(x){return '<li>'+esc(x)+'</li>';}).join(''):'<li>No additional matching fields were identified, but providers may request further documents during underwriting.</li>')+'</ul>';
-    if(profile.stage==='newindustry')html+='<p><b>Industry transition:</b> Your total business operating history is not automatically the same as your experience in the target industry. Keep the two separate and prepare evidence of relevant management, trade, contracts, licensing and training experience.</p>';
+    if(profile.stage==='newindustry')html+='<p><b>Industry transition:</b> Your total business operating history is not automatically the same as your experience in the target industry. Keep the two separate and prepare evidence of relevant management, trade, contracts, licensing and training experience. Current industry entered: '+esc(profile.currentIndustry||'Not provided')+'; time in target industry: '+(val('gp_industryMonths')?esc(profile.industryMonths+' months'):'Not provided')+'.</p>';
     if(profile.cash>0&&profile.monthlyDebt>0)html+='<p><b>Cash-flow note:</b> You entered '+money(profile.cash)+' available monthly after existing debt payments. Compare this with the proposed new payment and retain a reserve for tax, payroll, seasonal changes and late customer payments. This is not a lender debt-service calculation.</p>';
     if(profile.receivables>0)html+='<p><b>Receivables:</b> You entered '+money(profile.receivables)+' in unpaid invoices. Prepare an aged receivables report and distinguish invoices from cash already collected.</p>';
     if(profile.contribution>0)html+='<p><b>Owner contribution:</b> Your entered contribution is '+money(profile.contribution)+'. Confirm whether the lender requires a minimum equity contribution or down payment.</p>';
