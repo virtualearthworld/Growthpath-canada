@@ -71,10 +71,10 @@
   function getProfile(){return {stage:val('gp_stage'),province:val('gp_province'),years:num('gp_years'),currentIndustry:val('gp_currentIndustry'),industryMonths:num('gp_industryMonths'),age:val('gp_ownerAge'),residency:val('gp_residency'),experience:val('gp_experience'),plan:val('gp_plan'),registered:val('gp_registered'),profit:val('gp_profit'),debt:num('gp_debt'),monthlyDebt:num('gp_monthlyDebt'),cash:num('gp_cash'),receivables:num('gp_receivables'),contracts:val('gp_contracts'),contribution:num('gp_contribution'),collateral:val('gp_collateral'),guarantee:val('gp_guarantee'),detail:val('gp_useDetail'),docs:(function(){var e=document.querySelector('#gp_docs');return e?Array.from(e.querySelectorAll('input:checked')).map(function(x){return x.value;}):[];})()};}
   function routeAssessment(p,profile,ctx){
     var m=meta[p.id]||{},missing=[],failed=[],notes=[],fit='needs';
-    var stage=profile.stage,actualRevenue=ctx.lastYear||ctx.ytd||0,ageOK=profile.age==='18to39',resOK=profile.residency==='citizen'||profile.residency==='pr';
+    var stage=profile.stage,actualRevenue=ctx.lastYear||0,ageOK=profile.age==='18to39',resOK=profile.residency==='citizen'||profile.residency==='pr';
     if(p.type==='tip')return null;
     if(m.kind==='startup'){
-      if(!['idea','prelaunch','under12','12to24'].includes(stage))return null;
+      if(stage&&['idea','prelaunch','under12','12to24'].indexOf(stage)<0)return null;
       if(!profile.age||profile.age==='prefernot')missing.push('owner age range');
       else if(!ageOK)failed.push('Futurpreneur Core Startup requires the applicant to be 18–39.');
       if(!profile.residency)missing.push('Canadian citizen or permanent-resident status');
@@ -109,7 +109,7 @@
         if(ctx.lastYear===0&&ctx.ytd===0)missing.push('actual revenue history to assess the published revenue benchmark of '+money(m.minRevenue));
         else failed.push('The last-year revenue entered is below BDC’s published '+money(m.minRevenue)+' annual-revenue screening criterion.');
       }
-      if(profile.years<2&&profile.stage!=='2to3'&&profile.stage!=='over3'&&profile.stage!=='newindustry')failed.push('The selected business history is below the 24-month screening point shown for this BDC product.');
+      if(val('gp_years')!==''&&profile.years<2)failed.push('The entered business history is below the 24-month screening point shown for this BDC product.');
       if(profile.registered==='no')failed.push('BDC requires an active Canadian business.');
       if(!profile.registered)missing.push('business registration / active status');
       notes.push('BDC states that meeting its basic criteria does not guarantee approval; it reviews the business and its owners.');
