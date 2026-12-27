@@ -11,6 +11,8 @@
     {id:'gp_ownerAge',label:'Owner age range',type:'select',options:[['','Choose age range'],['under18','Under 18'],['18to39','18–39'],['40plus','40 or older'],['prefernot','Prefer not to say']]},
     {id:'gp_residency',label:'Founder / controlling owner status (for relevant startup programs)',type:'select',options:[['','Choose status'],['citizen','Canadian citizen'],['pr','Permanent resident'],['other','Other status'],['prefernot','Prefer not to say']]},
     {id:'gp_experience',label:'Relevant experience in the business or target industry',type:'select',options:[['','Choose'],['yes','Yes'],['some','Some training or related experience'],['no','No'],['unknown','Not sure']]},
+    {id:'gp_fulltime',label:'Will the business create full-time sustainable work for the applicant?',type:'select',options:[['','Choose'],['yes','Yes'],['no','No'],['unsure','Not sure']]},
+    {id:'gp_contractor',label:'Are you applying as an agent or contractor for an existing business?',type:'select',options:[['','Choose'],['yes','Yes'],['no','No'],['unsure','Not sure']]},
     {id:'gp_plan',label:'Business plan and 24-month cash-flow forecast',type:'select',options:[['','Choose'],['both','Both are ready'],['plan','Business plan only'],['cashflow','Cash-flow forecast only'],['no','Neither is ready'],['working','In progress']]},
     {id:'gp_registered',label:'Is the business registered / active in Canada?',type:'select',options:[['','Choose'],['yes','Yes'],['no','No / not yet'],['unsure','Not sure']]},
     {id:'gp_profit',label:'Current financial position',type:'select',options:[['','Choose'],['profit','Currently profitable'],['break_even','Breaking even'],['loss','Currently operating at a loss'],['prelaunch','Not launched yet'],['unknown','Not sure']]},
@@ -68,7 +70,7 @@
     panel.addEventListener('change',write);panel.addEventListener('input',write);
   }
   function termsForPurpose(purpose,detail){var text=(String(purpose||'')+' '+String(detail||'')).toLowerCase(),terms=[];[['equipment',['equipment','vehicle','truck','trailer','tool','machinery','computer','software','asset','chair','station','kitchen','refrigeration']],['working',['working capital','cash flow','operating','payroll','inventory','line of credit','bills','materials','fuel','wages']],['materials',['materials','inventory','stock','supplies','purchase order']],['hire',['hire','staff','employee','apprentice','payroll','wage','training']],['expand',['leasehold','renovation','expansion','location','fit-out','construction']],['startup',['startup','start','launch','franchise']]].forEach(function(group){if(text.indexOf(group[0])>=0)terms=terms.concat(group[1]);});if(!terms.length)terms=['business','growth'];return terms;}
-  function getProfile(){return {stage:val('gp_stage'),province:val('gp_province'),years:num('gp_years'),currentIndustry:val('gp_currentIndustry'),industryMonths:num('gp_industryMonths'),age:val('gp_ownerAge'),residency:val('gp_residency'),experience:val('gp_experience'),plan:val('gp_plan'),registered:val('gp_registered'),profit:val('gp_profit'),debt:num('gp_debt'),monthlyDebt:num('gp_monthlyDebt'),cash:num('gp_cash'),receivables:num('gp_receivables'),contracts:val('gp_contracts'),contribution:num('gp_contribution'),collateral:val('gp_collateral'),guarantee:val('gp_guarantee'),detail:val('gp_useDetail'),docs:(function(){var e=document.querySelector('#gp_docs');return e?Array.from(e.querySelectorAll('input:checked')).map(function(x){return x.value;}):[];})()};}
+  function getProfile(){return {stage:val('gp_stage'),province:val('gp_province'),years:num('gp_years'),currentIndustry:val('gp_currentIndustry'),industryMonths:num('gp_industryMonths'),age:val('gp_ownerAge'),residency:val('gp_residency'),experience:val('gp_experience'),fulltime:val('gp_fulltime'),contractor:val('gp_contractor'),plan:val('gp_plan'),registered:val('gp_registered'),profit:val('gp_profit'),debt:num('gp_debt'),monthlyDebt:num('gp_monthlyDebt'),cash:num('gp_cash'),receivables:num('gp_receivables'),contracts:val('gp_contracts'),contribution:num('gp_contribution'),collateral:val('gp_collateral'),guarantee:val('gp_guarantee'),detail:val('gp_useDetail'),docs:(function(){var e=document.querySelector('#gp_docs');return e?Array.from(e.querySelectorAll('input:checked')).map(function(x){return x.value;}):[];})()};}
   function routeAssessment(p,profile,ctx){
     var m=meta[p.id]||{},missing=[],failed=[],notes=[],fit='needs';
     var stage=profile.stage,actualRevenue=ctx.lastYear||0,ageOK=profile.age==='18to39',resOK=profile.residency==='citizen'||profile.residency==='pr';
@@ -82,9 +84,12 @@
       if(!profile.experience)missing.push('relevant training or experience');
       else if(profile.experience==='no')failed.push('The program requires relevant training or experience.');
       if(!profile.plan)missing.push('business plan and 24-month cash-flow status');
-      else if(profile.plan==='no')notes.push('Prepare the business plan and 24-month cash-flow forecast before applying.');
-      else if(profile.plan!=='both')notes.push('Complete the missing business plan or 24-month cash-flow forecast.');
-      notes.push('Futurpreneur also reviews full-time sustainable employment, the business model and other program conditions.');
+      else if(profile.plan!=='both')missing.push('completed business plan and 24-month cash-flow forecast');
+      if(!profile.fulltime)missing.push('whether the business will create full-time sustainable work for the applicant');
+      else if(profile.fulltime==='no')failed.push('Futurpreneur requires the business to create full-time sustainable employment for the applicant (subject to offering-specific exceptions).');
+      if(!profile.contractor)missing.push('whether the applicant is acting as an agent or contractor for an existing business');
+      else if(profile.contractor==='yes')failed.push('Futurpreneur states applicants cannot be agents or contractors working for another existing business.');
+      notes.push('Futurpreneur also reviews the business model and other offering-specific conditions.');
       fit=failed.length?'bad':missing.length?'needs':'good';
     } else if(p.id==='csbfp'){
       if(profile.province==='')missing.push('business province / territory');
@@ -140,10 +145,12 @@
     var programs=window.programs||[],results=[];
     programs.forEach(function(p){if(p.businesses.indexOf('all')<0&&p.businesses.indexOf(businessId)<0)return;var a=routeAssessment(p,profile,ctx);if(a)results.push(a);});
     var stageLabel=labels[profile.stage]||'Not provided';
+    var generalMissing=[];
+    [['gp_stage','business stage'],['gp_province','province / territory'],['gp_years','total time in business'],['gp_profit','profitability'],['gp_debt','outstanding business debt'],['gp_monthlyDebt','monthly debt payments'],['gp_cash','cash available after costs and existing debt'],['gp_contracts','signed contracts / confirmed sales'],['gp_contribution','owner contribution'],['gp_collateral','collateral preference'],['gp_guarantee','personal-guarantee preference'],['gp_useDetail','itemized use of funds']].forEach(function(x){if(val(x[0])==='')generalMissing.push(x[1]);});
     var snapshot='<div class="funding-report-summary"><b>Your business profile snapshot</b><br>'+esc(businessName)+' · '+esc(purpose)+'<br>Business stage: '+esc(stageLabel)+' · Province: '+esc(profile.province||'Not provided')+'<br>Funding target: '+money(target)+' · Last-year actual revenue: '+money(lastYear)+' · Year-to-date: '+money(ytd)+' · Expected full-year revenue: '+money(projected)+'<br>Profitability: '+esc(profile.profit||'Not provided')+' · Time in business: '+esc(profile.years?profile.years+' years':'Not provided')+'<br>Existing debt: '+money(profile.debt)+' · Monthly debt payments: '+money(profile.monthlyDebt)+' · Cash after costs/debt: '+(val('gp_cash')?money(profile.cash):'Not provided')+'<br>Owner contribution: '+(val('gp_contribution')?money(profile.contribution):'Not provided')+' · Contracts: '+esc(profile.contracts||'Not provided')+'<br>Personal credit: '+(creditUnknown?'Not provided':esc(credit))+'</div>';
     var sections=[['Potential fit against published criteria','good'],['Possible route — information missing','needs'],['Published criterion appears unmet','bad']];
     var html=snapshot;
-    var missingSummary=[];
+    var missingSummary=generalMissing.slice();
     results.forEach(function(r){r.missing.forEach(function(x){if(missingSummary.indexOf(x)<0)missingSummary.push(x);});});
     sections.forEach(function(section){
       var items=results.filter(function(r){return r.fit===section[1];});
@@ -167,6 +174,8 @@
     if(profile.cash>0&&profile.monthlyDebt>0)html+='<p><b>Cash-flow note:</b> You entered '+money(profile.cash)+' available monthly after existing debt payments. Compare this with the proposed new payment and retain a reserve for tax, payroll, seasonal changes and late customer payments. This is not a lender debt-service calculation.</p>';
     if(profile.receivables>0)html+='<p><b>Receivables:</b> You entered '+money(profile.receivables)+' in unpaid invoices. Prepare an aged receivables report and distinguish invoices from cash already collected.</p>';
     if(profile.contribution>0)html+='<p><b>Owner contribution:</b> Your entered contribution is '+money(profile.contribution)+'. Confirm whether the lender requires a minimum equity contribution or down payment.</p>';
+    if(profile.docs.length)html+='<p><b>Documents already available:</b> '+esc(profile.docs.join(', '))+'.</p>';
+    else html+='<p><b>Documents:</b> You have not selected any documents as ready yet. Use the checklist above to identify what you can prepare.</p>';
     html+='<h3>Practical next steps</h3><ol class="gp-next-list"><li>Prepare an itemized funding budget and supplier quotes for the exact use of funds.</li><li>Gather the available financial statements, business tax filings, bank statements, contracts and business registration documents.</li><li>Prepare a monthly cash-flow forecast that includes existing debt, proposed repayments, payroll, taxes, seasonality and late customer payments.</li><li>For construction, include signed contracts, job budgets, gross margins, receivables, holdbacks and supplier payment timing.</li><li>Contact the provider using its official page and confirm current eligibility, fees, repayment frequency, security, personal guarantee and total repayment in writing.</li><li>Apply only after reviewing the full cost and confirming the business can afford repayments under a conservative scenario.</li></ol></div>';
     html+='<div class="gp-alert"><b>Important:</b> This is a preliminary rules-based screening report, not AI, underwriting, financial advice, a credit decision or a promise of eligibility or approval. A “potential fit” means only that the information entered does not conflict with the published screening points recorded here. Some provider requirements may be unpublished or may have changed.</div>';
     host.innerHTML=html;host.hidden=false;host.scrollIntoView({behavior:'smooth',block:'start'});
