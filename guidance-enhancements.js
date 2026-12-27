@@ -54,7 +54,7 @@
   function fieldHtml(f){var html='<div class="gp-field '+(f.type==='textarea'?'gp-wide':'')+'"><label for="'+f.id+'">'+esc(f.label)+'</label>';
     if(f.type==='select')html+='<select id="'+f.id+'">'+optionsHtml(f.options)+'</select>';
     else if(f.type==='textarea')html+='<textarea id="'+f.id+'" rows="2" placeholder="'+esc(f.placeholder||'')+'"></textarea>';
-    else if(f.type==='multi')html+='<div class="gp-checks">'+f.options.map(function(o){return '<label><input type="checkbox" value="'+esc(o[0])+'"> '+esc(o[1])+'</label>';}).join('')+'</div>';
+    else if(f.type==='multi')html+='<div id="'+f.id+'" class="gp-checks">'+f.options.map(function(o){return '<label><input type="checkbox" value="'+esc(o[0])+'"> '+esc(o[1])+'</label>';}).join('')+'</div>';
     else html+='<input id="'+f.id+'" type="'+f.type+'" min="'+f.min+'" max="'+f.max+'" step="'+f.step+'" placeholder="'+esc(f.placeholder||'')+'">';
     return html+'</div>';}
   function mount(){
@@ -75,7 +75,7 @@
     if(p.type==='tip')return null;
     if(m.kind==='startup'){
       if(!['idea','prelaunch','under12','12to24'].includes(stage))return null;
-      if(!profile.age)missing.push('owner age range');
+      if(!profile.age||profile.age==='prefernot')missing.push('owner age range');
       else if(!ageOK)failed.push('Futurpreneur Core Startup requires the applicant to be 18–39.');
       if(!profile.residency)missing.push('Canadian citizen or permanent-resident status');
       else if(!resOK)failed.push('Futurpreneur Core Startup requires Canadian citizenship or permanent residence.');
@@ -88,11 +88,11 @@
       fit=failed.length?'bad':missing.length?'needs':'good';
     } else if(p.id==='csbfp'){
       if(profile.province==='')missing.push('business province / territory');
-      if(profile.registered==='')missing.push('business registration status');
-      else if(profile.registered==='no')failed.push('The business must be operating in Canada; complete registration/launch requirements before applying.');
+      if(profile.registered==='')missing.push('business registration / active status');
+      else if(profile.registered==='no'&&(stage==='idea'||stage==='prelaunch'))notes.push('Confirm the required registration and active-business steps with the participating financial institution before applying.');
       if(ctx.businessId==='agriculture')failed.push('Farming businesses are excluded from CSBFP.');
       if(actualRevenue>10000000)failed.push('The published gross-revenue ceiling is $10 million.');
-      if(!actualRevenue&&stage!=='idea'&&stage!=='prelaunch')missing.push('actual gross annual revenue');
+      if(!ctx.lastYear&&stage!=='idea'&&stage!=='prelaunch')missing.push('actual gross annual revenue from the last completed year');
       if(!ctx.useTerms.length)missing.push('specific intended use of funds');
       notes.push('No published minimum annual-revenue threshold. Most Canadian start-ups and existing eligible small businesses with gross revenue of $10 million or less may apply.');
       notes.push('Term loans can cover eligible commercial property, equipment, leasehold improvements, intangible assets and working-capital costs; a line of credit can cover working-capital costs.');
@@ -100,7 +100,7 @@
       fit=failed.length?'bad':missing.length?'needs':'good';
     } else if(m.kind==='lender'&&p.id.indexOf('bdc-small-loan-')===0){
       if(!profile.province)missing.push('business province / territory');
-      if(!profile.years&&profile.years!==0)missing.push('time in business');
+      if(val('gp_years')==='')missing.push('time in business');
       if(!profile.profit)missing.push('profitability');
       else if(profile.profit!=='profit')failed.push('BDC publishes current profitability as a key screening criterion for this loan.');
       if(!ctx.creditUnknown&&ctx.credit<600)failed.push('BDC publishes a personal credit score of 600 or higher as a basic screening criterion.');
@@ -115,6 +115,7 @@
       notes.push('BDC states that meeting its basic criteria does not guarantee approval; it reviews the business and its owners.');
       fit=failed.length?'bad':missing.length?'needs':'good';
     } else {
+      if(m.kind==='private'&&['idea','prelaunch','under12'].indexOf(stage)>=0)return null;
       if(!profile.province)missing.push('business province / territory');
       if(!profile.stage)missing.push('business stage');
       if(!profile.profit)missing.push('profitability');
