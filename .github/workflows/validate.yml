@@ -1,0 +1,22 @@
+name: Validate GrowthPath
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Check enhancement JavaScript syntax
+        run: node --check guidance-enhancements.js
+      - name: Validate funding database JSON
+        run: node -e "JSON.parse(require('fs').readFileSync('programs.json','utf8')); console.log('programs.json is valid JSON')"
+      - name: Verify both entry pages load the enhancement
+        run: node -e "const fs=require('fs'); for (const f of ['index.html','roadmap.html']) { const s=fs.readFileSync(f,'utf8'); if (!s.includes('guidance-enhancements.js')) throw new Error(f+' is missing the enhancement script'); } console.log('Both pages include the guidance enhancement')"
