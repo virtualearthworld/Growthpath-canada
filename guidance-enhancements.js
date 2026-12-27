@@ -160,14 +160,19 @@
       var items=results.filter(function(r){return r.fit===section[1];});
       if(!items.length)return;
       html+='<div class="gp-report-group"><h3>'+section[0]+'</h3>';
-      items.forEach(function(r){
-        var p=r.program,kind=r.kind==='public'?'Government / public program':r.kind==='startup'?'Startup financing':r.kind==='asset'?'Equipment / asset financing':r.kind==='private'?'Private lender — verify criteria':'Business financing';
-        html+='<article class="gp-report-card"><span class="gp-report-status '+section[1]+'">'+section[0]+'</span><h4>'+esc(p.name)+'</h4><p><b>Route type:</b> '+kind+'</p><p><b>Why it appears:</b> '+esc(p.note||'Review provider information.')+'</p>';
-        if(r.failed.length)html+='<p><b>Potential barrier:</b> '+esc(r.failed.join(' '))+'</p>';
-        if(r.missing.length)html+='<p><b>Still needed:</b> '+esc(r.missing.join('; '))+'.</p>';
-        r.notes.forEach(function(n){html+='<p>'+esc(n)+'</p>';});
-        html+='<p><b>Published amount information:</b> '+esc(p.amountLabel||((p.max>0)?'Published maximum '+money(p.max)+'; conditions and sub-limits apply':'No fixed amount recorded in this database'))+'</p>';
-        html+='<a href="'+esc(p.url)+'" target="_blank" rel="noopener">Open official / provider information ↗</a><p class="gp-muted">Database last checked: '+esc(p.checked||'not recorded')+'. Verify current terms directly before applying.</p></article>';
+      var kindGroups=[['public','Government programs and public incentives'],['startup','Startup financing'],['lender','Bank and development-lender financing'],['private','Private lenders — criteria need provider confirmation'],['asset','Equipment and asset financing'],['other','Other financing routes']];
+      kindGroups.forEach(function(group){
+        var grouped=items.filter(function(r){return r.kind===group[0];});if(!grouped.length)return;
+        html+='<h4>'+group[1]+'</h4>';
+        grouped.forEach(function(r){
+          var p=r.program;
+          html+='<article class="gp-report-card"><span class="gp-report-status '+section[1]+'">'+section[0]+'</span><h4>'+esc(p.name)+'</h4><p><b>Why it appears:</b> '+esc(p.note||'Review provider information.')+'</p>';
+          if(r.failed.length)html+='<p><b>Potential barrier:</b> '+esc(r.failed.join(' '))+'</p>';
+          if(r.missing.length)html+='<p><b>Still needed:</b> '+esc(r.missing.join('; '))+'.</p>';
+          r.notes.forEach(function(n){html+='<p>'+esc(n)+'</p>';});
+          html+='<p><b>Published amount information:</b> '+esc(p.amountLabel||((p.max>0)?'Published maximum '+money(p.max)+'; conditions and sub-limits apply':'No fixed amount recorded in this database'))+'</p>';
+          html+='<a href="'+esc(p.url)+'" target="_blank" rel="noopener">Open official / provider information ↗</a><p class="gp-muted">Database last checked: '+esc(p.checked||'not recorded')+'. Verify current terms directly before applying.</p></article>';
+        });
       });
       html+='</div>';
     });
