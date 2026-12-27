@@ -300,6 +300,24 @@
   .generate-results:hover{filter:brightness(1.12);transform:translateY(-1px)}
   .generated-output[hidden]{display:none!important}
 
+  .funding-action-feature{margin:18px 0 20px;padding:18px;border:2px solid #8fe6ff;border-radius:18px;background:radial-gradient(circle at 90% 0%,rgba(143,230,255,.18),transparent 42%),linear-gradient(145deg,#203c62,#13213d);box-shadow:0 10px 26px #0003}
+  .funding-action-feature .feature-kicker{font-size:.7rem;font-weight:900;letter-spacing:1.4px;color:#9fffe5;text-transform:uppercase}
+  .funding-action-feature h3{font-size:1.35rem;color:#fff;margin:6px 0}
+  .funding-action-feature p{font-size:.84rem;line-height:1.5;color:#dceaff;margin:6px 0 12px}
+  .funding-action-feature .feature-btn{border:0;border-radius:11px;padding:12px 17px;background:linear-gradient(90deg,#ffe27b,#72f0ce);color:#15233c;font-weight:900;cursor:pointer}
+  .funding-action-output{margin-top:16px}
+  .funding-action-output[hidden]{display:none!important}
+  .funding-report-summary{padding:13px;border-radius:12px;background:#0d1b34;border:1px solid #526b99;line-height:1.55;font-size:.82rem;margin-bottom:12px}
+  .funding-report-list{display:grid;grid-template-columns:1fr;gap:10px}
+  .funding-report-option{padding:13px;border-radius:12px;background:#152a49;border:1px solid #60749c}
+  .funding-report-option h4{font-size:.98rem;color:#fff;margin:7px 0}
+  .funding-report-option p{margin:6px 0;font-size:.78rem;line-height:1.5;color:#d5e3fa}
+  .funding-report-option .report-status{font-size:.67rem;font-weight:900;letter-spacing:.4px;color:#9fffe5}
+  .funding-report-option a{display:inline-block;margin-top:7px;font-size:.78rem;font-weight:800}
+  .funding-report-next{padding:13px;border-radius:12px;background:#102a38;border:1px solid #59dfc2;margin-top:12px}
+  .funding-report-next h4{color:#9fffe5;margin:0 0 7px}
+  .funding-report-next ul{padding-left:19px;margin:7px 0}
+  .funding-report-next li{font-size:.78rem;line-height:1.5;margin:5px 0;color:#dceaff}
   .guidance-ai-notice{display:flex;gap:13px;align-items:flex-start;margin:14px 0 18px;padding:15px 16px;border:1px solid #76c9e8;border-radius:15px;background:linear-gradient(135deg,rgba(31,91,124,.55),rgba(49,43,100,.58));box-shadow:0 8px 22px #0002}
   .guidance-ai-icon{display:grid;place-items:center;flex:none;width:42px;height:42px;border-radius:13px;background:linear-gradient(135deg,#8fe6ff,#b9a5ff);color:#17213d;font-size:1.55rem;font-weight:900}
   .guidance-ai-notice strong{display:block;color:#fff;font-size:.98rem;margin:1px 0 5px}
@@ -435,6 +453,14 @@
   <section class="funding-screen" id="fundingGuidanceScreen">
     <button class="funding-top-back" id="fundingGuidanceBack" type="button">← Back to funding choices</button>
     <div class="funding-screen-head"><div class="funding-kicker">GROWTHPATH SUPPORT</div><h2 id="guidanceHeading">Help and guidance from us</h2><p>Use your business information to understand funding needs, prepare documents, estimate repayments and plan your next steps. These tools provide guidance and estimates—not lender eligibility decisions or approval.</p><div class="guidance-ai-notice" role="note"><span class="guidance-ai-icon" aria-hidden="true">✦</span><div><strong>AI Business & Funding Advisor — Coming Soon</strong><p>AI-powered conversations and personalized funding reports are planned for a future release. For now, these free planning tools help you organize your information, calculate estimates and review official funding requirements. No paid AI service is used in this version.</p></div></div></div>
+    <section class="funding-action-feature" aria-labelledby="fundingActionReportTitle">
+      <div class="feature-kicker">Your main GrowthPath report · Start here</div>
+      <h3 id="fundingActionReportTitle">Personalized Funding Action Report</h3>
+      <p>Use the business type, funding purpose, requested amount, revenue history and credit choice you already entered. GrowthPath will prepare a practical shortlist from its current funding records, explain the published revenue markers, identify information still missing and show the next steps.</p>
+      <button type="button" class="feature-btn" data-build-funding-report>Build My Funding Action Report</button>
+      <div id="fundingActionReportOutput" class="funding-action-output" hidden aria-live="polite"></div>
+      <p class="small">This first version uses rules and the funding database—not paid AI. A relevance match is not a lender eligibility decision, offer or promise of approval.</p>
+    </section>
     <div class="guidance-launch-grid" aria-label="Choose a GrowthPath guidance tool"><button type="button" class="guidance-launch-tile" data-guidance-open="readiness" aria-controls="guidance-panel-readiness" aria-expanded="false"><span class="guidance-launch-number">01</span><span class="guidance-launch-icon" aria-hidden="true">📋</span><strong>Funding Readiness</strong><small>Prepare your documents and application details.</small><span class="guidance-launch-hint">Open tool <b>↗</b></span></button><button type="button" class="guidance-launch-tile" data-guidance-open="gap" aria-controls="guidance-panel-gap" aria-expanded="false"><span class="guidance-launch-number">02</span><span class="guidance-launch-icon" aria-hidden="true">🧮</span><strong>Funding Gap Calculator</strong><small>Estimate how much outside funding your project needs.</small><span class="guidance-launch-hint">Open tool <b>↗</b></span></button><button type="button" class="guidance-launch-tile" data-guidance-open="affordability" aria-controls="guidance-panel-affordability" aria-expanded="false"><span class="guidance-launch-number">03</span><span class="guidance-launch-icon" aria-hidden="true">💳</span><strong>Loan Affordability Checker</strong><small>Estimate payments against available monthly cash.</small><span class="guidance-launch-hint">Open tool <b>↗</b></span></button><button type="button" class="guidance-launch-tile" data-guidance-open="compare" aria-controls="guidance-panel-compare" aria-expanded="false"><span class="guidance-launch-number">04</span><span class="guidance-launch-icon" aria-hidden="true">⚖️</span><strong>Compare Funding Offers</strong><small>Review rates, fees, repayment and guarantees.</small><span class="guidance-launch-hint">Open tool <b>↗</b></span></button><button type="button" class="guidance-launch-tile" data-guidance-open="action" aria-controls="guidance-panel-action" aria-expanded="false"><span class="guidance-launch-number">05</span><span class="guidance-launch-icon" aria-hidden="true">🚀</span><strong>Business Growth Action Plan</strong><small>Get practical steps to strengthen and grow.</small><span class="guidance-launch-hint">Open tool <b>↗</b></span></button><button type="button" class="guidance-launch-tile" data-guidance-open="sector" aria-controls="guidance-panel-sector" aria-expanded="false"><span class="guidance-launch-number">06</span><span class="guidance-launch-icon" aria-hidden="true">🏢</span><strong>Business-Specific Guide</strong><small>Explore priorities for your business sector.</small><span class="guidance-launch-hint">Open tool <b>↗</b></span></button><button type="button" class="guidance-launch-tile" data-guidance-open="plan" aria-controls="guidance-panel-plan" aria-expanded="false"><span class="guidance-launch-number">07</span><span class="guidance-launch-icon" aria-hidden="true">🗓️</span><strong>30 / 60 / 90-Day Plan</strong><small>Organize your next three months of action.</small><span class="guidance-launch-hint">Open tool <b>↗</b></span></button><button type="button" class="guidance-launch-tile" data-guidance-open="dashboard" aria-controls="guidance-panel-dashboard" aria-expanded="false"><span class="guidance-launch-number">08</span><span class="guidance-launch-icon" aria-hidden="true">📊</span><strong>My Funding & Growth Dashboard</strong><small>Track opportunities and prepare a guidance summary.</small><span class="guidance-launch-hint">Open tool <b>↗</b></span></button></div>
     <div class="guidance-panels"><section class="guidance-panel" id="guidance-panel-readiness" hidden><div class="guidance-panel-head"><div><span class="funding-kicker">GROWTHPATH TOOL</span><h3>Funding Readiness</h3><p>Build your document and preparation checklist before contacting a lender or program administrator. This is not an approval checklist.</p></div><button type="button" class="guidance-panel-close" data-guidance-close aria-label="Close Funding Readiness">✕</button></div><div class="guidance-tool guidance-wide">
         <h3>Your funding readiness checklist</h3>
@@ -1283,10 +1309,59 @@ fetch('programs.json')
       ].map(function(x){return '<div class="guidance-tracker-item"><strong>'+x[0]+'</strong><small>'+safe(x[1])+'</small></div>';}).join('');
   }
   }
+  function buildFundingActionReport(){
+    var host=document.getElementById('fundingActionReportOutput');
+    if(!host)return;
+    var biz=document.getElementById('biz');
+    var businessName=biz&&biz.options[biz.selectedIndex]?biz.options[biz.selectedIndex].text:'Business not selected';
+    var businessId=biz?biz.value:'all';
+    var purpose=journeyPurposeLabel();
+    var target=Math.max(0,Number(document.getElementById('fundingTarget').value)||0);
+    var projected=Math.max(0,Number(document.getElementById('rev_projected').value)||0);
+    var twoYears=Math.max(0,Number(document.getElementById('rev_two_years').value)||0);
+    var lastYear=Math.max(0,Number(document.getElementById('rev_last_year').value)||0);
+    var ytd=Math.max(0,Number(document.getElementById('rev_ytd').value)||0);
+    var creditUnknown=document.getElementById('businessCreditUnknown').checked;
+    var credit=creditUnknown?'Not provided':document.getElementById('businessCreditScore').value;
+    var complete=financialProfileComplete();
+    var terms=fundingPurposeTerms();
+    var candidates=programs.filter(fits).map(function(p){
+      var searchable=(p.name+' '+p.note+' '+(p.milestoneNote||'')).toLowerCase();
+      var hits=terms.filter(function(term){return searchable.indexOf(term)>=0;}).length;
+      var sectorSpecific=p.businesses.indexOf(businessId)>=0;
+      var always=isAlwaysAvailable(p);
+      var marker=programAt(p);
+      var revenueMarkerMet=always||projected>=marker;
+      var score=hits*3+(sectorSpecific?4:1)+(always?3:0)+(revenueMarkerMet?2:0);
+      if(target>0&&p.max>0)score+=p.max>=target?2:-1;
+      if(p.type==='tip')score-=3;
+      return {program:p,score:score,hits:hits,always:always,marker:marker,revenueMarkerMet:revenueMarkerMet,sectorSpecific:sectorSpecific};
+    });
+    candidates.sort(function(a,b){return b.score-a.score;});
+    var selected=candidates.filter(function(x){return x.program.type!=='tip';}).slice(0,4);
+    var summary='<div class="funding-report-summary"><b>Your profile snapshot</b><br>'+safe(businessName)+' · '+safe(purpose)+'<br>Funding target: '+fmt(target)+' · Expected full-year revenue: '+fmt(projected)+'<br>Revenue history: '+fmt(twoYears)+' two years ago · '+fmt(lastYear)+' last year · '+fmt(ytd)+' year-to-date<br>Owner personal credit score: '+safe(String(credit))+'<br><br><b>Profile status:</b> '+(complete?'All four revenue inputs and the credit-score choice are complete.':'Some revenue or credit inputs have not yet been confirmed. Return to the financial profile and complete them for a more useful screening snapshot.')+'</div>';
+    var options='';
+    if(!selected.length){
+      options='<div class="funding-report-option"><h4>No matching funding records available</h4><p>The current database did not return a relevant non-tip record for this business category. Check the business category and try again later.</p></div>';
+    }else{
+      options='<div class="funding-report-list">'+selected.map(function(item){
+        var p=item.program;
+        var revenueStatus=item.always?'No published annual-revenue unlock marker in this database':('Database revenue marker: '+fmt(item.marker)+' — '+(item.revenueMarkerMet?'your entered projection reaches this marker':'your entered projection is below this marker'));
+        var matchReason=item.hits?'Purpose wording overlaps '+item.hits+' funding-use term(s) in this record.':(item.sectorSpecific?'The record is listed for this business category.':'The record is listed for all business categories; purpose fit needs confirmation.');
+        return '<article class="funding-report-option"><div class="report-status">'+safe(typeLabel(p))+' · '+safe(revenueStatus)+'</div><h4>'+safe(p.name)+'</h4><p><b>Why it appears:</b> '+safe(matchReason)+'</p><p><b>Published information:</b> '+safe(p.note)+'</p>'+(p.milestoneNote?'<p><b>What to verify:</b> '+safe(p.milestoneNote)+'</p>':'')+'<p><b>Published amount information:</b> '+safe(amountText(p))+'</p><a href="'+safe(p.url)+'" target="_blank" rel="noopener">Review provider or official program requirements ↗</a><p class="small">Record last checked: '+safe(p.checked||'date not listed')+'. Confirm the current rules directly before applying.</p></article>';
+      }).join('')+'</div>';
+    }
+    var creditNote=creditUnknown?'Your credit score is unknown. Check your personal credit report before relying on credit-based lender screening.':(Number(credit)<600?'Your entered score is below GrowthPath’s 600-point screening reference. Some lenders may be harder to access, but this is not a universal minimum and does not rule out every program.':'Your entered score is at or above GrowthPath’s 600-point screening reference. This alone does not establish lender eligibility.');
+    var next='<div class="funding-report-next"><h4>What is still missing before a reliable lender fit can be assessed?</h4><ul><li>Business location and exact time operating.</li><li>Profitability, recent financial statements and business bank statements.</li><li>Existing loan balances, monthly debt payments and cash-flow available for repayment.</li><li>Itemized project costs, supplier quotes and how much of the cost you can contribute.</li><li>Whether collateral or a personal guarantee is acceptable, if a provider requires one.</li></ul><p><b>Credit context:</b> '+safe(creditNote)+'</p><h4>Recommended next actions</h4><ul><li>Collect a written quote or itemized budget for the '+safe(purpose.toLowerCase())+' project.</li><li>Prepare the last two years of financial statements and the latest year-to-date profit-and-loss statement.</li><li>Build a monthly cash-flow forecast and list all existing debt payments.</li><li>Open the official/provider links above, confirm the current criteria and ask whether your intended use and business stage are eligible before submitting an application.</li></ul></div>';
+    host.innerHTML=summary+'<h3>Funding routes to investigate first</h3>'+options+next;
+    host.hidden=false;
+    host.scrollIntoView({behavior:'smooth',block:'start'});
+  }
   function init(){
     if(!document.getElementById('fundingGuidanceScreen'))return;
     refreshReadiness();renderTracker();
     document.getElementById('fundingGuidanceScreen').addEventListener('click',function(e){
+      if(e.target.closest('[data-build-funding-report]')){buildFundingActionReport();return;}
       var btn=e.target.closest('[data-generate-guidance]');if(!btn)return;
       var kind=btn.getAttribute('data-generate-guidance');
       if(kind==='readiness'){
