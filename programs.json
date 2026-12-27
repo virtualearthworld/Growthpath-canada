@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-25",
+  "updated": "2026-12-26",
   "businesses": [
     {
       "id": "all",
@@ -64,11 +64,32 @@
       ],
       "note": "Startup financing up to $75,000 including BDC financing, plus mentorship. Review current eligibility rules; not every business or applicant qualifies.",
       "url": "https://futurpreneur.ca/en/offering/core-startup/",
-      "checked": "2026-12-25",
+      "checked": "2026-12-26",
       "tier": "copper",
       "amountLabel": "Up to $75,000",
       "milestoneNote": "Eligibility is based on founder age, business stage and program rules—not this revenue milestone.",
-      "unlockMode": "always"
+      "unlockMode": "always",
+      "screening": {
+        "criteriaStatus": "verified_core_startup",
+        "businessStages": [
+          "idea",
+          "prelaunch",
+          "early_startup"
+        ],
+        "ownerAge": {
+          "min": 18,
+          "max": 39
+        },
+        "residency": [
+          "Canadian citizen",
+          "Permanent resident"
+        ],
+        "requiresRelevantTrainingOrExperience": true,
+        "requiresBusinessPlan": true,
+        "requires24MonthCashFlow": true,
+        "otherConditions": "Full-time sustainable employment and offering-specific conditions apply; applicant cannot be an agent or contractor for an existing business.",
+        "source": "https://futurpreneur.ca/en/eligibility/"
+      }
     },
     {
       "id": "csbfp",
@@ -80,11 +101,35 @@
       ],
       "note": "Government-backed loan program delivered by banks and credit unions. Most Canadian start-ups and existing small businesses with gross annual revenue of $10 million or less may apply (farming businesses are excluded). Eligible uses include commercial property, new or used equipment, leasehold improvements, eligible intangible assets and working capital. Program ceiling: up to $1 million in term loans plus up to $150,000 in a line of credit; sub-limits apply. The financial institution decides whether to approve the loan. This is a loan, not a grant.",
       "url": "https://ised-isde.canada.ca/site/canada-small-business-financing-program/en/find-loan-your-small-business/helping-small-businesses-get-loans",
-      "checked": "2026-12-25",
+      "checked": "2026-12-26",
       "tier": "copper",
       "amountLabel": "Up to $1.15M total: $1M term loan + $150K line of credit (sub-limits apply)",
       "milestoneNote": "No minimum annual-revenue threshold is published; eligible start-ups and existing businesses up to $10M gross annual revenue may apply, subject to program rules and lender approval.",
-      "unlockMode": "always"
+      "unlockMode": "always",
+      "screening": {
+        "criteriaStatus": "verified_program_level",
+        "businessStages": [
+          "start-up",
+          "existing"
+        ],
+        "grossAnnualRevenueMax": 10000000,
+        "excludes": [
+          "farming businesses"
+        ],
+        "publishedMinimumRevenue": null,
+        "eligibleTermLoanUses": [
+          "commercial real property purchase or improvement",
+          "new or used equipment including commercial vehicles",
+          "leasehold improvements",
+          "eligible intangible assets",
+          "working capital costs"
+        ],
+        "eligibleLineOfCreditUses": [
+          "working capital costs"
+        ],
+        "delivery": "Participating bank, credit union or caisse populaire; the financial institution decides whether to approve.",
+        "source": "https://ised-isde.canada.ca/site/canada-small-business-financing-program/en/frequently-asked-questions-small-businesses"
+      }
     },
     {
       "id": "apprenticeship-service",
@@ -128,10 +173,20 @@
       ],
       "note": "BDC's current page lists these basic screening criteria for its up-to-$100,000 product: at least $100,000 annual revenue, personal credit score of 600 or higher, currently generating profits and operating in Canada. The page says businesses generally have at least 24 months of revenue-generating operations, with a note that some businesses operating 12 to 24 months may face longer timelines, additional fees and different criteria. Meeting the criteria does not guarantee approval.",
       "url": "https://www.bdc.ca/en/financing/small-business-loan",
-      "checked": "2026-12-25",
+      "checked": "2026-12-26",
       "tier": "silver",
       "amountLabel": "Up to $100,000",
-      "milestoneNote": "Published annual-revenue screening benchmark: $100,000. Also review profitability, credit, operating history and BDC's 12-to-24-month qualification note."
+      "milestoneNote": "Published annual-revenue screening benchmark: $100,000. Also review profitability, credit, operating history and BDC's 12-to-24-month qualification note.",
+      "screening": {
+        "criteriaStatus": "verified_basic_screening",
+        "minimumAnnualRevenue": 100000,
+        "minimumPersonalCreditScore": 600,
+        "requiresCurrentProfitability": true,
+        "minimumOperatingMonths": 24,
+        "location": "Canada",
+        "approval": "Full review required; meeting criteria does not guarantee approval.",
+        "source": "https://www.bdc.ca/en/financing/small-business-loan"
+      }
     },
     {
       "id": "truck-asset-finance",
@@ -146,7 +201,11 @@
       "url": "https://www.bdc.ca/en/articles-tools/money-finance/get-financing/how-finance-truck-or-trailer-purchase",
       "checked": "2026-12-25",
       "milestoneNote": "No published minimum annual-revenue threshold for this resource. It is shown at every revenue level; its own eligibility and eligible-use rules still apply.",
-      "unlockMode": "always"
+      "unlockMode": "always",
+      "screening": {
+        "criteriaStatus": "product_specific_confirmation_required",
+        "instruction": "A relevant asset category is not an eligibility decision. Confirm asset eligibility, business stage, down payment, security, term and total cost with the provider."
+      }
     },
     {
       "id": "restaurant-equipment",
@@ -161,7 +220,11 @@
       "url": "https://www.bdc.ca/en/financing/equipment-loan",
       "checked": "2026-12-25",
       "milestoneNote": "No published minimum annual-revenue threshold for this resource. It is shown at every revenue level; its own eligibility and eligible-use rules still apply.",
-      "unlockMode": "always"
+      "unlockMode": "always",
+      "screening": {
+        "criteriaStatus": "product_specific_confirmation_required",
+        "instruction": "A relevant asset category is not an eligibility decision. Confirm asset eligibility, business stage, down payment, security, term and total cost with the provider."
+      }
     },
     {
       "id": "salon-equipment",
@@ -176,7 +239,11 @@
       "url": "https://www.bdc.ca/en/financing/equipment-loan",
       "checked": "2026-12-25",
       "milestoneNote": "No published minimum annual-revenue threshold for this resource. It is shown at every revenue level; its own eligibility and eligible-use rules still apply.",
-      "unlockMode": "always"
+      "unlockMode": "always",
+      "screening": {
+        "criteriaStatus": "product_specific_confirmation_required",
+        "instruction": "A relevant asset category is not an eligibility decision. Confirm asset eligibility, business stage, down payment, security, term and total cost with the provider."
+      }
     },
     {
       "id": "construction-equipment",
@@ -191,7 +258,11 @@
       "url": "https://www.bdc.ca/en/financing/equipment-loan",
       "checked": "2026-12-25",
       "milestoneNote": "No published minimum annual-revenue threshold for this resource. It is shown at every revenue level; its own eligibility and eligible-use rules still apply.",
-      "unlockMode": "always"
+      "unlockMode": "always",
+      "screening": {
+        "criteriaStatus": "product_specific_confirmation_required",
+        "instruction": "A relevant asset category is not an eligibility decision. Confirm asset eligibility, business stage, down payment, security, term and total cost with the provider."
+      }
     },
     {
       "id": "retail-fixtures",
@@ -206,7 +277,11 @@
       "url": "https://www.bdc.ca/en/financing/equipment-loan",
       "checked": "2026-12-25",
       "milestoneNote": "No published minimum annual-revenue threshold for this resource. It is shown at every revenue level; its own eligibility and eligible-use rules still apply.",
-      "unlockMode": "always"
+      "unlockMode": "always",
+      "screening": {
+        "criteriaStatus": "product_specific_confirmation_required",
+        "instruction": "A relevant asset category is not an eligibility decision. Confirm asset eligibility, business stage, down payment, security, term and total cost with the provider."
+      }
     },
     {
       "id": "online-tech",
@@ -221,7 +296,11 @@
       "url": "https://www.ised-isde.canada.ca/site/canada-small-business-financing-program/en/canada-small-business-financing-program/find-loan-your-small-business/helping-small-businesses-get-loans",
       "checked": "2026-12-25",
       "milestoneNote": "No published minimum annual-revenue threshold for this resource. It is shown at every revenue level; its own eligibility and eligible-use rules still apply.",
-      "unlockMode": "always"
+      "unlockMode": "always",
+      "screening": {
+        "criteriaStatus": "product_specific_confirmation_required",
+        "instruction": "A relevant asset category is not an eligibility decision. Confirm asset eligibility, business stage, down payment, security, term and total cost with the provider."
+      }
     },
     {
       "id": "services-equipment",
@@ -236,7 +315,11 @@
       "url": "https://www.bdc.ca/en/financing/equipment-loan",
       "checked": "2026-12-25",
       "milestoneNote": "No published minimum annual-revenue threshold for this resource. It is shown at every revenue level; its own eligibility and eligible-use rules still apply.",
-      "unlockMode": "always"
+      "unlockMode": "always",
+      "screening": {
+        "criteriaStatus": "product_specific_confirmation_required",
+        "instruction": "A relevant asset category is not an eligibility decision. Confirm asset eligibility, business stage, down payment, security, term and total cost with the provider."
+      }
     },
     {
       "id": "growth-government-finder",
@@ -311,9 +394,19 @@
         "all"
       ],
       "url": "https://www.bdc.ca/en/financing/small-business-loan",
-      "checked": "2026-12-25",
+      "checked": "2026-12-26",
       "note": "BDC's current page lists at least $250,000 annual revenue, personal credit score of 600 or higher, current profitability and financial statements for the last 24 months as basic screening criteria for the over-$100,000 to $350,000 range. BDC reviews the full business and owners; approval and amount are not guaranteed.",
-      "milestoneNote": "Published annual-revenue screening benchmark: $250,000 for the larger loan range; full underwriting still applies."
+      "milestoneNote": "Published annual-revenue screening benchmark: $250,000 for the larger loan range; full underwriting still applies.",
+      "screening": {
+        "criteriaStatus": "verified_basic_screening",
+        "minimumAnnualRevenue": 250000,
+        "minimumPersonalCreditScore": 600,
+        "requiresCurrentProfitability": true,
+        "financialStatementsMonths": 24,
+        "location": "Canada",
+        "approval": "Full review required; meeting criteria does not guarantee approval.",
+        "source": "https://www.bdc.ca/en/financing/small-business-loan"
+      }
     },
     {
       "id": "driven-business-loan",
@@ -329,7 +422,11 @@
       "url": "https://www.driven.ca/small-business-loans",
       "checked": "2026-12-25",
       "note": "Driven's current website lists basic requirements including a Canadian registered business, at least 6 months operating, $120,000 annual revenue, a 600+ FICO score, and a dedicated business bank account. Its advertised loan range is $10,000 to $500,000 with terms up to 24 months. Review repayment frequency, fixed fees and the full agreement before applying; meeting minimums does not guarantee approval.",
-      "milestoneNote": "Revenue benchmark: $120,000 annually, plus 6+ months operating, 600+ credit and incorporated Canadian business."
+      "milestoneNote": "Revenue benchmark: $120,000 annually, plus 6+ months operating, 600+ credit and incorporated Canadian business.",
+      "screening": {
+        "criteriaStatus": "not_verified_in_growthpath_database",
+        "instruction": "Do not infer eligibility from the roadmap revenue unlock marker. Confirm current province, time-in-business, revenue, credit, cash-flow, repayment-frequency, fee and security requirements directly with provider."
+      }
     },
     {
       "id": "journey-capital-loan",
@@ -345,7 +442,11 @@
       "url": "https://www.journeycapital.ca/business-term-loan/",
       "checked": "2026-12-25",
       "note": "Journey Capital's current product information lists a $120,000 annual-revenue benchmark and generally 6 to 12 months of operating history for its term loan. Its general qualification page also lists a 600 credit score, Canadian incorporation and a Canadian business bank account. Product criteria can vary; verify directly before applying. Advertised products go up to $500,000, subject to lender approval.",
-      "milestoneNote": "Revenue benchmark: $120,000 annually, plus 6+ months operating, 600 credit, incorporation and a business bank account."
+      "milestoneNote": "Revenue benchmark: $120,000 annually, plus 6+ months operating, 600 credit, incorporation and a business bank account.",
+      "screening": {
+        "criteriaStatus": "not_verified_in_growthpath_database",
+        "instruction": "Do not infer eligibility from the roadmap revenue unlock marker. Confirm current province, time-in-business, revenue, credit, cash-flow, repayment-frequency, fee and security requirements directly with provider."
+      }
     },
     {
       "id": "merchant-growth-loan",
@@ -361,7 +462,11 @@
       "url": "https://www.merchantgrowth.com/term-financing/",
       "checked": "2026-12-25",
       "note": "Merchant Growth's current term-financing page advertises $5,000 to $1,000,000 and says it is not ideal for start-ups, non-Canadian businesses, businesses with under $10,000 monthly revenue or highly irregular/lump-sum revenue. Its FAQ lists Canada-based operations, more than 6 months in business and at least $10,000 monthly revenue. Repayment structure and total cost should be reviewed carefully; approval is not guaranteed.",
-      "milestoneNote": "Revenue benchmark: at least $10,000 per month (about $120,000 annualized) and more than 6 months operating. Not intended for start-ups or businesses with highly irregular revenue."
+      "milestoneNote": "Revenue benchmark: at least $10,000 per month (about $120,000 annualized) and more than 6 months operating. Not intended for start-ups or businesses with highly irregular revenue.",
+      "screening": {
+        "criteriaStatus": "not_verified_in_growthpath_database",
+        "instruction": "Do not infer eligibility from the roadmap revenue unlock marker. Confirm current province, time-in-business, revenue, credit, cash-flow, repayment-frequency, fee and security requirements directly with provider."
+      }
     }
   ],
   "businessProfiles": {
