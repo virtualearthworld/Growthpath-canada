@@ -127,8 +127,8 @@
       if(!profile.stage)missing.push('business stage');
       if(!profile.profit)missing.push('profitability');
       if(!ctx.useTerms.length)missing.push('specific use of funds');
-      if(m.kind==='asset'&&!ctx.useTerms.length)return null;
-      if(m.kind==='asset'&&ctx.useTerms.length&&m.uses&&!m.uses.some(function(t){return ctx.useTerms.some(function(x){return x.indexOf(t)>=0||t.indexOf(x)>=0;});}))return null;
+      if((m.kind==='asset'||(m.kind==='public'&&m.uses))&&!ctx.useTerms.length)return null;
+      if((m.kind==='asset'||(m.kind==='public'&&m.uses))&&ctx.useTerms.length&&m.uses&&!m.uses.some(function(t){return ctx.useTerms.some(function(x){return x.indexOf(t)>=0||t.indexOf(x)>=0;});}))return null;
       if(m.verify)notes.push('The current local database does not contain enough verified product-level criteria to assess eligibility. Confirm revenue, operating-history, credit, province, repayment-frequency and fee requirements directly with the provider.');
       else if(m.kind==='private')notes.push('Provider-level screening criteria have not been verified in this database; treat this as a research lead, not a match.');
       else notes.push('Confirm product availability, eligible asset/use, down payment, security and repayment terms with the provider.');
